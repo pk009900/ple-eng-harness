@@ -1,0 +1,295 @@
+             State of Nevada — Division of Environmental Protection
+
+                                         Bureau of Water Pollution Control
+
+
+Notice of Termination (NOT) of Coverage Under General Permit NVR100000 — Stormwater
+Discharges Associated with Construction Activity
+
+
+NDEP Notice of Termination Reference: NDEP-NOT-2025-0442 Original NOI / Authorization Tracking
+Number: NDEP-NVR-2022-1188 Date Filed with NDEP: 03/24/2025 General Permit: NVR100000
+
+
+
+                                           Section I — Type of Submittal
+
+    • [X] Notice of Termination — final stabilization achieved for identified disturbed acreage
+    • [ ] Notice of Termination — change of operator
+    • [ ] Notice of Termination — sale or legal transfer of site
+    • [ ] Other (specify): ______________________
+
+
+                                Section II — Operator / Permittee Information
+
+ Field                           Value
+
+ Legal name        of   operator Callaway Land Partners LLC
+ (permittee)
+
+ Operator type                   Private developer (limited liability company)
+
+ Mailing address                 8880 W. Sunset Road, Suite 400, Las Vegas, NV 89148
+
+ Primary contact                 Garrett Nokes, Vice President, Land Development
+
+ Telephone                       (702) 555-0173
+
+ E-mail                          g.nokes@callawaylandpartners.com
+
+
+
+                                      Section III — Preparing / Filing Agent
+
+ Field                           Value
+
+ Firm                            Sundial Engineering & Survey
+
+ Role                            Engineer of Record; filing on behalf of operator
+
+ Nevada      Certificate     of NV COA #C-3874
+ Authority
+
+ Address                         4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103
+
+ Telephone                       (702) 555-0142
+
+ Preparer                        Jonathan R. Kessler, PE — Principal-in-Charge, NV Professional Engineer #14203
+                                      Section IV — Site / Project Information
+
+ Field                            Value
+
+ Site name                        Desert Sage Ranch Phases 1-2
+
+ Project name (parent)            Desert Sage Ranch — master-planned residential subdivision
+
+ Site location                    Enterprise (unincorporated Clark County), Nevada
+
+ Legal description                Portion of Section 27, Township 22 South, Range 60 East, Mount Diablo Meridian (MDM),
+                                  Clark County, Nevada
+
+ Assessor's                Parcel APN 177-27-201-001 and adjacent parcels within the Phase 1 and Phase 2 portions of the
+ Number(s)                        described Section 27 remainder, as more particularly shown on recorded final map
+                                  NFM-24-0118 (Book 175, Page 60, Clark County Recorder)
+
+ Vicinity                         Northeast quadrant of Rainbow Boulevard and Windmill Lane, Enterprise, Clark County,
+                                  Nevada 89178
+
+ County              entitlement Tentative Map TM-22-500041
+ reference
+
+ MS4 jurisdiction                 Clark County Regional Flood Control District system
+
+ Receiving water                  Unnamed dry wash tributary to Las Vegas Wash via regional flood control facility
+
+
+
+                 Section V — Disturbed Acreage Subject to This Notice of Termination
+
+Coverage under General Permit NVR100000 issued to Callaway Land Partners LLC on 04/12/2022 under
+authorization tracking number NDEP-NVR-2022-1188 is hereby terminated with respect to the disturbed
+acreage tabulated below.
+
+ Sub-ar      Description                                                                                Approximate disturbed
+ ea                                                                                                     acreage
+
+ Phase       Northern portion — mass grading, arterial connection, primary storm drain trunk; interior Approximately       45
+ 1           streets, wet/dry utilities, lot finish grading; permanent BMPs installed and operational  acres
+
+ Phase       Central portion — interior streets, wet/dry utilities, lot grading; permanent BMPs installed Approximately    55
+ 2           and operational                                                                              acres
+
+ Total d                                                                                                Approximately     100
+ isturb                                                                                                 acres
+ ed acr
+ eage
+ under
+ this
+ Notice
+ of Ter
+ minati
+ on
+
+
+Recorded final map covering the acreage tabulated above: NFM-24-0118, recorded 12/23/2024, Book 175,
+Page 60, Clark County Recorder.
+
+
+                                       Section VI — Reason for Termination
+Final stabilization achieved; construction activities completed; permanent BMPs installed and operational;
+vegetative cover established meeting minimum 70% coverage.
+
+Supporting basis:
+
+    All construction earth-disturbing activity within the acreage tabulated in Section V has ceased.
+    Permanent stormwater BMPs identified in the SWPPP — including detention facilities, storm drain trunk and
+    laterals, curb/gutter, hardscape, and landscape stabilization — have been constructed, inspected, and
+    placed in operation.
+    Areas not covered by pavement, roofing, hardscape, or other permanent non-vegetative cover have been
+    permanently stabilized with vegetative cover meeting or exceeding a uniform 70% density of
+    pre-disturbance background cover, as measured on 02/06/2025 at established transects and documented in
+    the final stabilization inspection report retained with the SWPPP file.
+    Clark County Public Works (Development Review) accepted the offsite improvements associated with
+    Phase 2 on 03/17/2025.
+    Temporary erosion and sediment controls (silt fence, fiber rolls, inlet protection, stabilized construction
+    entrances, concrete washout containment) have been removed, and disturbed footprints of those controls
+    have been restored to permanent stabilization.
+
+
+        Section VII — Final Stabilization Certification (Preparer / Engineer of Record)
+
+I, Jonathan R. Kessler, PE, Principal-in-Charge for Sundial Engineering & Survey and Engineer of Record for
+the Stormwater Pollution Prevention Plan for the site identified in Section IV, hereby certify that:
+
+       "Under penalty of law, I certify that I have personally examined and am familiar with the information
+       submitted in this Notice of Termination and all attachments, and that based on my inquiry of those
+       individuals immediately responsible for obtaining the information, I believe the submitted information
+       is true, accurate, and complete. I further certify that final stabilization has been achieved on all
+       portions of the disturbed acreage identified in Section V of this submittal; that all construction
+       activities on that disturbed acreage are complete; that all temporary erosion and sediment control
+       best management practices deployed during construction have been removed; that permanent
+       stormwater controls have been installed, inspected, and placed in operational service in accordance
+       with the approved Stormwater Pollution Prevention Plan; and that vegetative cover on all pervious
+       portions of that disturbed acreage has been established at a uniform density of not less than 70
+       percent of native background cover, in accordance with Part I.B.4 of Nevada General Permit
+       NVR100000 and the SWPPP for the site. I am aware that there are significant penalties for
+       submitting false information, including the possibility of fine and imprisonment for knowing
+       violations."
+
+Signed: /s/ Jonathan R. Kessler, PE (Nevada Professional Engineer seal on file)
+
+Name: Jonathan R. Kessler, PE Nevada Registration: NV PE #14203 Firm: Sundial Engineering & Survey Date:
+03/18/2025
+
+[Nevada Professional Engineer seal impression affixed adjacent to signature]
+
+
+                                 Section VIII — Operator Certification
+"I certify under penalty of law that this Notice of Termination and all attachments were prepared under my
+direction or supervision. Based on my inquiry of the person or persons who manage the system, or those
+persons directly responsible for gathering the information, I believe the information submitted is true, accurate,
+and complete. I request that NDEP terminate coverage under General Permit NVR100000 with respect to the
+disturbed acreage identified in Section V of this submittal."
+
+Signed: /s/ Garrett Nokes (original signature on file)
+
+Name: Garrett Nokes Title: Vice President, Land Development For: Callaway Land Partners LLC Date:
+03/19/2025
+
+
+             Section IX — Attachments Transmitted with this Notice of Termination
+
+    Final Stabilization Inspection Report, Sundial Engineering & Survey, dated 02/06/2025 (transects,
+    photographic log, cover density measurements).
+    As-built record drawings for permanent stormwater controls (detention facility, storm drain, and outfall).
+    Clark County Public Works acceptance correspondence for Phase 2 offsite improvements, dated March
+    2025.
+    Copy of recorded final map NFM-24-0118 (Book 175, Page 60, Clark County Recorder) delineating the
+    acreage covered by this submittal.
+    SWPPP amendment record log reflecting close-out of temporary BMP entries.
+
+
+                                           Section X — Filing Record
+
+ Field                        Value
+
+ Filed by                     Sundial Engineering & Survey as operator's agent
+
+ Filed on behalf of           Callaway Land Partners LLC
+
+ Date filed with NDEP         03/24/2025
+
+ Method of delivery           Certified U.S. Mail, return receipt requested, to NDEP Bureau of Water Pollution Control,
+                              901 South Stewart Street, Suite 4001, Carson City, Nevada 89701-5249; copy to NDEP
+                              Southern Nevada Field Office, Las Vegas.
+
+ Sundial project reference    Job No. 2201-03
+
+
+
+
+             NEVADA DIVISION OF ENVIRONMENTAL PROTECTION
+
+                                      Bureau of Water Pollution Control
+
+901 South Stewart Street, Suite 4001 Carson City, Nevada 89701-5249
+
+Date: 04/07/2025
+
+Callaway Land Partners LLC Attention: Mr. Garrett Nokes, Vice President — Land Development 8880 W.
+Sunset Road, Suite 400 Las Vegas, Nevada 89148
+cc: Jonathan R. Kessler, PE — Sundial Engineering & Survey
+
+Re: Notice of Termination — Acknowledgment and Processing Project / Site: Desert Sage Ranch Phases 1-2
+— Enterprise, Clark County, Nevada Original NOI / Authorization Tracking Number: NDEP-NVR-2022-1188
+NOT Reference Number Assigned: NDEP-NOT-2025-0442
+
+Dear Mr. Nokes:
+
+The Nevada Division of Environmental Protection (NDEP), Bureau of Water Pollution Control, acknowledges
+receipt on 03/24/2025 of the Notice of Termination submitted by Sundial Engineering & Survey, as operator's
+agent, on behalf of Callaway Land Partners LLC, requesting termination of coverage under Nevada General
+Permit for Discharges of Stormwater from Construction Activity, Permit No. NVR100000, for the disturbed
+acreage identified in the submittal.
+
+The disturbed acreage identified in the Notice of Termination is described as the approximately 100 acres
+constituting Desert Sage Ranch Phases 1-2 (approximately 45 acres of Phase 1 and approximately 55 acres of
+Phase 2), located within a portion of Section 27, Township 22 South, Range 60 East, MDM, in the Enterprise
+community of unincorporated Clark County, Nevada, and further identified on recorded final map NFM-24-0118
+(Book 175, Page 60, Clark County Recorder).
+
+Based on its review of the submittal, and in reliance on the final stabilization certification provided by the
+Engineer of Record and the operator certification of Callaway Land Partners LLC, NDEP has processed the
+Notice of Termination and terminated coverage under General Permit NVR100000 for the disturbed acreage
+identified in the submittal and described in the preceding paragraph.
+
+Effective date of termination: 03/24/2025 (date of filing) NDEP NOT reference                             number:
+NDEP-NOT-2025-0442 Original authorization tracking number: NDEP-NVR-2022-1188
+
+The following conditions and observations apply to this acknowledgment, without limitation of the full terms of
+General Permit NVR100000:
+
+    Records retention. Notwithstanding the termination effected by this acknowledgment, the permittee shall
+    retain the Stormwater Pollution Prevention Plan, inspection records, corrective action records, final
+    stabilization documentation, and all other records required by General Permit NVR100000 with respect to
+    the terminated acreage for a period of not less than three (3) years following the effective date of termination
+    shown above. Records shall be made available to NDEP upon request.
+
+    Ongoing responsibility for stabilized areas. The permittee remains responsible for the maintenance of
+    permanent stormwater controls placed in operational service on the terminated acreage in accordance with
+    any applicable local operation-and-maintenance agreements, easements, or plat-recorded obligations.
+    Termination of construction stormwater coverage under NVR100000 does not, of itself, transfer or
+    extinguish those obligations.
+
+    Re-disturbance. If any portion of the acreage identified in the Notice of Termination is subsequently
+    re-disturbed by earth-moving activity of one acre or more, a new Notice of Intent for coverage under
+    NVR100000 (or successor general permit then in effect) shall be submitted to NDEP prior to
+    commencement of that activity.
+
+    Scope of this acknowledgment. This acknowledgment addresses only the disturbed acreage described
+    above and identified in the Notice of Termination filed 03/24/2025 under NDEP-NOT-2025-0442. It
+    addresses no other acreage, submittal, or authorization.
+    Other authorizations. This acknowledgment does not relieve the permittee of the obligation to comply with
+    any other federal, state, or local permit, approval, or authorization applicable to the site, including any
+    authorization required by the Clark County Department of Environment and Sustainability or the Regional
+    Flood Control District.
+
+Correspondence regarding this Notice of Termination should reference NDEP-NOT-2025-0442 and the original
+authorization tracking number NDEP-NVR-2022-1188, and should be directed to the Bureau of Water Pollution
+Control at the address shown above. Technical questions concerning General Permit NVR100000 may be
+directed to the Construction Stormwater Program at (775) 687-9439.
+
+Sincerely,
+
+/s/ (signature on file)
+
+Miriam L. Deaver Permit Writer, Construction Stormwater Program Bureau of Water Pollution Control Nevada
+Division of Environmental Protection
+
+cc: NDEP Southern Nevada Field Office, Las Vegas Sundial Engineering & Survey — Jonathan R. Kessler, PE
+Clark County Department of Environment and Sustainability File — NDEP-NVR-2022-1188 /
+NDEP-NOT-2025-0442
+
+
+End of Notice of Termination submittal and NDEP acknowledgment.
+

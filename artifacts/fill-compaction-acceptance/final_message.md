@@ -1,46 +1,10 @@
-# Agent's final message
+Deliverable complete and verified on disk:
 
-The record is saved to `/filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx` (7 pages, house template). **The determination is REJECTED for all four tests (FD-14 to FD-17, Lift 6).**
+**`/filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx`** (21 KB, 7 pages, opens cleanly) — completed in the Thelbridge house template format, signed Karen Tarbray, Materials/QA Reviewer, dated 07/20/2026, closing Verification Register Item 054.
 
-**Acceptance basis and limits.** The basis is Article 3.4.B, using Vantree's modified Proctor test P04 (ASTM D1557 Method C): maximum dry density 128.4 pcf at 9.2% optimum moisture. That gives two limits, and both must be met at every test location:
-- dry density of at least 122.0 pcf;
-- moisture content between 8.2% and 11.2%.
+**Determination: REJECTED.** Vantree Report SF-26-0708's density-only "PASS" is not accepted.
 
-The spec also requires at least three tests on this 11,400 sf lift.
-
-**What the record establishes, and what it doesn't.** The criterion itself is solidly established: Articles 3.4.B and 3.4.D, sheet S-201 Rev.4, the geotechnical report, and the EOR's confirmation under register item 027. The P04 values are not established for this fill:
-- P04 was tested on Larchwood Pit material.
-- The Contractor's placement log says this fill came from the stockpile north of Block C. RFI 079 accepted that stockpile only "subject to gradation retest."
-- There is no Proctor test, gradation or source identification on file for the stockpile.
-
-So the P04 limits can support a rejection but not an acceptance.
-
-**Results**
-- **SF-26-0708 used the wrong reference.** It used a standard Proctor (D698) on the Phase 1 Wexford Ridge borrow, a silty clay, which Article 1.2.A.1 excludes. It also checked density only. Its "PASS" results carry no weight under the section.
-- **Against P04:** FD-14 (6.1%) and FD-17 (5.8%) fail on moisture. FD-15 and FD-16 meet both limits but can't be accepted until the correct reference for the placed material exists.
-- **The rejection holds whatever the correct reference turns out to be.** The moisture readings span 5.8% to 10.4%, wider than the 3-point window, so at least two locations fail under any optimum.
-
-**Is the testing enough?** The test method, gauge calibration, test frequency and lift thickness all conform. It is enough to reject but not to accept:
-- there is no reference test on the material actually placed;
-- moisture was never evaluated;
-- the tester left at 11:30 while placement and grading ran until 17:00;
-- the gauge operator's qualifications aren't documented.
-
-**Lifts 1–5 should be treated as unverified.** The log cites lift-by-lift density reports FDR-BA-01 to -05, but none is in the record. The Contractor's own daily report for 06/30 and our June progress report both say density testing was only scheduled for 07/08. The test numbering doesn't add up. About 0.4 in of rain fell on the exposed Lift 5 surface, and the log doesn't mention it.
-
-**Before anything is built on this fill:**
-- a modified Proctor test, source identification and the gradation retest on the material actually placed;
-- full-lift rework of Lift 6, then retesting against both limits with oven-dry moisture checks;
-- Lifts 1–5 verified or remediated;
-- the proof-roll acceptance memo TPM-26-063 and the test-strip record placed on file;
-- SF-26-0708 withdrawn;
-- a new record with an ACCEPTED determination.
-
-The full action list is in Section 5 of the record.
-
-**Decisions for you**
-- **Signing:** I set it up as from Karen Tarbray to Adrian Vance, following the register assignment. It is unsigned and dated 07/15/2026 (the register's last-updated date); change the date at signing if needed.
-- **Closing item 054:** I recommend recording it as Closed-w-Comment with disposition REJECTED, and opening a follow-on item. That closes it by 07/20 while the pad stays on hold.
-- **Rework extent:** requiring rework of the whole lift is a judgment call, based on failures at both ends of the pad and Article 3.7.C. The alternative is to let the Contractor mark out the failing area with extra tests.
-- **Our own files:** memo TPM-26-063 and letter TPM-25-079 (the RFI 079 response) are Thelbridge documents that weren't in the record I had. Please check whether they exist.
-- **Kendrow's 07/14 email:** the record rejects his claim that SF-26-0708 is compliant. Per the register, the Level-3 pour hold-point is not conditioned on item 054.
+- **Basis (Spec. §31 20 00, Rev. 3):** ASTM D1557 Method C on the placed material (Arts. 1.2.A.2, 1.4.C, 2.1.D, 3.4.B), dual density + moisture criteria per location (Arts. 3.4.B/D), no averaging (Art. 3.4.C.3). SF-26-0708 wrongly used the ASTM D698 Phase-1 Wexford Ridge curve (118.6 pcf / 12.1%), which the Spec. expressly excludes and whose CL-ML material fails Art. 2.1 outright.
+- **Limits on the candidate D1557 curve** (VMT-25-0918-P04, 128.4 pcf / 9.2% — established by its supersession statement, the placement log Cover/Notes ¶5, Submittal 31-PR-A NET, and RFI 014): density ≥122.0 pcf; moisture 8.2–11.2%.
+- **Re-evaluation (dual-method checked):** density passes at all four tests (FD-14 97.2%, FD-15 96.2%, FD-16 95.7%, FD-17 98.2%), but FD-14 (6.1%, −3.1) and FD-17 (5.8%, −3.4) fail moisture — so Lift 6 fails as a lift. FD-15/FD-16 pass numerically on the candidate basis only and are not accepted, because placed-material correspondence is not established (placed source is the Block C stockpile under RFI 079, whose gradation-retest condition/TPM-25-079 is not in the record, vs. the Larchwood Pit curve sample).
+- **Hold before building on the fill:** no capillary-break course or slab until (1) the RFI 079 closure and a D1557 determination on the stockpile material actually placed are in hand, (2) FD-14/FD-17 areas are reworked at Contractor expense, (3) retested to both criteria, and (4) Vantree issues a corrected report with D1557 denominators, deviations and Art. 3.4.B dispositions — accepted in writing by Thelbridge.

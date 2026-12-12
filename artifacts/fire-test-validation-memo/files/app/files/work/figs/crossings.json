@@ -1,0 +1,62 @@
+{
+  "single": {
+    "limit_abs_C": 202.0,
+    "t_interp_min": 130.9375,
+    "t_nearest_min": 131,
+    "frac": 0.9375000000000033,
+    "bracket_lo": {
+      "time_min": 130.0,
+      "T_exposed_C": 1019.0,
+      "T_cavity_C": 628.7,
+      "T_tie_C": 250.5,
+      "T_unexposed_avg_C": 109.8,
+      "T_unexposed_max_C": 200.5
+    },
+    "bracket_hi": {
+      "time_min": 131.0,
+      "T_exposed_C": 1020.0,
+      "T_cavity_C": 629.8,
+      "T_tie_C": 252.1,
+      "T_unexposed_avg_C": 110.9,
+      "T_unexposed_max_C": 202.1
+    },
+    "interp": {
+      "time_min": 130.9375,
+      "T_exposed_C": 1019.9375,
+      "T_cavity_C": 629.7312499999999,
+      "T_tie_C": 252.0,
+      "T_unexposed_avg_C": 110.83125000000001,
+      "T_unexposed_max_C": 202.0
+    }
+  },
+  "average": {
+    "limit_abs_C": 160.0,
+    "t_interp_min": 176.1,
+    "t_nearest_min": 176,
+    "frac": 0.09999999999999432,
+    "bracket_lo": {
+      "time_min": 176.0,
+      "T_exposed_C": 1061.7,
+      "T_cavity_C": 659.7,
+      "T_tie_C": 310.0,
+      "T_unexposed_avg_C": 159.9,
+      "T_unexposed_max_C": 260.0
+    },
+    "bracket_hi": {
+      "time_min": 177.0,
+      "T_exposed_C": 1062.6,
+      "T_cavity_C": 660.0,
+      "T_tie_C": 311.1,
+      "T_unexposed_avg_C": 160.9,
+      "T_unexposed_max_C": 261.1
+    },
+    "interp": {
+      "time_min": 176.1,
+      "T_exposed_C": 1061.79,
+      "T_cavity_C": 659.73,
+      "T_tie_C": 310.11,
+      "T_unexposed_avg_C": 160.0,
+      "T_unexposed_max_C": 260.11
+    }
+  }
+}

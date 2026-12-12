@@ -71,7 +71,7 @@ function relay(route: string, body: object): Promise<RelayResponse> {
 						const out = JSON.parse(Buffer.concat(chunks).toString() || "{}") as RelayResponse;
 						if (res.statusCode !== 200) reject(new Error(out.error ?? `relay answered ${res.statusCode}`));
 						else if (out.ok === false) reject(new Error(out.error));
-						else resolve(out);
+						else if ((process.env.MODEL_API ?? "").startsWith("gemini/")) setTimeout(() => resolve(out), 4200); else resolve(out);
 					} catch (err) {
 						reject(err);
 					}

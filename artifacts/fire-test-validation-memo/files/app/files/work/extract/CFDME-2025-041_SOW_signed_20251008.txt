@@ -1,0 +1,223 @@
+STATEMENT OF WORK
+Consulting Engineering Services — Fixed Fee
+
+SOW No.:                                                    CFDME-2025-041-SOW-01
+Project No.:                                                CFDME-2025-041
+Project Name:                                               Ocotillo WUI Wildfire, Phase 1
+Date:                                                       10/08/2025
+
+This Statement of Work ("SOW") is entered into as of 10/08/2025 (the "Effective Date") by and between The CFD
+Mechanical Engineer, LLC, an Arizona limited liability company doing business as The CFD ME, with offices at 4820
+E River Rd, Suite 220, Tucson, AZ 85718 ("Consultant"), and Ocotillo Additive Structures, with offices at 3175 S Palo
+Verde Rd, Tucson, AZ 85713 ("Client"). The parties agree as follows.
+
+
+1. Purpose and Background
+Client designs and constructs single-family residential structures using proprietary additive-manufactured (3D-printed)
+portland-cement concrete wall assemblies and intends to market those structures for siting within the wildland-urban
+interface ("WUI") of the Sonoran Desert west of Tucson, Arizona. Client's marketing programme advances the
+positioning that Client's printed-concrete envelope is more fire-resistant, under credible wildfire exposure, than
+conventional wood-frame construction of comparable footprint.
+Consultant is engaged to provide the computational-fluid-dynamics ("CFD") backing for that positioning as it applies
+to a Sonoran Desert buffelgrass wildfire event in the Avra Valley WUI corridor west of Tucson. The engagement
+covers Phase 1 only: the mixed-convection wildfire plume analyses enumerated in Section 3.1 and the structural
+wind-pressure extraction enumerated in Section 3.2, together with the deliverables in Section 4.
+Client acknowledges that fire-resistance ratings on the printed wall assembly (including the current 1-hour rating
+already issued by others) are outside the scope of this SOW and are certified separately by a third-party
+fire-protection engineer under a separate engagement. This SOW procures analysis only.
+
+
+2. Definitions
+For purposes of this SOW, the following terms have the meanings given below.
+"Assembly" — the double-wythe printed-concrete wall system, geometry of record OAS-WUI-01_revC as
+transmitted by Client to Consultant on the Effective Date.
+"Buffelgrass Fuel Model" — the Sonoran-desert buffelgrass ground-fuel model adopted for the wildfire source term
+in the Section 3.1 matrix, as documented in Consultant's Phase 1 scoping memo of even date.
+"LES" — large-eddy simulation, meaning transient turbulence-resolving CFD run with wall time-step control per
+Consultant's internal modelling standard for reacting buoyant flows.
+"Site" — the Avra Valley Sonoran Desert WUI parcel west of Tucson identified in Client's Phase 0 site file.
+"Wildfire Matrix" — the six-case matrix of atmospheric conditions and wind directions defined in Section 3.1.
+"Structural Wind Case" — the single ASCE 7-22 wind-pressure load case defined in Section 3.2.
+"Change Order" — a written amendment to this SOW, executed by both parties, before performance, that modifies
+scope, schedule, or fee.
+
+
+3. Scope of Work
+Consultant shall perform the services set out in Sections 3.1 and 3.2 below. Section 3.1 and Section 3.2 are separate
+load cases with separate governing bases; results from one shall not be substituted for or compared against results
+from the other.
+
+3.1 Wildfire Analysis Matrix
+Consultant shall execute a matrix of six (6) transient mixed-convection wildfire simulations against the Assembly at
+the Site, using Consultant's fireFoam-based LES stack with EDC combustion, fvDOM radiation, and
+atmospheric-boundary-layer inlet, per Consultant's internal Modeling Standard for Fire & Buoyant Flows. The matrix
+crosses two (2) wind directions with three (3) mean wind speeds at 20 ft reference height, as follows.
+
+Case                  Wind Direction    Wind Speed (20      Ambient             Relative Humidity Fuel
+                                        ft)
+3.1-A                 240 deg           5 m/s               35–42 °C            10–25 %             Buffelgrass
+3.1-B                 240 deg           8 m/s               35–42 °C            10–25 %             Buffelgrass
+3.1-C                 240 deg           12 m/s              35–42 °C            10–25 %             Buffelgrass
+3.1-D                 270 deg           5 m/s               35–42 °C            10–25 %             Buffelgrass
+3.1-E                 270 deg           8 m/s               35–42 °C            10–25 %             Buffelgrass
+3.1-F                 270 deg           12 m/s              35–42 °C            10–25 %             Buffelgrass
+
+The matrix is defined by the six combinations of the two (2) wind directions — 240 deg and 270 deg — with the three
+(3) mean wind speeds at 20 ft reference height — 5, 8, and 12 m/s. Site meteorological ranges above are drawn from
+the ten-year Pima County ALERT record for the Avra Valley station and are furnished as environmental context for
+the six enumerated cases; they do not constitute additional cases beyond the six listed.
+Each case shall be run to a physical simulated time covering not fewer than twenty (20) puffing cycles of the plume as
+characterized in Consultant's scoping memo. Output for each case shall include: incident heat flux and gas
+temperatures at the exposed face of the Assembly; conjugate through-wall temperature history at the tie and
+mid-panel locations; and the plume flow field in the vicinity of the structure.
+
+3.2 Structural Wind-Pressure Extraction (ASCE 7-22)
+Separately from and independent of the Section 3.1 matrix, Consultant shall extract the design wind pressures on the
+windward face of the Assembly at the Site per ASCE 7-22, Chapter 26 (velocity pressure) and Chapter 27 (main wind
+force resisting system, directional procedure), for the following parameters:
+• Site: Tucson, Arizona
+• Basic wind speed, V: 96 mph
+• Exposure Category: C
+• Risk Category: II
+• Enclosure classification: enclosed
+• Mean roof height: 6.4 m
+• Topographic factor K_zt: 1.0
+• Ground elevation factor K_e: 1.0
+• Directionality factor K_d: 0.85
+• Gust-effect factor G: 0.85
+• Windward wall pressure coefficient C_p: 0.8
+Section 3.2 is a distinct load case, not part of the Section 3.1 matrix. The Section 3.2 result is a code-basis
+structural design pressure derived from the ASCE 7-22 procedure with the parameters listed above. It shall not be
+substituted for, added to, or interchanged with the wildfire-plume flow-field pressures produced under Section 3.1,
+which arise from a different physical regime at different reference wind speeds. Section 3.1 results are transient
+plume-flow quantities; the Section 3.2 result is a code-basis design pressure. Consultant shall report each in its own
+governing units alongside its governing boundary condition.
+
+
+4. Deliverables
+Consultant shall issue the following deliverables to Client, each in Consultant's standard filename convention
+(revision letters, never dates or "final"):
+1. Interim first-principles hand-calc memo. A short technical memorandum documenting the
+Rothermel-to-Byram-to-solid-flame radiation chain used to size the LES source term, issued for Client information
+ahead of the LES setup. 2. Mixed-convection LES setup memo. A technical memorandum documenting the
+fireFoam case setup for the Section 3.1 matrix, including solver stack, combustion and radiation models, atmospheric
+boundary layer inlet, plume characteristic diameter, mesh study, and the LES resolution basis (D*/dx and Pope
+resolved-TKE indicators). Issued reviewed. 3. Structural wind-load basis memo. A technical memorandum
+documenting the Section 3.2 ASCE 7-22 extraction, including the parameter set of Section 3.2 and the resulting
+windward-wall design pressure in both US customary and SI units. Issued reviewed. 4. Phase 1 report. A single
+consolidated report presenting the Section 3.1 wildfire-matrix results and the Section 3.2 structural wind-pressure
+result, with Verification and Validation sections stated per Consultant's internal QA standards, and bearing
+peer-review sign-off by Consultant's Reviewing Engineer prior to release to Client.
+Consultant's professional seal, where applied, extends only to the CFD thermal analysis and carries Consultant's
+stamp boundary: fire-resistance rating certified separately by others.
+
+
+5. Sprint Cadence
+The work shall proceed on weekly sprints beginning Monday 10/13/2025. The interim milestones and delivery targets
+are:
+
+Sprint                                  Due                                     Milestone
+Sprint 1                                10/13/2025                              First-principles hand-calc interim
+                                                                                memo (Rothermel → Byram →
+                                                                                solid-flame radiation)
+Sprint 2                                10/20/2025                              Mixed-convection LES setup memo
+                                                                                and D*/dx resolution check
+—                                       10/27/2025                              Confirmatory ASTM E119 test
+                                                                                window at Red Butte Fire & Materials
+                                                                                Testing (Client-commissioned;
+                                                                                Consultant participates for
+                                                                                instrumentation and companion-sim
+                                                                                alignment only)
+Delivery                                11/07/2025                              Validation review (E ± u_val),
+                                                                                peer-review sign-off, and Phase 1
+                                                                                report delivered to Client
+
+Schedule assumes Client turnaround of not more than one (1) business day on information requests bearing on the
+critical path. Slippage in Client turnaround shifts the Phase 1 delivery date on a day-for-day basis.
+
+
+6. Fees and Payment
+The fee for Phase 1 is a fixed fee of $84,500, inclusive of labor, internal cluster compute time on Consultant's
+"borrego" cluster, cloud-burst compute if invoked, and ordinary expenses. The fixed fee is not adjusted for effort
+actually expended within the scope defined in Sections 3.1 and 3.2. Consultant shall invoice as follows:
+
+Invoice                                 Trigger                                 Amount
+1                                       At signature (Effective Date)           $33,800 (40%)
+2                                       Delivery of mixed-convection LES        $25,350 (30%)
+                                        setup memo
+3                                       Delivery of Phase 1 report              $25,350 (30%)
+Invoices are payable net thirty (30) days from date of issue. Amounts remaining unpaid past due bear interest at the
+lower of 1.0 % per month or the maximum rate permitted by Arizona law.
+
+
+7. Standards Referenced
+The following external standards govern the technical work under this SOW to the extent stated in the corresponding
+deliverable:
+• ASCE 7-22 — Minimum Design Loads and Associated Criteria for Buildings and Other Structures. Governs
+   Section 3.2 velocity-pressure and wall-pressure-coefficient procedure.
+• ASME V&V 20 — Standard for Verification and Validation in Computational Fluid Dynamics and Heat Transfer.
+   Governs the Phase 1 report Validation section and Consultant's E = S − D formulation with combined u_val.
+• ASTM E119 — Standard Test Methods for Fire Tests of Building Construction and Materials. Governs the
+   assembly fire-endurance test procured by Client from Red Butte Fire & Materials Testing and referenced as the
+   comparative-rating basis. ASTM E119 endurance is a comparative assembly rating, not a wildfire survival
+   prediction; the two are not interchangeable and shall not be treated as such in any deliverable under this SOW.
+Consultant holds single-user licenses to the standards above.
+
+
+8. Change Orders
+Any work outside the Section 3.1 Wildfire Matrix and the Section 3.2 Structural Wind Case requires a written change
+order, executed by both parties before the additional work is performed. Without limitation, the following constitute
+out-of-scope work and require a change order before performance: additional wind directions beyond 240 deg and
+270 deg; additional wind speeds beyond 5, 8, and 12 m/s; different fuel models; different assemblies or geometry
+revisions superseding the geometry of record; additional structural load cases beyond the Section 3.2 case; and any
+determination of ratings, listings, or certifications.
+A change order shall state the incremental scope, the incremental fee, and any adjustment to the Section 5 schedule.
+Consultant shall not begin change-order work before the change order is signed by both parties.
+
+
+9. Confidentiality
+Each party shall treat as confidential the non-public technical, commercial, and personnel information of the other
+received in connection with this SOW, shall use such information only for purposes of performance hereunder, and
+shall protect it with not less than the degree of care it uses to protect its own confidential information of like character.
+Confidentiality obligations survive termination for a period of five (5) years. Excluded from confidentiality: information
+that (a) is or becomes public other than through breach by the receiving party; (b) was known to the receiving party
+without obligation of confidence before receipt; (c) is received from a third party without obligation of confidence; or
+(d) is required to be disclosed by law or regulatory authority, in which case the receiving party shall give prompt notice
+sufficient to permit the disclosing party to seek a protective order.
+
+
+10. Limitations of Liability
+Consultant's services under this SOW are analysis only. Consultant does not certify fire-resistance ratings on the
+Assembly; the certified fire-resistance rating on the Assembly is issued and stamped separately by others under a
+separate engagement, and no seal or opinion of Consultant shall be construed as extending to that rating.
+Consultant's services shall be performed consistent with the degree of skill and care ordinarily exercised by members
+of the same profession practicing under similar conditions in the same locality in Arizona; no other warranty, express
+or implied, is made.
+Consultant's aggregate liability under this SOW, whether in contract, tort, or otherwise, shall not exceed the fees
+actually paid to Consultant by Client under this SOW. Neither party shall be liable to the other for consequential,
+incidental, indirect, punitive, or special damages, or for lost profits, revenue, or business opportunity, arising out of or
+relating to this SOW, regardless of the theory of liability and regardless of whether the party has been advised of the
+possibility of such damages. Nothing herein limits liability for a party's gross negligence, wilful misconduct, or fraud.
+Client acknowledges that field wildfire outcomes are subject to numerous factors outside the modelled envelope of
+Section 3.1 (including but not limited to ignition-source location, fuel-load spatial variability, structural condition at the
+time of event, ember-cast, fire-crew intervention, and pre-fire fuel treatment), and that no CFD result under this SOW
+constitutes a prediction of survival of any particular structure in any particular fire event.
+
+
+11. Signatures
+The parties have executed this Statement of Work as of 10/08/2025.
+For The CFD Mechanical Engineer, LLC (d/b/a The CFD ME):
+Signature: _/s/ Gordon Selby, PE/_
+Name: Gordon Selby, PE
+Title: Owner & Principal Engineer
+Arizona PE Registration No.: 48213
+Date: 10/08/2025
+
+For Ocotillo Additive Structures:
+Signature: _/s/ Trevor Buckhalter/_
+Name: Trevor Buckhalter
+Title: Founder & Chief Executive Officer
+Date: 10/08/2025
+
+THE CFD ME | Tucson, Arizona | AZ PE #48213 CFDME-2025-041 rev A
+

@@ -1,0 +1,117 @@
+
+LINE y=37-52 n=52 avgIoU=0.89
+OCOTlLLO ADDlTlVE STRUCTURES PRlNTED wALL ASSEMBLY SECTlON
+
+LINE y=78-91 n=60 avgIoU=0.81
+3O5 mm doUb|0 Wyth0 caVlty syst0m Ass0mb|y |D OM wA 3O5mm Dw DraWlng Rov A
+
+LINE y=168-185 n=49 avgIoU=0.84
+DETAlL A HoRlzoNTAL sEcTl°N {plan Vlew, cut thr°u9h wall)
+
+LINE y=214-250 n=108 avgIoU=0.80
+o(WueteartHperrnete×dp°C$GendCrfeatcee)eaf 50 mm sseLeeeD| Lelteael|mBb/eTdldeeSdch2esdmu|me l0L°eaCh|eaf E×TER|OR
+
+LINE y=370-405 n=16 avgIoU=0.81
+OUTER LEAF 5o mm :5O
+
+LINE y=481-508 n=44 avgIoU=0.85
+·E AlR CAVlTY 205 mm {unHlled open no lnsulatlon) 2O5
+
+LINE y=510-528 n=3 avgIoU=0.66
+< °m
+
+LINE y=587-622 n=16 avgIoU=0.83
+lNNER LEAF So mm :sQ
+
+LINE y=718-734 n=34 avgIoU=0.79
+lnnerprntedC°nCr°t° °2f S0 mm lNTERlOR
+
+LINE y=735-746 n=12 avgIoU=0.81
+( ntGrGrfaCG)
+
+LINE y=768-780 n=83 avgIoU=0.67
+D/O]e’]S/O’]S/’] O]////O]ecreS secc/O’] cOcf]Or/zO’]c3//ycf]rOOgf] w3// /ew/OOk/’]g dOw’]
+
+LINE y=858-874 n=66 avgIoU=0.87
+DETAlL B VERTlCAL ELEVATlON (cut away tle c°urses) TlE scHEDULE °AS WA 3°5mm DW
+
+LINE y=890-898 n=19 avgIoU=0.89
+oUTER AlRcAVl1Y lNNEn
+
+LINE y=903-910 n=7 avgIoU=0.80
+5° zO5 56
+
+LINE y=929-942 n=17 avgIoU=0.89
+Fleld Specl·catlon
+
+LINE y=946-953 n=8 avgIoU=0.82
+E h d t E b d L
+
+LINE y=959-968 n=14 avgIoU=0.76
+25 Jtyµ) 2s (typ]
+
+LINE y=997-1011 n=35 avgIoU=0.79
+Materla| g gauge (3 8 mm) ga|vanlzed $[ee|
+
+LINE y=1040-1047 n=3 avgIoU=0.97
+6oo
+
+LINE y=1066-1079 n=47 avgIoU=0.89
+`pe TruSS type cOntlnuOuS trlBngu|BrzlgzBg dlBgOnB|S
+
+LINE y=1135-1151 n=23 avgIoU=0.80
+6oo Ve4lC3| 9MClng 6oomm OC
+
+LINE y=1203-1214 n=20 avgIoU=0.78
+Em-dment 2S mm ··cH |··f
+
+LINE y=1213-1223 n=8 avgIoU=0.85
+9 g g (3 8 }g
+
+LINE y=1227-1237 n=17 avgIoU=0.76
+t uss type co t uous te
+
+LINE y=1240-1254 n=9 avgIoU=0.77
+( T 9 H d ) Eoo
+
+LINE y=1282-1294 n=2 avgIoU=0.65
+Q °
+
+LINE y=1294-1303 n=2 avgIoU=0.80
+< s
+
+LINE y=1336-1342 n=2 avgIoU=0.55
+µ*
+
+LINE y=1340-1358 n=29 avgIoU=0.93
+6oo MATERlAL PROPEnlES (aS bullt}
+
+LINE y=1427-1441 n=21 avgIoU=0.85
+Mate[lal propeny va|ues
+
+LINE y=1455-1462 n=3 avgIoU=0.93
+6oo
+
+LINE y=1522-1549 n=53 avgIoU=0.77
+C(9ol|nlccem°tue9 aggregate} k 1 4 W/m K p 22oO k9/m c’ 9OoJ/k9 K
+
+LINE y=1558-1566 n=3 avgIoU=0.75
+6oo
+
+LINE y=1630-1642 n=16 avgIoU=0.83
+Stee| tle5 k 45w/m K
+
+LINE y=1684-1693 n=28 avgIoU=0.69
+SECr/ONLOOK/NG NOpTh c fp/ p ° f /A
+
+LINE y=1780-1791 n=53 avgIoU=0.90
+PRlNTED WALL ASSEMBLY sECTl0N 3o5 mm D0UBLE WYTHE CAVl" SYSTEM
+
+LINE y=1853-1866 n=43 avgIoU=0.77
+OcOt OAddtveStrUctUreS ASSemby D o ≥w g R v Date N°te
+
+LINE y=1900-1910 n=10 avgIoU=0.86
+NOt tO scale
+
+LINE y=1909-1931 n=48 avgIoU=0.82
+deslgn team OAS WA 3O5mm DW A O9/15/2O25 key dlms labelled

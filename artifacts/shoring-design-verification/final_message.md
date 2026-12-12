@@ -1,53 +1,13 @@
-# Agent's final message
+Delivered: `/filesystem/Thelbridge_Verification_Memo_Item048_BlockB.docx` (23 KB, 9 pages, opens cleanly), built on `Thelbridge_Verification_Memo_TEMPLATE_v2.docx` with its five sections kept, addressed to Rachel Marlbeck, from A. Vance, dated July 20, 2026.
 
-I've written and saved the verification memo, addressed to Rachel Marlbeck on the house form with its five sections and signature block kept. Its disposition is **NOT VERIFIED**: Item 048 stays **Open** and the 08/10/2026 excavation is not released.
+**Determination: Item 048 NOT VERIFIED — remains OPEN** (register response quoted verbatim in §5 for recording under A. Vance, 07/20/2026; item closed only if verified, so it is not closed).
 
-**Why it doesn't verify** (all checked against the project record):
-1. **Toe embedment.** Rev.2 uses an undrained shear strength (su) of 1,400 psf. The geotechnical report gives 900–1,100 psf, and the design basis memo says the report governs. On the logged values the factor of safety (FS) is 0.31–0.81 against 1.50 required. Kesterline's own check only passes if su is at least 1,378 psf. In the long-term drained condition the clay gives no net toe resistance at all.
-2. **Tieback anchors.** At 20° with a 25 ft free and 24 ft bonded length, the bonded zone sits at El. 737.0–728.7, entirely in the clay. The 20 psi bond stress used is a sand-and-gravel value. Limited by the clay's strength, each anchor can carry at most 33.9–41.5 kips. The design load is 56.2 kips and the proof load 74.8 kips, so the anchors would fail proof testing.
-3. **Base heave.** The arithmetic (FS 1.60) is right, but:
-   - the stop-work trigger at El. 727.0 still lets FS drop to 1.48;
-   - if pumping is lost at subgrade, FS is 0.58;
-   - the relief-well system has no supporting design;
-   - no Block B dewatering plan exists, and the Block A plan explicitly excludes Block B.
-4. **Rev.2's supersession table points to the wrong Rev.1 sections.** As a result it leaves Rev.1's dry-excavation assumption and its El. 722.0 toe in force.
-5. **Location.** Drawing S-101 Rev.4 puts the pit inside the completed basement mat (grids H–L / 3–5), with the southernmost row of piles on its north edge. Kesterline designed an open cut from El. 750.0 and states there are no structures nearby.
+Key independent recomputations (two methods agree <0.1%; Rev. 2 arithmetic reproduces on its own inputs, fails on record inputs):
+- **Toe embedment:** FS 1.55 at designer Su=1,400 psf, but **0.31–0.81** at GIR Rev. 2 Su=900–1,100 psf (req. 1.50).
+- **Tieback bond:** geometry (El. 745.5 @ 20°, 25 ft free + 24 ft bond) puts the entire bond in CL clay (El. 736.9→728.7), not dense SW-GW below El. 720 (unreachable in 49 ft) — the FHWA 20-psi gravel basis is invalid; capacity unproven.
+- **Lateral load:** DBM Rev. 2 §5.3 K0=0.50 never addressed (24,058 vs 19,610 lb/ft); with K0+GIR Su, anchor demand = 139.9 kips ≈ tendon design strength, bending FS 0.51.
+- **Base heave:** FS 0.58 unpumped; FS-1.5 head limit El. 726.92 is below Rev. 2's own 727.0 trigger; excavation below El. 735.6 depends on relief pumping that is sketched but undesigned (no Block B dewatering submittal; 31-DW-A is Block A only).
+- **Carry-forward audit (Finding 8 table):** only Rev. 1 §11.4 wale, §4.1 surcharge magnitude, γ/profile background, and §8.1's qualitative conclusion carry forward; §§8.2, 11.3, 12, 13, 14 do not.
+- **Permanent work:** S-101 Rev. 4 plots the pit inside the completed Block B mat (poured 01/12/2026, grids H–L/3–5, subgrade 5.5 ft below mat underside) — excavation as drawn cuts the mat/caps serving 48 piles under a Level-2 superstructure, with no EOR alteration design in the record.
 
-**Checks that can be carried forward as they stand:**
-- the groundwater and soil-layer inputs, which match all 19 monitoring rounds and both borings inside the pit;
-- the clay and gravel unit weights;
-- the 250 psf construction surcharge;
-- the PZ-35 sheet capacity;
-- the wale capacity (up to 15,700 lb/ft).
-
-Everything else cannot. That includes the Rev.2 load calculation: the arithmetic is right, but it takes the compacted fill at 118 pcf when the records show at least 132 pcf.
-
-**Effect on the permanent work at Block B:**
-- **Settlement and drag on the 48 piles and the mat.** Pumping the deep aquifer down 11.5 ft would compress the clay under the piles and mat. My estimate is about 0.8 in within 6 months, rising to about 2.4 in if sustained. That is the same order as the 1.0 in total / 0.5 in differential tolerance, and it adds drag load to the piles (the open Item 049 issue).
-- **Ground movement and loss of support** at the north-edge piles and the mat beside the pit.
-- **Anchors drilled into the pile group**, with no clash check.
-- **Base blow-out and wall failure** if pumping fails.
-
-**Required before excavation, and who produces it:**
-
-| Deliverable | Produced by |
-|---|---|
-| Complete, consolidated sealed reissue of 31-SH-B | Kesterline, submitted through Rowan Bay |
-| Separately sealed Block B dewatering plan | Rowan Bay |
-| Assessment of effects on the permanent structure, plus clarification of the pit location | Calloway Braddock (Nash, EOR) |
-| As-built survey and baseline monitoring | Rowan Bay |
-| Confirmation of soil parameters | Kelbrook, on your instruction |
-
-**08/10/2026:** not released, and not achievable. A complete package received on 07/27 would still have the 21-day review period running to 08/17, and the relief wells must then be installed and proven before excavation. The memo recommends asking for a revised schedule. It does not affect the 07/22 Level-3 pour.
-
-**Register entry (memo §5.5):** NOT VERIFIED; response by A. Vance (Thelbridge); response date 07/20/2026; status Open; verification date "—".
-
-Things you should know:
-- **Register workbook:** I did not edit it; the entry is in the memo for you to record.
-- **Pit location:** the conflict between S-101 and Kesterline's design is unresolved in the record. The memo asks the EOR to clarify rather than deciding it.
-- **Settlement estimate:** this is indicative only, since nobody has yet modelled how far the pumping drawdown spreads.
-- **Specifications not seen:** Sections 31 50 00 and 31 23 19 were not in the file; the conclusion doesn't depend on them.
-- **Form changes:** I added a page-numbered footer, which the form does not have, and left the signature unsigned.
-
-Files are in /filesystem:
-- Thelbridge_Verification_Memo_Item048_BlockB.docx
+§5 lists the six pre-excavation deliverables with producers (Kesterline Rev. 3 redesign + test anchors; Rowan Bay depressurization plan; Kelbrook confirmation; Calloway Braddock permanent-work design; Thelbridge re-verification) and states the **08/10/2026 excavation start cannot proceed** on this item.

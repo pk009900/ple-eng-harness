@@ -1,0 +1,39 @@
+Frontage total 4160
+ Windmill Ln. north frontage (Phase 3 extension): 2560 lf /20 = 128.0 -> ceil 128
+ Phase 3 interior collector (both sides): 1180 lf /20 = 59.0 -> ceil 59
+ Rainbow Blvd. entry frontage (east side): 420 lf /20 = 21.0 -> ceil 21
+Method1 aggregate 4160/20 = 208.0
+Method2 sum ceil = 208
+Yeoman stated required 208; shown 58; deficit 150
+Shown per frontage: 34+16+8= 58
+Required per frontage: 128+59+21= 208
+Addl per frontage: Windmill 94 Collector 43 Rainbow 13
+Avg spacing shown 71.72413793103448 lf/tree; required spacing 20.0
+Shown is 27.9% of required
+
+Turf cf 101200.0 ac-ft 2.323232323232323 gal 757027.5757575758
+Drip cf 22200.0 ac-ft 0.509641873278237 gal 166067.3140495868
+current total trees 74 tree gal 148000 tree ac-ft 0.4541953224019567
+current TOTAL ac-ft exact 3.2871 -> 3.29 gal 1071095 check gal/325851 3.2871
+revised total trees 224 tree gal 448000 tree ac-ft 1.3748615164599771
+revised TOTAL ac-ft exact 4.2077 -> 4.21 gal 1371095 check gal/325851 4.2077
+Delta trees gal 300000 ac-ft 0.9206661940580204
+Worksheet-style revised: landscape areas 2.83 + trees 1.37 = 4.20
+Exact-sum rounding revised total 4.21
+
+Tree item 7.09 qty current 64 (58+6) extended 31040
+Revised qty 214 extended 103790 delta 150x485= 72750
+Emitter assemblies if 1/added tree 150x12.50= 1875.0
+Current exact total before ceiling 5356565.75 ceiling1000 5357000
+Revised exact (trees only) 5429315.75 ceiling 5430000
+Revised exact (+emitters) 5431190.75 ceiling 5432000
+Delta vs $5,357,000 bond basis (trees only) ceiling diff 73000
+
+Shade scenarios (aggregate canopy, no overlap deduction):
+ width 13ft area 54,080sf 30%=16,224sf per-tree 78sf equiv dia 10.0ft
+ width 14ft area 58,240sf 30%=17,472sf per-tree 84sf equiv dia 10.3ft
+ width 15ft area 62,400sf 30%=18,720sf per-tree 90sf equiv dia 10.7ft
+ width 16ft area 66,560sf 30%=19,968sf per-tree 96sf equiv dia 11.1ft
+Tabulated streetscape planted+DG area 28380 30pct per tree equiv dia 7.2 ft
+
+B02-B09 subtotal 116950 10% contingency rounded -2dp 11700.0 total 128650.0

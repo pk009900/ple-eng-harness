@@ -1,0 +1,146 @@
+THE CFD ME | Tucson, Arizona | AZ PE #48213 | CFDME-2025-041 rev A
+
+To: Project file, CFDME-2025-041 (Ocotillo WUI, Phase 1) From: Gordon Selby, PE — The CFD Mechanical
+Engineer, LLC Subject: Structural Wind-Load Basis Memo (SOW §3.2) Prepared: 10/09/2025. Basis of the
+structural wind-load extraction called out in SOW §3.2 — ASCE 7-22 procedure, site parameters, velocity pressure,
+and wall design pressures for the Ocotillo Additive Structures wall assembly at the Avra Valley WUI site.
+
+
+1. Purpose and scope
+This memo restates, in the firm's own words, the ASCE 7-22 procedure applied to the structural wind-load extraction
+required under Section 3.2 of the signed Statement of Work (executed 2025-10-08). The output of that
+extraction is the set of design wind pressures on the Ocotillo double-wythe printed-concrete wall assembly at the Avra
+Valley WUI site, expressed both in US customary units (psf) and in SI (Pa) per the firm's Units and Conversions SOP.
+The scope of this memo is limited to the structural load case defined in Section 3.2 of the SOW. It is not the wildfire
+exposure matrix defined in Section 3.1 of the same SOW; the two load cases are physically and procedurally distinct,
+and — as recorded in §5 below — a pressure or velocity reported from one may not be used to check the boundary
+conditions of the other. External standards referred to in this memo (ASCE 7-22 §26 and §27) are summarized under
+the firm's single-user license per the External Standards Digest (rev 1); no proprietary text is reproduced.
+
+2. Site parameters
+The site is the Ocotillo Additive Structures Sonoran-Desert WUI parcel west of Tucson (Avra Valley), Pima County,
+Arizona. Site parameters used to enter the ASCE 7-22 wind procedure are as follows.
+
+Parameter                                Value                                    Source
+Site                                     Tucson, Arizona (Avra Valley WUI)        Project record
+Risk Category                            II (ordinary occupancy)                  ASCE 7-22 Table 1.5-1
+Basic wind speed, V                      96 mph (3-s gust)                        ASCE 7-22 Fig. 26.5-1B, Risk Cat II,
+                                                                                  Tucson
+Exposure Category                        Exposure C (open terrain with            ASCE 7-22 §26.7.3
+                                         scattered obstructions)
+Mean roof height, h                      6.4 m (≈ 21 ft)                          Ocotillo geometry
+                                                                                  OAS-WUI-01_revC
+
+The occupancy is ordinary and the structure does not fall within the definitions of Risk Category III or IV, so Risk
+Category II governs. The Avra Valley parcel is open desert with scattered creosote, mesquite, and buffelgrass ground
+cover extending well beyond 20·h upwind in all directions relevant to the design wind rose; there is no built or forested
+surface roughness of the kind that would qualify the site as Exposure B, and the site is not on open water, so
+Exposure C is the correct assignment per ASCE 7-22 §26.7.3.
+
+2.1 Velocity-pressure exposure and topographic factors
+Coefficient                              Value                                    Basis
+K_z (velocity pressure exposure          K_z = 0.91                               ASCE 7-22 Table 26.10-1, Exposure
+coefficient) at h = 6.4 m                                                         C, interpolated to h ≈ 21 ft
+K_zt (topographic factor)                1.0                                      Essentially flat terrain; site does not
+                                                                                  sit on a hill, ridge, or escarpment
+                                                                                  meeting the §26.8.2 geometry test
+
+Table 26.10-1 tabulates K_z for Exposure C at 15 ft (0.85) and at 20 ft (0.90). Linear interpolation to 21 ft gives 0.91,
+which the firm adopts.
+
+2.1a Ground elevation and directionality factors
+Coefficient                             Value                                    Basis
+K_e (ground elevation factor)           K_e = 1.0                                Per ASCE 7-22 §26.9, K_e = 1.0 is
+                                                                                 permitted at all elevations as a
+                                                                                 conservative choice; the tabulated
+                                                                                 value at the site's ~750 m ground
+                                                                                 elevation would be approximately
+                                                                                 0.92, so adopting K_e = 1.0 is
+                                                                                 conservative here
+K_d (wind directionality factor)        K_d = 0.85                               ASCE 7-22 Table 26.6-1, main
+                                                                                 wind-force resisting systems —
+                                                                                 buildings
+
+
+3. Velocity pressure
+The velocity pressure at mean roof height h = 6.4 m is computed per ASCE 7-22 Eq. 26.10-1:
+q_z = 0.00256 · K_z · K_zt · K_e · V² = 0.00256 · 0.91 · 1.0 · 1.0 · (96)² = 21.5 psf. Per ASCE 7-22 the wind
+directionality factor K_d is applied in the design pressure equation (not the velocity pressure equation).
+Arithmetic check: 0.00256 × 0.91 = 0.0023296; × 96² = × 9216 = 21.469 psf, rounded to q_z = 21.5 psf. In SI, 21.5
+psf × 47.88 Pa/psf ≈ 1029 Pa.
+
+4. Windward wall design pressure
+For the main wind-force resisting system on an enclosed rigid building, the wall pressure on the windward face is
+taken as
+p_w = q_z · G · C_p · K_d = 21.5 · 0.85 · 0.8 · 0.85 = 12.41 psf, reported as 12.4 psf, which is 594 Pa at 1 psf =
+47.88 Pa.
+Where:
+• G = 0.85 — gust-effect factor for a rigid building (natural frequency > 1 Hz), ASCE 7-22 §26.11.1;
+• C_p = 0.8 — external pressure coefficient for the windward wall of an enclosed building, ASCE 7-22 Figure
+   27.3-1;
+• K_d = 0.85 — as tabulated in §2.1a above.
+Arithmetic check: 21.5 × 0.85 = 18.275; × 0.8 = 14.62; × 0.85 = 12.427 psf → rounded to 12.4 psf. Conversion: 12.4 ×
+47.88 = 593.7 Pa → rounded to 594 Pa.
+
+Pressure summary — Ocotillo wall assembly, mean roof height h = 6.4 m
+Surface                 C_p                     Design pressure p =     US (psf)                SI (Pa)
+                                                q_z · G · C_p · K_d
+Windward wall           +0.8                    21.5 · 0.85 · 0.8 ·     +12.4 psf               +594 Pa
+                                                0.85
+Leeward wall            −0.5                    q_z · G · C_p · K_d = −7.8 psf                  −372 Pa
+                                                1029 · 0.85 · (−0.50) ·
+                                                0.85
+Side walls              −0.7                    −0.7 · q_z · G · K_d    −10.86 psf              −520 Pa
+Roof                    varies                  Per ASCE 7-22 Fig.      varies                  varies
+                                                27.3-1 by roof slope
+                                                and wind direction
+
+Signs follow the ASCE convention: positive pressure acts toward the surface, negative pressure (suction) acts away
+from the surface. The controlling load combinations for the wall panel and its ties are the strength-design
+combinations of ASCE 7-22 Chapter 2 with the wind load W taken from this basis; those combinations are outside the
+scope of this memo and will be applied in the structural check itself.
+Authority. The design pressures in the table above are the governing values for the Section 3.2 structural wind-load
+extraction. Any surface pressure produced by the CFD probe extraction for this load case that does not agree in
+magnitude with the corresponding row above shall be reconciled against this memo before appearing in any
+client-facing deliverable. Peer-review item 9 tracks that reconciliation to close.
+
+5. Section 3.1 versus Section 3.2 — the two load cases must not be conflated
+This load case (SOW §3.2) is separate from the Section 3.1 wildfire exposure matrix. Section 3.1 runs at 5–12 m/s
+(11.2–26.8 mph), where the velocity pressure is approximately
+q_z ~ 0.00256 · 0.91 · (11.2 to 26.8)² ~ 0.29 to 1.68 psf ~ 14-80 Pa,
+and windward wall loading is on the order of 60 Pa. A pressure reported from the §3.1 case cannot be checked
+against the boundary conditions of the §3.2 case, and vice versa. The two must not be conflated.
+Practically, this has two consequences for anyone reading downstream case files, probe rollups, or draft-report
+tables:
+1. A pressure reported at the wall surface of a Section 3.1 wildfire-matrix case that is on the order of tens of pascals is
+consistent with the boundary conditions of that case and is not to be compared to the 594 Pa windward pressure of
+this Section 3.2 case. 2. Section 3.2 results must be cross-checked against the boundary conditions documented in
+this memo per the procedure in the firm's Units and Conversions SOP (§4) before rollup to any deliverable.
+Both cases share the same wall assembly geometry (OAS-WUI-01_revC) and the same nominal site air density (1.2
+kg/m³), but the physical regimes, boundary conditions, and reported quantities are otherwise disjoint.
+
+6. References
+External-standard references have been abstracted and cited per the firm's External Standards Digest (rev 1).
+No proprietary text is reproduced. Digest citations used in this memo:
+• ASCE 7-22, Chapter 26 — Wind Loads: General Requirements. §26.5 (basic wind speed maps for Risk
+   Category I–IV), §26.6 (wind directionality factor K_d, Table 26.6-1), §26.7 (surface roughness and exposure
+   category), §26.8 (topographic factor K_zt), §26.9 (ground elevation factor K_e; K_e = 1.0 permitted at all
+   elevations as conservative), §26.10 (velocity pressure equation and Table 26.10-1 for K_z), §26.11 (gust-effect
+   factor G for rigid buildings).
+• ASCE 7-22, Chapter 27 — Wind Loads on Buildings: Main Wind Force Resisting System (Directional
+   Procedure). §27.3 and Figure 27.3-1 (external pressure coefficients C_p for enclosed buildings — windward,
+   leeward, side walls, and roof by slope and wind direction).
+• CFDME External Standards Digest rev 1. Firm-internal restatements of the ASCE 7-22 §26 and §27
+   provisions above; used as the working reference for this project.
+• CFDME Units and Conversions SOP rev 2, §3 (1 psf = 47.88 Pa) and §4 (magnitude cross-check
+   against boundary conditions before rollup).
+• CFDME-2025-041 SOW, §3.2 - scope of the structural wind-load extraction; §3.1 - scope of the wildfire
+   exposure matrix (referenced here only to record the boundary between the two cases).
+
+Prepared and stamped by:
+Gordon Selby, PE Owner and Principal Engineer, The CFD Mechanical Engineer, LLC AZ PE #48213 Date:
+10/09/2025
+[Professional Engineer's seal — Gordon Selby, PE — Arizona Registration No. 48213 — affixed to original]
+Stamp block: CFD thermal analysis and derived design pressures — structural wind-load basis per ASCE 7-22 §§26
+and 27. Fire-resistance rating and structural adequacy of the assembly are certified separately by others.
+

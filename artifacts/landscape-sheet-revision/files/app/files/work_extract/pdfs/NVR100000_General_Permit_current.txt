@@ -1,0 +1,542 @@
+                                         STATE OF NEVADA
+                        DIVISION OF ENVIRONMENTAL PROTECTION
+                                        Bureau of Water Pollution Control
+
+
+                                 GENERAL PERMIT NVR100000
+                     Discharges of Stormwater Associated with Construction Activity
+           Issued under the authority of Chapter 445A of the Nevada Revised Statutes and the corresponding
+         provisions of the Nevada Administrative Code, and pursuant to the delegation of the National Pollutant
+                         Discharge Elimination System (NPDES) program to the State of Nevada.
+
+
+            Permit Number:                 NVR100000
+            Permit Type:                   General Permit — Statewide (Construction Stormwater)
+            Issuing Authority:             Nevada Division of Environmental Protection (NDEP),
+                                           Bureau of Water Pollution Control
+            Original Effective Date:       01 / 01 / 2020
+            Original Expiration Date:      12 / 31 / 2024
+
+
+                                       PERMIT-CYCLE STATUS NOTICE
+        This permit has NOT BEEN REISSUED as of the date of this document. Coverage under this
+        permit is ADMINISTRATIVELY CONTINUED pending renewal, pursuant to Nevada
+        Administrative Code and the terms of this permit, and this permit therefore remains the
+        OPERATIVE PERMIT for discharges of stormwater associated with construction activity in
+        Nevada.
+        Operators presently authorized to discharge under NVR100000 shall continue to comply with all
+        terms and conditions of this permit during the period of administrative continuation. NDEP will
+        provide public notice of the reissued permit when it is issued, together with any recertification
+        requirements applicable to existing authorizations.
+
+
+ Signed at Carson City, Nevada:
+
+
+  _______________________________________________
+  Administrator
+  Nevada Division of Environmental Protection
+
+ Nevada Division of Environmental Protection
+ Bureau of Water Pollution Control
+ 901 South Stewart Street, Suite 4001
+ Carson City, Nevada 89701-5249
+ Telephone: (775) 687-4670
+
+
+NVR100000                                                Page 1                                   State of Nevada — NDEP
+General Permit NVR100000                                                            NDEP — Bureau of Water Pollution Control
+
+
+
+                 Page intentionally left blank following cover page for pagination in printed distribution.
+
+
+
+
+NVR100000                                                 Page 2                                      State of Nevada — NDEP
+General Permit NVR100000                                                         NDEP — Bureau of Water Pollution Control
+
+
+
+                               PART 1 — PURPOSE AND AUTHORITY
+ 1.1 Purpose
+     The purpose of NVR100000 (referred to throughout as the “General Permit”) is to authorize, under conditions
+ specified herein, the discharge of stormwater associated with construction activity to waters of the State of Nevada.
+ This General Permit establishes the eligibility criteria, application procedures, effluent conditions, Stormwater
+ Pollution Prevention Plan (SWPPP) requirements, inspection and recordkeeping standards, and enforcement
+ provisions applicable to construction-site operators who obtain and maintain coverage under it.
+
+ 1.2 Authority
+ This General Permit is issued by the Administrator of the Division of Environmental Protection (NDEP) pursuant to:
+        • NRS Chapter 445A (Water Pollution Control);
+        • NAC Chapter 445A and the water pollution control regulations promulgated thereunder;
+        • Section 402(p) of the federal Clean Water Act (33 U.S.C. § 1342(p)) and the corresponding NPDES
+          stormwater regulations at 40 C.F.R. Part 122; and
+        • The delegation of the NPDES program to the State of Nevada.
+
+ 1.3 Geographic Scope
+     This General Permit applies statewide except in areas where an NPDES program has been separately delegated
+ to another authority. Where any provision of this General Permit conflicts with a more stringent requirement of a
+ duly adopted local Municipal Separate Storm Sewer System (MS4) program, the more stringent provision governs
+ the operator’s obligations to that MS4.
+
+ 1.4 Definitions
+ For the purposes of this General Permit, terms shall have the meanings set forth in NRS Chapter 445A, NAC
+ Chapter 445A, 40 C.F.R. § 122.2, and 40 C.F.R. § 122.26, except as otherwise defined here. In particular:
+        • “Operator” means any person who has operational control over construction plans and specifications,
+          including the ability to make modifications to those plans and specifications, or who has day-to-day
+          operational control of activities at a construction site necessary to ensure compliance with the SWPPP.
+        • “Construction activity” means clearing, grading, excavation, and other land-disturbing activity that results
+           in the disturbance of one (1) or more acres of total land area, or less than one (1) acre where the
+           disturbance is part of a larger common plan of development or sale that will ultimately disturb one (1) or
+           more acres.
+        • “Coverage” means the operator’s authorization to discharge under this General Permit, established by
+          NDEP’s written authorization following a complete Notice of Intent, and terminated by NDEP’s
+          acceptance of a Notice of Termination.
+        • “SWPPP” means the Stormwater Pollution Prevention Plan required by Part 5.
+        • “Storm event” means a discrete precipitation event, whether rain, snowmelt, or a combination thereof,
+          with an associated total precipitation depth measured at the construction site or the nearest representative
+          gauge.
+
+                             PART 2 — ELIGIBILITY FOR COVERAGE
+ 2.1 Persons Eligible
+ The following operators of construction activity in Nevada are eligible to seek coverage under this General Permit:
+
+NVR100000                                               Page 3                                   State of Nevada — NDEP
+General Permit NVR100000                                                           NDEP — Bureau of Water Pollution Control
+
+
+
+    (1) Operators of construction sites that disturb one (1) or more acres of total land area;
+    (2) Operators of construction sites that disturb less than one (1) acre where the disturbance is part of a larger
+        common plan of development or sale that will ultimately disturb one (1) or more acres; and
+    (3) Operators of construction support activity (including but not limited to concrete or asphalt batch plants,
+        equipment staging yards, and material storage areas) that directly supports a construction site otherwise
+        eligible under this Part, provided the support activity is not required to obtain a separate NPDES permit.
+
+ 2.2 Discharges Authorized
+ Subject to compliance with all terms and conditions of this General Permit, an operator with coverage may
+ discharge:
+    (1) Stormwater associated with construction activity;
+    (2)    The following allowable non-stormwater discharges, provided they are identified in the SWPPP and
+          appropriate control measures are implemented:
+            • Discharges from firefighting activities;
+            • Fire hydrant flushings;
+            • Water used to wash vehicles where detergents are not used;
+            • Water used to control dust;
+            • Potable water sources including uncontaminated waterline flushings;
+            • Routine external building washdown that does not use detergents;
+            • Pavement washwaters where spills or leaks of toxic or hazardous materials have not occurred and
+              where detergents are not used;
+            • Uncontaminated air conditioning or compressor condensate;
+            • Uncontaminated ground water or spring water; and
+            • Foundation or footing drains where flows are not contaminated with process materials.
+
+ 2.3 Discharges Not Authorized
+ This General Permit does not authorize:
+    (1) Stormwater discharges associated with industrial activity other than construction, as defined at 40 C.F.R. §
+        122.26(b)(14);
+    (2) Discharges of dredged or fill material subject to permitting under Section 404 of the Clean Water Act;
+    (3) Discharges to any waterbody where NDEP has determined that the receiving water is impaired by a pollutant
+        of concern for construction activity and where the discharge is not consistent with an applicable Total
+        Maximum Daily Load (TMDL);
+    (4) Discharges of contaminated ground water; or
+    (5) Any discharge for which NDEP has provided written notice that coverage under this General Permit is not
+        available and that an individual permit is required.
+
+ 2.4 NDEP Right to Require an Individual Permit
+      NDEP may, at any time and upon written notice to the operator, require any person eligible for coverage under
+ this General Permit to apply for and obtain an individual NPDES permit. The reasons for such a requirement may
+ include, without limitation, the character of the receiving water, the nature of the construction activity, prior
+ noncompliance, or any other factor NDEP determines is relevant to protection of water quality.
+
+
+NVR100000                                                Page 4                                    State of Nevada — NDEP
+General Permit NVR100000                                                            NDEP — Bureau of Water Pollution Control
+
+
+
+                      PART 3 — NOTICE OF INTENT (NOI) PROCEDURES
+ 3.1 Requirement to File
+     Any operator seeking coverage under this General Permit shall file with NDEP a complete Notice of Intent
+ (NOI) on the form prescribed by NDEP. Coverage does not commence until the operator has received written
+ authorization from NDEP as provided in Section 3.5.
+
+ 3.2 Timing
+     A complete NOI shall be filed with NDEP not less than fourteen (14) calendar days prior to the commencement
+ of construction activity at the site. Operators are advised that NDEP may require additional time to review NOIs that
+ involve discharges to sensitive receiving waters, multiple operators, phased developments, or other circumstances
+ warranting extended review.
+
+ 3.3 Content
+ A complete NOI shall include, at minimum:
+    (1) The legal name, mailing address, telephone number, and email address of each operator;
+    (2) The name and physical location of the construction site, including latitude and longitude to at least four
+        decimal places, county, and nearest municipality;
+    (3) The name of the receiving water(s) and, where applicable, the name of any MS4 that receives the discharge
+        before the discharge reaches waters of the State;
+    (4) The estimated commencement date and estimated completion date of construction activity;
+    (5) The total area of the site and the total area to be disturbed, each to the nearest tenth of an acre;
+    (6) A statement that a SWPPP compliant with Part 5 has been prepared and is available for review at the site or
+        at an alternate location identified in the NOI;
+    (7)    Certification, signed in accordance with the signatory requirements of 40 C.F.R. § 122.22, that the
+          information provided is true, accurate, and complete and that the operator has read and agrees to comply
+          with the terms of this General Permit;
+    (8) Payment of the NOI processing fee then in effect; and
+    (9) Such additional information as NDEP may require by form or written guidance.
+
+ 3.4 Multiple Operators
+     Where more than one operator meets the definition of “operator” for the same construction site, each operator
+ shall submit a separate NOI. Operators may divide operational responsibilities among themselves by written
+ agreement, but each operator remains individually responsible for compliance with the terms of this General Permit
+ applicable to the activities under that operator’s control.
+
+ 3.5 Written Authorization
+     Upon determining that a submitted NOI is administratively complete and that the proposed discharge is eligible
+ for coverage, NDEP shall issue to the operator a written authorization letter bearing an authorization tracking
+ number. Coverage under this General Permit for the specific site identified in the NOI commences on the effective
+ date stated in the written authorization letter. If NDEP finds the NOI to be incomplete or the discharge ineligible,
+ NDEP shall issue written notice to that effect.
+
+
+
+
+NVR100000                                                  Page 5                                    State of Nevada — NDEP
+General Permit NVR100000                                                            NDEP — Bureau of Water Pollution Control
+
+
+
+ 3.6 Modifications
+     An operator with coverage shall submit a written modification to its NOI within thirty (30) days of any change
+ in operator, in the total area of disturbance in excess of the amount stated in the NOI, in the receiving water, or in
+ any other information the accuracy of which is material to NDEP’s determination of eligibility.
+
+               PART 4 — NOTICE OF TERMINATION (NOT) PROCEDURES
+ 4.1 Requirement to File
+     An operator shall file with NDEP a complete Notice of Termination (NOT) on the form prescribed by NDEP
+ when the conditions for termination set forth in Section 4.2 have been met. Coverage does not end until NDEP has
+ accepted the NOT as provided in Section 4.4.
+
+ 4.2 Conditions for Termination
+ An operator may file a NOT only when one or more of the following conditions has been met for the acreage
+ covered under the operator’s authorization:
+    (1) Final stabilization has been achieved on all portions of the site for which the operator is responsible, as
+        defined in Section 4.3;
+    (2) Another operator has assumed control over all areas of the site that have not been finally stabilized, and that
+        new operator has obtained coverage in its own name;
+    (3) Coverage has been transferred to another permit; or
+    (4) For residential construction only, temporary stabilization has been completed and the residence has been
+        transferred to the homeowner.
+
+ 4.3 Final Stabilization
+ Final stabilization is achieved when:
+    (1) All soil disturbing activities at the site have been completed; and
+    (2) A uniform perennial vegetative cover with a density of at least seventy percent (70%) of the native
+        background vegetative cover for the area has been established on all unpaved areas and areas not covered by
+        permanent structures; or equivalent permanent stabilization measures (such as riprap, gabions, or geotextiles)
+        have been employed on those unpaved areas.
+
+ 4.4 Acceptance by NDEP
+     Coverage terminates on the date NDEP accepts the NOT in writing. Filing of a NOT does not itself terminate
+ coverage; the operator remains subject to all terms and conditions of this General Permit until NDEP’s written
+ acceptance is issued. NDEP may decline to accept a NOT that is incomplete, that misstates the condition of the site,
+ or where NDEP has reason to believe that final stabilization has not been achieved.
+
+ 4.5 Effect of Termination
+      Upon acceptance of a NOT, the operator is no longer authorized to discharge stormwater associated with
+ construction activity from the acreage identified in the NOT under this General Permit. Any subsequent construction
+ activity on that acreage that meets the eligibility thresholds of Part 2 requires the filing of a new NOI and receipt of a
+ new written authorization from NDEP.
+
+
+
+
+NVR100000                                                 Page 6                                     State of Nevada — NDEP
+General Permit NVR100000                                                          NDEP — Bureau of Water Pollution Control
+
+
+
+          PART 5 — STORMWATER POLLUTION PREVENTION PLAN (SWPPP)
+                         CONTENT REQUIREMENTS
+ 5.1 General
+     Each operator seeking or maintaining coverage under this General Permit shall prepare, implement, and
+ maintain a Stormwater Pollution Prevention Plan (SWPPP) for the construction site. The SWPPP shall be completed
+ and signed prior to the submission of the NOI and shall be updated as necessary throughout the term of coverage.
+ The SWPPP shall be kept current at all times and shall reflect the actual site conditions and control measures in
+ place.
+
+ 5.2 Required Contents
+ At a minimum, the SWPPP shall include the following:
+   A. Site Description
+    (1) The nature of the construction activity;
+    (2) The intended sequence of major construction activity, with estimated dates for the commencement and
+        completion of each major phase;
+    (3) The total area of the site and the estimated area to be disturbed;
+    (4)     A description of existing site conditions, including topography, soils (with reference to a current
+          geotechnical or soils report where available), vegetation, and any surface waters on or immediately adjacent
+          to the site;
+    (5) The name(s) of the receiving water(s) and, where applicable, the MS4 that receives the discharge;
+    (6) Latitude and longitude of the site to at least four decimal places; and
+    (7) Site maps showing the drainage areas, direction of stormwater flow, locations of discharge points, locations
+        of all major structural and non-structural control measures, locations of areas of soil disturbance, locations of
+        areas of stabilization, and locations of any areas of concentrated waste storage.
+   B. Identification of Potential Pollutant Sources
+ A description, by area of the site, of potential pollutant sources associated with the construction activity, including
+ sediment, chemicals, fuels, construction materials, concrete and mortar washouts, sanitary waste, and any hazardous
+ or toxic substances stored, used, or generated on site.
+   C. Control Measures — Erosion and Sediment
+ Selection, design specifications, and installation and maintenance procedures for the erosion and sediment control
+ best management practices (BMPs) implemented on site, including but not limited to perimeter sediment controls,
+ inlet protection, stabilized construction entrances, stockpile controls, dust control, sediment traps or basins where
+ applicable, and phasing of soil disturbance to minimize the area of exposed soil at any one time.
+   D. Control Measures — Good Housekeeping and Materials Management
+ Procedures for material delivery and storage, spill prevention and response, concrete and mortar washout, sanitary
+ waste and portable toilet management, vehicle and equipment fueling and maintenance, dewatering, and disposal of
+ solid waste and hazardous waste.
+   E. Stabilization Practices
+ A schedule of temporary and permanent stabilization practices, including the criterion that stabilization measures
+ shall be initiated on any area of disturbed soil where construction activities have permanently ceased, or have
+ temporarily ceased and will not resume within fourteen (14) days, and shall be completed within fourteen (14) days
+ after such cessation, subject to the exceptions permitted by 40 C.F.R. Part 450.
+
+NVR100000                                                 Page 7                                   State of Nevada — NDEP
+General Permit NVR100000                                                         NDEP — Bureau of Water Pollution Control
+
+
+
+   F. Post-Construction Stormwater Management
+ Where required by an applicable local program or by NDEP, a description of the permanent (post-construction)
+ stormwater controls to be installed as part of the site, including sizing, location, and operation and maintenance
+ requirements.
+   G. Inspection and Corrective Action Procedures
+ The inspection frequency required by Part 6, the identification of qualified personnel to perform inspections, the
+ inspection report form to be used, and the procedure for identifying and correcting deficiencies.
+   H. Recordkeeping and Reporting
+ The recordkeeping practices required by Part 7 and the format and location at which inspection reports, corrective
+ action records, and other required documentation will be maintained.
+   I. Operator Certifications and Signatures
+ Certifications by each operator meeting the signatory requirements of 40 C.F.R. § 122.22, and a log of any
+ modifications to the SWPPP with dates and initials.
+   J. References and Attachments
+ References to any local BMP guidance manuals or design standards adopted for use at the site (including any Las
+ Vegas Valley or other regional construction site BMP guidance manuals where applicable), and attachments
+ including the site map(s), inspection forms, subcontractor certifications, and NDEP authorization letter.
+
+ 5.3 Availability of SWPPP
+     The SWPPP shall be maintained at the construction site or at an alternate location identified in the NOI and shall
+ be immediately available upon request to NDEP, to the operator of any receiving MS4, and to the local building or
+ public works authority. The operator shall make the SWPPP available to the public in accordance with 40 C.F.R. §
+ 122.44(k).
+
+ 5.4 Amendments
+ The SWPPP shall be amended when:
+    (1) A change in design, construction, operation, or maintenance occurs at the site that has, or may have, a
+        significant effect on the discharge of pollutants to waters of the State;
+    (2) Inspections or investigations by the operator, NDEP, or an authorized MS4 indicate that the SWPPP is not
+        effective in reducing pollutants in the discharge;
+    (3) The site or the phase of construction covered under this General Permit changes in a way that materially
+        affects the site description, potential pollutant sources, or control measures; or
+    (4) NDEP or an authorized MS4 requires an amendment in writing.
+
+                                PART 6 — INSPECTION FREQUENCY
+ 6.1 Routine Inspections
+     The operator shall cause the site to be inspected by qualified personnel not less than once every seven (7)
+ calendar days for the entire period during which coverage is in effect.
+
+
+
+
+NVR100000                                                Page 8                                  State of Nevada — NDEP
+General Permit NVR100000                                                           NDEP — Bureau of Water Pollution Control
+
+
+
+ 6.2 Storm-Event Inspections
+      In addition to the routine weekly inspections required by Section 6.1, the operator shall cause the site to be
+ inspected within twenty-four (24) hours after the end of any storm event with a total precipitation depth greater than
+ 0.25 inch, as measured at the construction site or at the nearest representative gauge identified in the SWPPP. Where
+ a storm-event inspection is performed within twenty-four (24) hours of a scheduled routine inspection, the two may
+ be combined into a single inspection report clearly identifying both bases.
+
+ 6.3 Reduced Frequency in Inactive or Stabilized Areas
+     For areas of the site that have been temporarily or finally stabilized, or where construction activity has been
+ suspended due to frozen conditions, the operator may reduce the routine inspection frequency to once per month,
+ provided that the reduced frequency is documented in the SWPPP together with the areas to which it applies.
+ Storm-event inspection requirements under Section 6.2 continue to apply.
+
+ 6.4 Inspection Content
+ Each inspection shall, at a minimum, evaluate:
+    (1) The condition of each installed erosion and sediment control BMP;
+    (2) Locations where vehicles enter and exit the site, for evidence of off-site sediment tracking;
+    (3) Locations of stockpiles, staging areas, and material and waste storage;
+    (4) Locations of concrete and mortar washouts;
+    (5) Points of discharge from the site to receiving waters or the MS4, for evidence of sediment, turbidity, oil
+        sheen, or other indicators of pollutant discharge;
+    (6) Areas of the site that are subject to soil disturbance and areas that have been stabilized; and
+    (7) The status of any corrective actions identified in prior inspections.
+
+ 6.5 Inspection Report
+ The inspector shall prepare a written inspection report for each inspection. The report shall include:
+    (1) The date and time of the inspection and, for storm-event inspections, the date, time, and total depth of the
+        storm event;
+    (2) The name and title of the inspector and a certification that the inspector is qualified within the meaning of
+        Section 6.6;
+    (3) Weather conditions at the time of inspection and since the last inspection;
+    (4) Observations for each area of the site, and identification of any deficiencies;
+    (5) Corrective actions required, the responsible party, and the date by which the corrective action is to be
+        completed; and
+    (6) The signature of the inspector and, where required by the SWPPP, of the operator’s designated site
+        representative.
+
+ 6.6 Qualified Personnel
+      Inspections shall be performed by personnel who are knowledgeable in the principles and practices of erosion
+ and sediment control and stormwater management, who possess the skills necessary to assess conditions at the site
+ that could impact stormwater quality, and who are authorized by the operator to take, or to direct others to take, the
+ corrective actions identified during inspections.
+
+
+
+NVR100000                                                 Page 9                                   State of Nevada — NDEP
+General Permit NVR100000                                                           NDEP — Bureau of Water Pollution Control
+
+
+
+ 6.7 Corrective Actions
+     Where an inspection identifies a control measure that is not functioning as intended or where site conditions
+ have changed such that the existing controls are inadequate, the operator shall implement corrective action as soon
+ as practicable and in any event within seven (7) calendar days of the identifying inspection, unless a shorter period is
+ established by the SWPPP or by NDEP.
+
+                                      PART 7 — RECORDKEEPING
+ 7.1 Records to be Maintained
+ The operator shall maintain, at the construction site or at an alternate location identified in the NOI, the following
+ records:
+    (1) The complete SWPPP, together with all amendments and the log of amendments;
+    (2) The NOI and NDEP written authorization letter;
+    (3) Each inspection report prepared under Part 6, together with any accompanying photographs, sketches, or
+        field notes;
+    (4) Records of all corrective actions taken, including the date of the deficiency, the date of the corrective action,
+        the party responsible, and, where applicable, verification that the corrective action was effective;
+    (5) Records of all training provided to personnel with SWPPP responsibilities, including the topics covered and
+        the dates and names of attendees;
+    (6) Records of any spill or release of a reportable quantity of any hazardous or toxic substance and of the
+        response actions taken;
+    (7) Rainfall records used for purposes of Section 6.2, or reference to the representative gauge relied upon;
+    (8) Copies of any correspondence with NDEP, with any receiving MS4, or with any other regulatory authority
+        regarding the construction activity; and
+    (9) The NOT, once filed, and NDEP’s written acceptance of the NOT, once received.
+
+ 7.2 Retention Period
+     Records required by this Part shall be retained for a period of not less than three (3) years after the date NDEP
+ accepts the NOT for the site, or such longer period as may be required by NDEP, by NRS Chapter 445A, or by 40
+ C.F.R. § 122.41(j).
+
+ 7.3 Availability of Records
+     Records required by this Part shall be made available upon request to NDEP, to the operator of any receiving
+ MS4, to the local building or public works authority acting within its jurisdiction, and to any other authority having
+ lawful right of access to the records under state or federal law.
+
+ 7.4 Electronic Records
+     Records may be maintained in electronic form, provided that they are legible, complete, and retrievable within a
+ reasonable time upon request, and provided that any signatures required under this General Permit meet the
+ requirements of 40 C.F.R. § 122.22 as applied to electronic signatures.
+
+
+
+
+NVR100000                                                Page 10                                   State of Nevada — NDEP
+General Permit NVR100000                                                          NDEP — Bureau of Water Pollution Control
+
+
+
+     PART 8 — STANDING PARAGRAPH ON PERMIT CYCLE AND COVERAGE
+      Where this permit is administratively continued pending renewal, existing authorizations for coverage remain in
+ effect under the continued permit for the period of continuation. Where this permit is reissued, permittees with
+ existing authorizations are required to recertify their coverage under the reissued permit within the timeframe
+ specified in the reissued permit; reissuance does not automatically terminate coverage. In all cases, the permit cycle
+ (reissuance or administrative continuation) neither creates nor cancels coverage for any specific site. Coverage for a
+ specific site begins when the operator submits a complete Notice of Intent and receives written authorization from
+ NDEP, and ends when the operator submits an accepted Notice of Termination. Site coverage is independent of the
+ permit-cycle status.
+      Operators are cautioned that the operative status of NVR100000 as a permit instrument is a distinct question
+ from whether any particular site holds coverage under it. NDEP does not maintain, and will not infer, coverage for a
+ specific site from the permit-cycle status alone. Where an operator is uncertain whether a site holds current
+ coverage, the operator shall consult the NDEP authorization letter issued in response to the original NOI, together
+ with any subsequent NOT filed and its acceptance status, and shall contact the Bureau of Water Pollution Control if
+ the authorization file for the site is incomplete or ambiguous.
+
+                           PART 9 — ENFORCEMENT AND PENALTIES
+ 9.1 Compliance Obligation
+     Compliance with the terms and conditions of this General Permit is the responsibility of each operator with
+ coverage. The failure of any subcontractor, agent, or other party retained by the operator does not relieve the
+ operator of that responsibility.
+
+ 9.2 Duty to Mitigate
+    The operator shall take all reasonable steps to minimize or prevent any discharge in violation of this General
+ Permit that has a reasonable likelihood of adversely affecting human health or the environment.
+
+ 9.3 Enforcement Authority
+ Any violation of this General Permit, of NRS Chapter 445A, or of NAC Chapter 445A is subject to enforcement by
+ NDEP in accordance with applicable statute and regulation. Enforcement responses may include, without limitation:
+    (1) Issuance of a written notice of violation;
+    (2) Issuance of an order requiring compliance, corrective action, or cessation of the activity;
+    (3) Assessment of administrative civil penalties under NRS 445A.675 in an amount not to exceed the maximum
+        authorized by statute per day of violation;
+    (4) Referral to the Attorney General for civil action, including the imposition of civil penalties under NRS
+        445A.700;
+    (5) Referral for criminal prosecution under NRS 445A.705 where the violation is knowing, willful, or the result
+        of criminal negligence; and
+    (6) Revocation of the operator’s authorization to discharge under this General Permit and, where warranted,
+        denial of future coverage.
+
+
+
+
+NVR100000                                               Page 11                                   State of Nevada — NDEP
+General Permit NVR100000                                                         NDEP — Bureau of Water Pollution Control
+
+
+
+ 9.4 Federal Enforcement
+     Nothing in this Part limits the authority of the United States Environmental Protection Agency to enforce the
+ terms of this General Permit under the Clean Water Act, including the assessment of federal civil and criminal
+ penalties.
+
+ 9.5 Right of Entry
+     NDEP and its authorized representatives shall be permitted at all reasonable times, upon presentation of
+ credentials, to enter upon the premises of any construction site covered under this General Permit for the purposes of
+ inspecting the site, reviewing records, sampling any discharge, and observing the implementation of the SWPPP.
+
+ 9.6 Reporting of Noncompliance
+     The operator shall report to NDEP, in writing, any instance of noncompliance with this General Permit that may
+ endanger human health or the environment. Oral notice shall be given within twenty-four (24) hours of the operator
+ becoming aware of the noncompliance; a written report shall follow within five (5) days and shall contain a
+ description of the noncompliance, its cause, the period during which it occurred, and the steps taken or planned to
+ prevent its recurrence.
+
+ 9.7 Severability
+     The provisions of this General Permit are severable. If any provision, or the application of any provision to any
+ operator or set of circumstances, is held invalid, the remainder of this General Permit, and the application of that
+ provision to other operators or circumstances, shall not be affected.
+
+                            APPENDIX A — CONTACT INFORMATION
+ Nevada Division of Environmental Protection
+ Bureau of Water Pollution Control
+ 901 South Stewart Street, Suite 4001
+ Carson City, Nevada 89701-5249
+ Telephone: (775) 687-4670
+
+ Correspondence relating to specific site authorizations should reference the authorization tracking number issued in
+ the NDEP written authorization letter for that site.
+
+
+
+
+                                         End of General Permit NVR100000.
+
+
+
+
+NVR100000                                               Page 12                                  State of Nevada — NDEP
+

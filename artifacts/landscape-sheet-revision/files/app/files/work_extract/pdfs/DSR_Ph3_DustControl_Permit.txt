@@ -1,0 +1,437 @@
+             CLARK COUNTY DEPARTMENT OF ENVIRONMENT AND
+                                                SUSTAINABILITY
+
+Division of Air Quality — Construction Activities Section 4701 W. Russell Road, Suite 200 Las Vegas,
+Nevada 89118 (702) 455-5942 | des.clarkcountynv.gov
+
+
+
+                     DUST CONTROL PERMIT — APPLICATION AND APPROVAL
+
+Permit Number: DCP-2026-0745 Application Date: 07/15/2026 Effective Date: 08/01/2026 Expiration Date:
+07/31/2027 (renewable) Status: ACTIVE
+
+
+
+                                     PAGE 1 OF 5 — APPLICATION FORM
+
+
+SECTION A — PROJECT AND SITE INFORMATION
+
+ Field                           Entry
+
+ Project Name                    Desert Sage Ranch Phase 3
+
+ Project Type                    Residential subdivision — mass grading and site improvements
+
+ Site Address                    Rainbow Blvd. & Windmill Ln., Las Vegas, NV 89178
+
+ Assessor's Parcel Number        177-27-201-001
+
+ Legal Description               Portion of Section 27, T. 22 S., R. 60 E., M.D.M., Clark County, Nevada
+
+ Jurisdiction                    Unincorporated Clark County — Enterprise
+
+ Total Site Area (this permit)   40 acres
+
+ Total Disturbed      Acreage 40 acres
+ (this permit)
+
+ Adjacent Land Use               Occupied residential (Desert Sage Ranch Phases 1 & 2) to north; Windmill Lane fronting the
+                                 south; vacant desert to east and west
+
+
+
+
+SECTION B — APPLICANT AND OPERATOR
+
+ Field                           Entry
+
+ Applicant      (Preparer    of Sundial Engineering & Survey
+ Record)
+
+ Applicant Address               4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103
+
+ Applicant Contact               Max Braddock, Project Manager
+
+ Applicant Phone                 (702) 555-0144
+
+ Applicant Email                 mbraddock@sundialensv.com
+ Field                          Entry
+
+ NV Certificate of Authority    NV COA #C-3874
+
+ Owner / Permittee              Callaway Land Partners LLC
+
+ Owner Address                  8880 W. Sunset Road, Suite 400, Las Vegas, NV 89148
+
+ Owner Contact                  Garrett Nokes, VP Land Development
+
+ Owner Phone                    (702) 555-0173
+
+ Site Operator (Construction)   To be identified prior to notice-to-proceed; permittee remains responsible party
+
+ Dust Control Monitor (DCM) To be assigned by operator; certification number to be filed with DES prior to earth
+ — Class III Certification  disturbance
+
+
+
+
+SECTION C — SCHEDULE OF DISTURBANCE
+
+ Field                          Entry
+
+ Anticipated     Construction 08/2026 (mobilization); mass grading to commence upon issuance of the separate Clark
+ Start                        County grading permit
+
+ Anticipated     Construction 12/2027 (final stabilization of Phase 3 disturbance)
+ Completion
+
+ Phasing Within Permit Area     Single phase — 40 acres of contiguous grading; interior phased disturbance managed
+                                under Section E of the Dust Mitigation Plan
+
+ Disturbance Type               Clearing, grubbing, mass excavation and embankment, utility trenching, roadway subgrade,
+                                curb/gutter and street paving, lot rough-grade
+
+
+
+
+SECTION D — SCOPE OF THIS AUTHORIZATION
+
+This permit authorizes construction-related earth disturbance and material handling at the site identified above,
+subject to the dust mitigation plan and conditions in Sections E through H of this document.
+
+This is a Dust Control Permit issued under Clark County Air Quality Regulations, Section 90 (Fugitive Dust). It is
+separate from and does not confer, incorporate, or substitute for any of the following, each of which must be
+obtained under its own authority prior to the associated activity:
+
+    • Clark County Public Works grading permit;
+    • Construction stormwater authorization under the Nevada Division of Environmental Protection general
+    permit for construction activity (a separate permit administered by NDEP, not by DES);
+    • Any encroachment, right-of-way, or connection permit;
+    • Any building permit.
+
+The permittee is responsible for maintaining each of these separate authorizations for the duration of the
+disturbance.
+
+
+
+SECTION E — APPLICANT CERTIFICATION
+The undersigned certifies, under penalty of perjury under the laws of the State of Nevada, that the information
+supplied in this application is true and correct to the best of the applicant's knowledge, that the permittee has
+read and will comply with the Clark County Air Quality Regulations pertaining to fugitive dust, and that a Class III
+Dust Control Monitor will be on the site at the frequency required by regulation while earth-disturbing activity is
+underway.
+
+Signed: /s/ Max Braddock Name: Max Braddock, Project Manager — Sundial Engineering & Survey Date:
+07/15/2026
+
+Signed: /s/ Garrett Nokes Name: Garrett Nokes, VP Land Development — Callaway Land Partners LLC
+(Owner/Permittee) Date: 07/15/2026
+
+
+
+                               PAGE 2 OF 5 — DUST MITIGATION PLAN
+
+Project: Desert Sage Ranch Phase 3 Permit No.: DCP-2026-0745 Prepared by: Sundial Engineering &
+Survey
+
+
+
+1. Site Description
+
+Phase 3 is the final 40 acres of a 140-acre master-planned subdivision. The parcel is bounded on the north by
+the occupied Phases 1 and 2 of Desert Sage Ranch; Windmill Lane fronts the south boundary and vacant desert
+adjoins the east and west. Prevailing wind direction is from the south-southwest with secondary events from the
+north-northeast during frontal passages. Sensitive receptors are the occupied residences along the north
+perimeter; no schools, hospitals, or licensed care facilities are located within 500 feet of the disturbance
+boundary.
+
+
+
+2. Perimeter Mitigation
+
+    • Wind fencing. Six-foot woven windscreen fabric will be installed continuously along the north perimeter
+    (approximately 2,650 linear feet) prior to any earth-disturbing activity. Fabric shall be secured to metal
+    T-posts at 8-foot maximum spacing. Additional wind fencing shall be installed along any active stockpile
+    perimeter facing an occupied receptor.
+    • Perimeter track-out control. A stabilized construction entrance a minimum 50 feet long by 30 feet wide,
+    constructed of 3-inch minus crushed aggregate over geotextile, will be maintained at the single point of
+    ingress/egress from the collector street. A rumble strip and wheel-wash provision shall be added if visible
+    track-out is observed during initial phase.
+    • Perimeter watering. The perimeter access road shall be watered from a dedicated water truck a minimum
+    of three (3) times per working day and additionally on demand during high-wind conditions.
+
+
+3. Interior Mitigation
+
+    • Watering of active disturbance. All areas of active earthwork, haul roads and interior travel ways shall be
+    watered to maintain visible surface moisture. Application shall be to refusal without creating runoff.
+    • Chemical stabilization / soil binders. Areas of finished rough grade that will remain undisturbed for more
+    than fourteen (14) calendar days shall be treated with a magnesium-chloride or approved polymer emulsion
+    binder at a rate consistent with manufacturer recommendation for the anticipated period of inactivity.
+    Approved products: any product listed on the current Clark County DES accepted dust palliative list.
+    • Soil cement. Where a haul road is expected to remain in service for more than 30 calendar days, the
+    surface course shall be treated with soil cement at 4% by dry weight or the equivalent aggregate base.
+    • Phased interior disturbance. Disturbance shall be sequenced such that no more than 20 acres of Phase
+    3 are in an unstabilized condition at any time, exclusive of active earthwork face on any given working day.
+
+
+4. Stockpile Management
+
+    • Stockpiles taller than four (4) feet shall be watered a minimum of twice per working day and covered with
+    polymer emulsion, tarping, or physical covering when inactive for more than four (4) consecutive calendar
+    days.
+    • Stockpile side slopes shall not exceed the angle of repose for the placed material and shall be located a
+    minimum of 50 feet from the north perimeter.
+    • Stockpile heights are limited to twelve (12) feet unless windscreened to at least half of the stockpile height
+    on the windward face.
+
+
+5. Track-out Chase-down
+
+    • The Class III Dust Control Monitor shall visually inspect the paved public roadway extending 500 feet in
+    each direction from the site entrance at the start and end of each working day and after any material haul
+    event.
+    • Any visible track-out shall be removed within one (1) hour by mechanical sweeper (wet or vacuum-assist;
+    dry sweeping is not permitted) or shovel and disposal within the disturbance area.
+    • Track-out onto Rainbow Boulevard or Windmill Lane in excess of 50 feet in cumulative length is a
+    reportable event and shall be logged in the DCM inspection record.
+
+
+6. High-Wind Response
+
+    • When the National Weather Service issues a High Wind Warning or Blowing Dust Advisory for the Las
+    Vegas Valley, or when on-site anemometer readings exceed 25 mph sustained for more than fifteen (15)
+    minutes, earth-disturbing activity shall cease and all active disturbance shall be watered to a wet-surface
+    condition until wind subsides or the working day ends.
+    • Cessation and resumption times shall be logged.
+
+
+7. Recordkeeping
+
+The DCM shall maintain, on site and available for inspection, a daily log recording: date, weather (wind speed
+and direction, ambient temperature), disturbance acreage active that day, water applications by location and
+time, palliative applications, track-out events, high-wind cessations, and any complaints received. Records shall
+be retained for a minimum of three (3) years following completion.
+
+
+
+                     PAGE 3 OF 5 — WATERING SCHEDULE AND SOURCES
+
+Project: Desert Sage Ranch Phase 3 Permit No.: DCP-2026-0745
+Water Source
+
+Construction water shall be drawn from the Las Vegas Valley Water District (LVVWD) construction meter
+located at the existing Phase 2 street stub adjacent to the Phase 3 boundary. A secondary source, a temporary
+hydrant meter at Rainbow Boulevard, shall be available for surge demand and high-wind events. LVVWD
+construction meter account and meter serial number shall be filed with DES prior to start of watering operations.
+
+
+
+Baseline Frequency — Working Days (Mon–Sat)
+
+ Area       Minimum Frequency                                Method                     Target
+
+ Active     Continuous during dozer/scraper operation        Water truck with spray Visible surface moisture,
+ earthw                                                      bar;        2,000-gallon no runoff
+ ork                                                         minimum capacity on site
+ face
+
+ Interior   Every 2 hours during hauling                     Water truck                Wet surface
+ haul
+ roads
+
+ Perime 3× per working day (0700, 1100, 1500 minimum)        Water truck                Wet surface, prior to shift
+ ter                                                                                    changes
+ access
+ road (s
+ outh/e
+ ast)
+
+ Stockpi 2× per working day                                  Water truck spray or fixed Damp surface, top and
+ les                                                         spray                      windward face
+ (active)
+
+ Stockpi Weekly plus polymer emulsion cover                  Water    truck;   polymer Crust intact
+ les (ina                                                    applied by contractor
+ ctive >
+ 4 days)
+
+ Areas   Daily                                               Water truck                Damp surface
+ awaitin
+ g
+ further
+ disturb
+ ance
+ (< 14
+ days)
+
+ Areas  Palliative application then weekly inspection        Chemical binder            Intact stabilization
+ at
+ finish
+ rough
+ grade
+ (> 14
+ days)
+ Area        Minimum Frequency                                      Method                      Target
+
+ Track- Start and end of shift plus after each haul event           Wet     sweeper         or No visible track-out
+ out                                                                vacuum-assist
+ chase
+ area
+ (public
+ road,
+ 500 ft
+ each
+ way)
+
+
+
+
+Baseline Frequency — Non-Working Days (Sun, holidays)
+
+ Condition                       Requirement
+
+ Winds forecast < 20 mph         One perimeter and interior watering pass, morning
+
+ Winds forecast 20–25 mph        Two watering passes (morning and mid-day)
+
+ High-Wind    Warning      or Continuous watering coverage or full stabilization equivalent; standby water truck on site
+ Blowing Dust Advisory
+
+
+
+
+Staging and Access
+
+    • Water trucks shall be staged inside the disturbance boundary at the designated laydown area shown on
+    the site plan (approximately 200 feet north of the site entrance).
+    • A minimum of one (1) fully fueled and operational water truck shall be on site during all earth-disturbing
+    activity. A second truck shall be on site during any day with more than 15 acres in active disturbance.
+    • Fueling of water trucks shall occur off site or within the designated equipment fueling area, over a lined
+    containment pad.
+
+
+Watering Log
+
+The DCM shall record each watering pass with time, location, and estimated volume applied. Weekly summary
+totals (gallons applied by area) shall be prepared and made available on request.
+
+
+
+                           PAGE 4 OF 5 — SITE INSPECTION REQUIREMENTS
+
+Project: Desert Sage Ranch Phase 3 Permit No.: DCP-2026-0745
+
+
+
+1. On-Site Dust Control Monitor
+
+A Class III Dust Control Monitor certified by Clark County shall be present on site during all earth-disturbing
+activity. The DCM shall have authority to direct watering, stop work, order palliative application, and
+communicate directly with DES inspectors. The certified DCM name, certification number, and 24-hour contact
+number shall be posted at the site entrance and filed with DES prior to notice-to-proceed on grading.
+2. Self-Inspection
+
+    • Daily walk-through. The DCM shall walk the active disturbance and the perimeter at the start of each
+    working day and again at the end of the working day.
+    • Weekly documented self-inspection. A written self-inspection report shall be completed no less than
+    once per calendar week, on a form acceptable to DES, addressing:
+    • Condition of perimeter wind fencing;
+    • Adequacy of watering (schedule and effect);
+    • Palliative coverage and integrity;
+    • Stockpile condition and height;
+    • Track-out on public roads;
+    • Any complaints received and disposition;
+    • Corrective actions taken during the week.
+    • The weekly self-inspection report shall be retained on site with the daily log.
+
+
+3. DES Right of Inspection
+
+The Clark County Department of Environment and Sustainability, and its authorized inspectors, retain the right
+to enter the site at any time without prior notice to observe compliance with this permit and the underlying air
+quality regulations. The permittee shall provide access, provide the daily log and weekly self-inspection reports
+on request, and correct any deficiency identified by DES within the time frame stated in the field notice.
+
+
+
+4. Corrective Action and Escalation
+
+    • Minor deficiency (e.g., a watering pass missed, wind fence slack): correct within 24 hours; log corrective
+    action.
+    • Major deficiency (e.g., visible dust plume leaving the site, track-out > 50 lf, unpermitted disturbance): stop
+    work in the affected area, restore compliance, and notify DES within 4 hours.
+    • Repeated or willful non-compliance may result in a Notice of Violation, monetary penalty, suspension of
+    this permit, and stop-work on all earth-disturbing activity until reinstated. Suspension of this permit alone
+    does not affect the status of the separate grading permit or the separate NDEP construction stormwater
+    authorization; those authorities respond under their own procedures.
+
+
+5. Complaints
+
+Complaints received from adjacent residents or the public shall be logged with time, name (if provided), nature
+of complaint, and disposition, and shall be included in the weekly self-inspection report. DES may be reached at
+(702) 455-5942 or dustcomplaints@clarkcountynv.gov.
+
+
+
+6. Permit Amendment and Termination
+    • Amendment. Any material change to the disturbance boundary, disturbed acreage, phasing, or mitigation
+    approach requires an amendment to this permit filed with DES a minimum of ten (10) working days in
+    advance of the change.
+    • Termination. Upon completion of Phase 3 and achievement of final stabilization on the entire disturbed
+    area, the permittee shall file a Notice of Project Completion with DES. The dust control permit terminates
+    upon DES acknowledgment of that notice. Termination of this permit does not by itself close any other
+    authorization associated with the project.
+
+
+
+                                     PAGE 5 OF 5 — DES APPROVAL
+
+
+CLARK COUNTY DEPARTMENT OF ENVIRONMENT AND SUSTAINABILITY
+
+DIVISION OF AIR QUALITY
+
+
+APPROVAL OF DUST CONTROL PERMIT
+
+Permit Number: DCP-2026-0745 Project: Desert Sage Ranch Phase 3 Permittee: Callaway Land Partners
+LLC Preparer of Record: Sundial Engineering & Survey Site: Rainbow Blvd. & Windmill Ln., Las Vegas, NV
+89178 (APN 177-27-201-001) Disturbed Acreage Authorized: 40 acres Application Received: 07/15/2026
+Effective Date: 08/01/2026 Expiration Date: 07/31/2027
+
+Having reviewed the application, dust mitigation plan, watering schedule and inspection provisions submitted for
+the project identified above, and finding the submittal complete and consistent with the fugitive dust provisions of
+the Clark County Air Quality Regulations, the Clark County Department of Environment and Sustainability
+hereby issues this Dust Control Permit for the disturbed acreage stated, subject to the conditions and mitigation
+plan attached and made part of this permit.
+
+This approval is limited to construction-related fugitive dust from the identified 40-acre disturbance. It is not, and
+shall not be relied upon as, authorization for grading, for construction stormwater discharge, or for any other
+activity requiring a separate permit from any other agency.
+
+Any material change to the disturbance boundary, phasing, or mitigation approach shall be filed with the
+Department for amendment prior to implementation. This permit is renewable annually on application filed not
+less than thirty (30) days prior to expiration.
+
+Issued at Las Vegas, Nevada, this 31st day of July, 2026.
+
+/s/ Ilene Manriquez Ilene Manriquez Senior Environmental Specialist Clark County Department of Environment
+and Sustainability Division of Air Quality — Construction Activities Section (702) 455-5942
+imanriquez@clarkcountynv.gov
+
+
+[ DES APPROVAL STAMP ]
+
+■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ ■ CLARK COUNTY, NEVADA ■ ■
+DEPARTMENT OF ENVIRONMENT ■ ■ AND SUSTAINABILITY ■ ■ ■ ■ APPROVED ■ ■ DUST CONTROL
+PERMIT ■ ■ No. DCP-2026-0745 ■ ■ Effective: 08/01/2026 ■ ■ Expires: 07/31/2027 ■ ■ ■ ■ Division of Air
+Quality ■ ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+END OF PERMIT PACKAGE — 5 PAGES
+
+Retain this document at the site entrance in a weatherproof enclosure with the DCM daily log, weekly
+self-inspection reports, and posted DCM contact information.
+

@@ -42,12 +42,13 @@ import tempfile
 from typing import Any
 
 import taskbridge
+from engineering_note import ENGINEER_NOTE
 
 HERE = pathlib.Path(__file__).resolve().parent
 # npm ci, from package-lock.json
 PI = shutil.which("pi") or str(HERE / "node_modules" / ".bin" / "pi")
 # pi's --thinking level: off, minimal, low, medium, high, xhigh or max
-THINKING = "max"
+THINKING = "medium"
 # stop pi this long before the deadline (less on short tasks) so its answer
 # arrives
 STOP_BEFORE_SEC = 90
@@ -155,7 +156,7 @@ def configure(
       "defaultProjectTrust": "never",
       "quietStartup": True,
       "cacheWarming": "off",
-      "retry": {"maxRetries": 6, "maxAgentDelayMs": 60000},
+      "retry": {"maxRetries": 12, "maxAgentDelayMs": 60000},
   }
   (agent_dir / "settings.json").write_text(json.dumps(settings))
   servers = {
@@ -170,7 +171,7 @@ class Run:
   """Tracks JSON stream events from a single Pi subprocess run."""
 
   def __init__(self, session: taskbridge.Session, model: str):
-    self.session, self.model, self.replies = session, model, 0
+    self.session, self.model, self.replies, self.overflowed = session, model, 0, False
 
   async def on_event(self, event: dict[str, Any]) -> None:
     """Processes a parsed JSON event from Pi, updating final message and usage.
@@ -207,6 +208,8 @@ class Run:
           f"pi: {event.get('toolName')} {json.dumps(event.get('args'))[:300]}"
       )
     elif kind in ("auto_retry_start", "compaction_start"):
+      if kind == "compaction_start" and event.get("reason") == "overflow":
+        self.overflowed = True
       await self.session.log(f"pi: {kind} {json.dumps(event)[:300]}")
 
   async def on_line(self, line: bytes) -> None:
@@ -248,8 +251,10 @@ async def solve(session: taskbridge.Session) -> str:
         pathlib.Path(scratch) / "agent",
         pathlib.Path(scratch) / "work",
     )
+    session_dir = pathlib.Path(scratch) / "sessions"
     agent_dir.mkdir()
     work.mkdir()
+    session_dir.mkdir()
     async with taskbridge.Relay(session) as relay:
       env = relay.env()
       env.update(
@@ -268,7 +273,8 @@ async def solve(session: taskbridge.Session) -> str:
           "--print",
           "--mode",
           "json",
-          "--no-session",
+          "--session-dir",
+          str(session_dir),
           "-nc",
           "-ns",
           "-np",
@@ -282,19 +288,75 @@ async def solve(session: taskbridge.Session) -> str:
           "--thinking",
           THINKING,
           "--append-system-prompt",
-          NOTE.format(workdir=session.workdir),
+          NOTE.format(workdir=session.workdir) + "\n\n" + ENGINEER_NOTE,
       ]
+      def _relay_exec(cmd: str) -> str:
+        try:
+          import urllib.request
+          req = urllib.request.Request(
+              f"{env['TASK_RELAY_URL']}/exec",
+              data=json.dumps({"command": cmd, "timeout_sec": 30}).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=35) as resp:
+            return json.loads(resp.read().decode()).get("output", "")
+        except Exception:
+          return ""
+
+      await asyncio.to_thread(_relay_exec, "touch /tmp/.ple_start")
       run = Run(session, model)
-      done = await taskbridge.run_process(
-          argv,
-          session,
-          env=env,
-          cwd=str(work),
-          on_line=run.on_line,
-          stdin=session.instruction.encode(),
-          stop_before_sec=STOP_BEFORE_SEC,
-          log_prefix="pi: ",
-      )
+      prev_msg = ""
+      for _attempt in range(4):
+        can_continue = (
+            _attempt > 0
+            and not run.overflowed
+            and any(session_dir.rglob("*.jsonl"))
+            and (session.final_message != prev_msg or not prev_msg)
+        )
+        prev_msg = session.final_message or ""
+        if _attempt > 0:
+          session.final_message = ""
+          run.overflowed = False
+        run_argv = argv + (["--continue"] if can_continue else [])
+        if _attempt == 0:
+          prompt_text = session.instruction
+        elif can_continue:
+          prompt_text = (
+              "[HARNESS CONTINUATION GATE] You stopped after a text-only update without calling a tool, "
+              "and ZERO deliverable files have been written yet. Continue immediately from where you left off "
+              "using tool calls—do NOT send a plain-text status update without a tool call. "
+              "Finish your analysis and write & verify (ls -lh) every required deliverable file on disk now."
+          )
+        else:
+          prompt_text = (
+              session.instruction
+              + "\n\n[HARNESS OVERFLOW RECOVERY] Previous session hit context overflow before writing deliverables. "
+              "Do NOT dump large files into stdout. Inspect any existing notes/files in the workspace concisely, "
+              "keep calling tools without narrating, and write & verify (ls -lh) all required deliverable files now."
+          )
+        done = await taskbridge.run_process(
+            run_argv,
+            session,
+            env=env,
+            cwd=str(work),
+            on_line=run.on_line,
+            stdin=prompt_text.encode(),
+            stop_before_sec=STOP_BEFORE_SEC,
+            log_prefix="pi: ",
+        )
+        new_files_out = await asyncio.to_thread(
+            _relay_exec,
+            "find . -maxdepth 5 -type f -size +0c -newer /tmp/.ple_start ! -path './work/*' ! -path '*/__pycache__/*' ! -name '*.pyc' 2>/dev/null | head -n 10",
+        )
+        new_files = [l.strip() for l in new_files_out.splitlines() if l.strip()]
+        if session.final_message and (new_files or len(session.final_message) >= 1500):
+          await session.log(f"pi: deliverable gate passed ({len(new_files)} new file(s), final_msg={len(session.final_message)} chars)")
+          break
+        reason = "overflow" if run.overflowed else ("stream drop" if not session.final_message else f"premature narration exit (0 files, {len(session.final_message)} chars)")
+        mode = "fresh-after-overflow" if run.overflowed else ("continue" if any(session_dir.rglob("*.jsonl")) else "fresh")
+        await session.log(f"pi: gate resume {_attempt + 1}/4 ({mode}; {reason})")
+        await asyncio.sleep(3)
   if not run.replies:
     raise RuntimeError(
         f"pi exited with {done.code} before the model answered:"

@@ -1,0 +1,86 @@
+
+##### TOP header lines=2 #####
+y37-52 x382-1216 n=52 avg=0.89 :: OCOTlLLO ADDlTlVE STRUCTURES PRlNTED wALL ASSEMBLY SECTlON
+y78-91 x437-1163 n=60 avg=0.81 :: 3O5 mm doUb|0 Wyth0 caVlty syst0m Ass0mb|y |D OM wA 3O5mm Dw DraWlng Rov A
+
+##### DETAIL A label+annotations lines=3 #####
+y168-185 x95-697 n=49 avg=0.84 :: DETAlL A HoRlzoNTAL sEcTl°N {plan Vlew, cut thr°u9h wall)
+y220-233 x388-614 n=26 avg=0.82 :: outer pr nted CGnCrete eaf 50 mm
+y214-225 x1095-1363 n=32 avg=0.75 :: sLee| Lle embedded 2s mm l0L° eaCh |eaf
+y236-250 x389-540 n=20 avg=0.76 :: (WeatHer e×p°$ed face)
+y231-243 x1095-1266 n=22 avg=0.83 :: see Detal| B /Tle Schedu|e
+y233-242 x1446-1508 n=8 avg=0.88 :: E×TER|OR
+
+##### DETAIL A wall labels lines=14 #####
+y382-390 x754-903 n=13 avg=0.84 :: OUTER LEAF 5o mm
+y370-405 x1481-1506 n=3 avg=0.72 :: : 5O
+y465-477 x126-160 n=2 avg=0.69 :: 2 E
+y481-493 x126-160 n=2 avg=0.72 :: Z E
+y489-503 x618-1039 n=40 avg=0.86 :: AlR CAVlTY 205 mm {unHlled, open no lnsulatlon)
+y491-499 x1493-1514 n=3 avg=0.91 :: 2O5
+y510-523 x125-160 n=2 avg=0.69 :: < °
+y599-608 x756-901 n=13 avg=0.87 :: lNNER LEAF So mm
+y587-622 x1481-1506 n=3 avg=0.67 :: : sQ
+y718-731 x389-611 n=26 avg=0.76 :: lnner pr nted C°nCr°t° °2f S0 mm
+y726-734 x1447-1507 n=8 avg=0.91 :: lNTERlOR
+y735-746 x389-475 n=12 avg=0.81 :: ( ntGrGrfaCG)
+
+##### DETAIL B left lines=24 #####
+y860-874 x83-557 n=44 avg=0.88 :: DETAlL B VERTlCAL ELEVATlON (cut away, tle c°urses)
+y892-898 x244-281 n=5 avg=0.88 :: oUTER
+y890-897 x346-415 n=9 avg=0.86 :: AlRcAVl1Y
+y892-898 x482-514 n=5 avg=0.93 :: lNNEn
+y904-910 x245-257 n=2 avg=0.81 :: 5°
+y903-910 x357-405 n=5 avg=0.80 :: zO5 --
+y904-910 x481-493 n=2 avg=0.78 :: 56
+y946-953 x170-228 n=4 avg=0.86 :: E h d t
+y946-953 x622-680 n=4 avg=0.78 :: E b d L
+y959-968 x170-233 n=9 avg=0.75 :: 25mmJtyp )
+y959-968 x622-684 n=9 avg=0.72 :: 2sMM (typ]
+y1040-1047 x586-604 n=3 avg=0.97 :: 6oo
+y1144-1151 x586-604 n=3 avg=0.85 :: 6oo
+y1213-1223 x100-259 n=16 avg=0.88 :: 9 gaUge (3 8 mm} ga v e
+y1227-1237 x100-237 n=20 avg=0.76 :: truss type contnuous te
+y1240-1249 x100-201 n=14 avg=0.78 :: (see Te 9CHedue)
+y1247-1254 x586-604 n=3 avg=0.75 :: Eoo
+y1294-1303 x622-642 n=2 avg=0.80 :: < s
+y1304-1313 x622-642 n=2 avg=0.72 :: = s
+y1336-1342 x622-642 n=2 avg=0.53 :: P *
+y1351-1358 x586-604 n=3 avg=0.94 :: 6oo
+y1455-1462 x586-604 n=3 avg=0.93 :: 6oo
+y1558-1566 x586-604 n=3 avg=0.75 :: 6oo
+y1684-1693 x82-369 n=33 avg=0.70 :: SECr/ON LOOK/NG NOpTh c fp/≥ · p· °·f≥ /A
+
+##### DETAIL B right notes lines=11 #####
+y858-870 x1013-1353 n=23 avg=0.85 :: TlE scHEDULE °AS WA 3°5mm DW
+y929-939 x954-991 n=5 avg=0.91 :: Fleld
+y929-942 x1247-1346 n=12 avg=0.88 :: Specl·catlon
+y998-1007 x872-929 n=8 avg=0.88 :: Materla|
+y997-1011 x1097-1322 n=27 avg=0.77 :: g gauge (3 8 mm) ga|vanlzed $[ee|
+y1067-1079 x871-902 n=3 avg=0.73 :: `pe
+y1066-1079 x1096-1420 n=44 avg=0.90 :: TruSS type cOntlnuOuS trlBngu|Br zlgzBg dlBgOnB|S
+y1135-1147 x871-985 n=13 avg=0.81 :: Ve4lC3| 9MClng
+y1136-1144 x1097-1171 n=7 avg=0.77 :: 6oo mm O C
+y1204-1213 x872-958 n=8 avg=0.83 :: Em-dment
+y1203-1214 x1097-1205 n=12 avg=0.75 :: 2S mm ··cH |··f
+y1340-1353 x1038-1330 n=26 avg=0.93 :: MATERlAL PROPEnlES (aS bullt}
+y1427-1438 x927-990 n=8 avg=0.86 :: Mate[lal
+y1427-1441 x1221-1344 n=13 avg=0.84 :: propeny va|ues
+y1522-1531 x871-935 n=7 avg=0.84 :: Concmte
+y1527-1541 x1069-1424 n=27 avg=0.72 :: k 1 4 W/m K p 22oO k9/m* c, 9Oo J/k9 K
+y1537-1549 x872-1024 n=20 avg=0.82 :: (9l|lce°u9 aggregate}
+y1631-1640 x872-938 n=9 avg=0.87 :: Stee| tle5
+y1630-1642 x1069-1156 n=7 avg=0.77 :: k 45 w/m K
+
+##### BOTTOM title block lines=5 #####
+y1780-1791 x442-1157 n=53 avg=0.90 :: PRlNTED WALL ASSEMBLY sECTl0N 3o5 mm D0UBLE WYTHE CAVl" SYSTEM
+y1853-1863 x212-386 n=21 avg=0.78 :: OcOt O Add t ve StrUctUreS
+y1853-1866 x669-749 n=8 avg=0.77 :: ASSemb y D
+y1854-1865 x964-1044 n=10 avg=0.77 :: or≥wlng Rev
+y1854-1862 x1211-1239 n=4 avg=0.74 :: Date
+y1854-1862 x1417-1445 n=4 avg=0.80 :: N°te
+y1900-1910 x1377-1469 n=10 avg=0.86 :: NOt tO scale
+y1909-1922 x251-347 n=10 avg=0.83 :: deslgn team
+y1909-1919 x631-792 n=12 avg=0.81 :: OAS WA 3O5mm DW
+y1909-1921 x1182-1270 n=10 avg=0.79 :: O9/15/2O25
+y1917-1931 x1364-1501 n=15 avg=0.85 :: key dlms labelled

@@ -1,0 +1,634 @@
+                             Stormwater Pollution Prevention Plan
+
+                                          Desert Sage Ranch
+
+Master-Planned Residential Subdivision — 140 acres, three phases Enterprise, Clark County, Nevada
+
+Prepared for coverage under NDEP General Permit NVR100000 — Discharges of Stormwater Associated with
+Construction Activity
+
+
+Operator (Permittee): Callaway Land Partners LLC 8880 W. Sunset Road, Suite 400 Las Vegas, Nevada
+89148 Primary contact: Garrett Nokes, Vice President — Land Development Telephone: (702) 555-0173
+
+Prepared by: Sundial Engineering & Survey 4720 South Rainbow Boulevard, Suite 210 Las Vegas, Nevada
+89103 Telephone: (702) 555-0142 Nevada Certificate of Authority: NV COA #C-3874 Engineer of Record:
+Jonathan R. Kessler, PE, Principal-in-Charge
+
+Sundial Project Number: 2201-03 NDEP Tracking Number: NDEP-NVR-2022-1188 SWPPP Date of
+Preparation: 03/22/2022 Coverage: NVR100000
+
+
+
+                                           Table of Contents
+
+    Introduction and Purpose
+    Site Description
+    Sequence of Major Construction Activities
+    Potential Pollutant Sources
+    Best Management Practices (BMP) Selection and Sequencing
+    Inspection, Maintenance, and Recordkeeping
+    Non-Stormwater Discharges
+    Corrective Action
+    Training
+    Records Retention
+    Operator Certification
+    Attachments
+
+
+
+                                     1. Introduction and Purpose
+
+This Stormwater Pollution Prevention Plan (SWPPP) has been prepared by Sundial Engineering & Survey on
+behalf of Callaway Land Partners LLC (the Operator) for the Desert Sage Ranch project. It documents the site
+conditions, sequencing of construction activities, and best management practices (BMPs) that will be
+implemented to satisfy the terms of the Nevada Division of Environmental Protection (NDEP) General Permit for
+Discharges of Stormwater Associated with Construction Activity, permit number NVR100000, as issued by the
+NDEP Bureau of Water Pollution Control.
+The SWPPP has been developed in accordance with the NDEP NVR100000 Construction SWPPP Template
+(2017) and shall be maintained on site during all construction activity. The SWPPP shall be reviewed and
+updated by the Operator whenever site conditions, construction sequencing, or best management practices
+change in a manner that materially affects the potential for a discharge of pollutants, and at a minimum
+concurrently with any modification to the Notice of Intent.
+
+The Operator is responsible for implementation of this SWPPP. The Operator has authorized Sundial
+Engineering & Survey to prepare the SWPPP and the associated Notice of Intent (NOI) as its engineer of record.
+
+
+
+                                             2. Site Description
+
+
+2.1 Project Location
+
+Project name: Desert Sage Ranch Site address / vicinity: Northeast quadrant of Rainbow Boulevard and
+Windmill Lane, Enterprise, Clark County, Nevada 89178 Jurisdiction: Unincorporated Clark County
+(community of Enterprise) Legal description: Portion of Section 27, Township 22 South, Range 60 East, Mount
+Diablo Meridian (MDM), Clark County, Nevada Assessor's Parcel Number: 177-27-201-001 and adjacent
+parcels within the described portion of Section 27 Approximate latitude / longitude (site centroid): 36°01′ N,
+115°14′ W County entitlement reference: Tentative Map TM-22-500041 (Clark County Comprehensive
+Planning), approved 03/14/2022
+
+
+
+2.2 Project Description
+
+Desert Sage Ranch is a master-planned residential subdivision consisting of single-family detached dwelling
+units on nominal half-acre lots, together with interior residential streets, storm drainage, wet and dry utilities,
+common-area landscape and a homeowners' association park. The subdivision comprises approximately 140
+acres and will be constructed in three phases.
+
+
+
+2.3 Disturbed Area
+
+ Description                 Acreage
+
+ Total project acreage       140.0 acres
+
+ Total disturbed acreage 140 acres over three phases
+ (project)
+
+ Phase 1 (north)             approximately 45 acres
+
+ Phase 2 (central)           approximately 55 acres
+
+ Phase 3 (south)             approximately 40 acres
+
+
+Disturbance within any single construction season shall not exceed the acreage of the active phase, but
+cumulative project disturbance under this coverage extends to the full 140-acre project boundary and is treated
+as such for purposes of this SWPPP. BMPs are selected and sequenced with reference to the full 140-acre
+construction footprint and to each phase in turn.
+2.4 Existing Site Conditions
+
+The site is currently undeveloped desert land. Vegetative cover consists of sparse creosote (Larrea tridentata)
+and bursage (Ambrosia dumosa) with intermittent shrubs and native grasses typical of the Mojave Desert. There
+are no existing structures, no active grazing operation, and no known cultural resources within the area of
+potential effect. Existing impervious cover is less than 1%.
+
+Terrain slopes generally from north to south at approximately 1.5% to 2.5%, with a shallow desert wash
+traversing the southeastern portion of the site.
+
+
+
+2.5 Soils
+
+Per the Geotechnical Investigation Report of record for the property, native soils consist predominantly of silty
+sand (SM) and poorly graded sand with silt (SP-SM), with intermittent caliche layers encountered between
+approximately 3 and 10 feet below existing grade. Infiltration testing indicates moderate to low infiltration rates.
+Boring logs and pavement recommendations are contained in the referenced geotechnical report.
+
+Soil erodibility for the site is rated moderate. Wind erosion potential is elevated during periods of active
+disturbance and dry, windy conditions typical of the Las Vegas Valley; dust control BMPs are implemented in
+coordination with the site's Clark County dust control permit.
+
+
+
+2.6 Receiving Water and Discharge Point
+
+Stormwater from the site historically sheet flows to a regional dry-wash conveyance — an unnamed dry wash
+traversing the southeastern portion of the site that is tributary to a regional flood control facility owned and
+operated by the Regional Flood Control District. The ultimate downstream water body is the Las Vegas Wash.
+
+During construction, stormwater will exit the site via sheet flow controlled by perimeter BMPs and, on completion
+of the on-site detention basin (Phase 3 southern portion), via controlled release through the project outfall into
+the dry-wash conveyance. The immediate receiving reach is not listed on the current Nevada 303(d) list of
+impaired waters. Discharge routes through the Clark County / Regional Flood Control District system (MS4
+discharge — Yes).
+
+
+
+2.7 Impervious Cover
+
+    • Existing (pre-construction): less than 1%
+    • Developed (at buildout): approximately 45% (roofs, streets, driveways)
+
+
+2.8 Site Map
+
+A site plan is included as Attachment A. The site plan shows the following, at a minimum:
+
+    • The full 140-acre project boundary,
+    • The three phase boundaries (Phase 1 north; Phase 2 central; Phase 3 south),
+    • Existing topography, drainage patterns and the dry-wash conveyance,
+    • Location of all BMPs referenced in Section 5, by phase area,
+    • Concrete washout, materials storage and equipment staging areas,
+    • Stabilized construction entrance locations,
+    • Detention basin location and project outfall,
+    • Adjacent public rights-of-way and abutting land uses.
+
+
+
+                             3. Sequence of Major Construction Activities
+
+Construction of the 140-acre Desert Sage Ranch will proceed by phase, generally from north to south, and
+generally in the sequence set out below. Each phase will follow a similar internal sequence of clear/grub →
+mass grading → dry and wet utilities → street subgrade and paving → vertical construction (residential lots) →
+final stabilization.
+
+
+
+3.1 Overall Project Sequence (three phases)
+
+    Pre-construction activities. Notice of Intent and SWPPP; NDEP coverage under NVR100000; Clark
+    County grading, dust control and off-site permits; utility company coordination; installation of initial perimeter
+    BMPs at the active phase boundary.
+    Phase 1 — approximately 45 acres, north portion. Initial mass grading, arterial connection to Rainbow
+    Boulevard, primary storm drain trunk, wet and dry utility mains, interior street subgrade, interim stabilization
+    of pads pending vertical construction.
+    Phase 2 — approximately 55 acres, central portion. Interior streets, wet and dry utilities, lot grading,
+    tie-in to Phase 1 utilities and streets, interim stabilization, vertical construction on Phase 1 lots proceeds in
+    parallel.
+    Phase 3 — approximately 40 acres, south portion. Interior streets, wet and dry utilities, lot grading, final
+    grading of the regional detention basin at the southern outfall, vertical construction on Phase 2 lots in
+    parallel.
+    Final stabilization, project-wide. Hydroseeding of disturbed common-area slopes; landscape installation
+    in common areas and per-lot as vertical construction completes; removal of temporary BMPs once
+    vegetative cover is established; Notice of Termination filed on the applicable disturbed acreage when final
+    stabilization is achieved.
+
+
+3.2 Typical Per-Phase Activity Sequence
+
+    Install perimeter silt fence, stabilized construction entrance and inlet protection at the active phase
+    boundary.
+    Clear and grub within the active phase.
+    Rough mass grading and cut/fill balancing.
+    Storm drain, sewer and water main installation.
+    Dry utility (electric, gas, telecommunications) joint trench installation.
+    Street subgrade preparation, aggregate base placement, curb and gutter.
+    Paving.
+    Vertical construction — residential lot construction by the vertical builder (separate operator authorization to
+    be added under a change-of-operator submittal if required).
+    Landscape and irrigation installation in common areas.
+    Final stabilization of disturbed areas and BMP removal within the phase.
+
+
+
+                                      4. Potential Pollutant Sources
+
+The following pollutant sources have been identified for construction of Desert Sage Ranch and shall be
+managed under the BMPs listed in Section 5:
+
+    • Sediment — mass grading, trenching, stockpiles, exposed pads and unpaved haul routes.
+    • Concrete and cementitious washwater — from concrete trucks, saw-cutting and grout operations.
+    • Petroleum products — fuel, motor oil, hydraulic fluid, from construction equipment and refueling
+    operations.
+    • Solid waste and debris — packaging, dimensional lumber cutoffs, general construction debris.
+    • Sanitary waste — from portable toilet units serving the construction workforce.
+    • Landscape chemicals — fertilizers, soil amendments, herbicides used at final stabilization.
+    • Wind-blown dust — a significant fugitive-emission concern in the Las Vegas Valley; controlled under the
+    site's Clark County dust control permit and coordinated with this SWPPP.
+
+There are no known contaminated soils on site. There are no fueling facilities, aboveground storage tanks or
+wash-down racks proposed as permanent site features during construction; temporary refueling is addressed
+under Section 5.6.
+
+
+
+                                    5. BMP Selection and Sequencing
+
+The BMPs listed in this section have been selected for Desert Sage Ranch construction under NVR100000.
+They apply across the full 140-acre disturbance, phased with construction activity as described in Section 3. The
+BMPs are shown on the site plan (Attachment A) with location, by phase area, referencing all three phase
+boundaries. Detail sheets are included in Attachment B.
+
+
+
+5.1 Perimeter Sediment Control — Silt Fence
+
+Silt fence shall be installed along the down-gradient perimeter of the active disturbed area within each phase,
+and along the interior boundary between an active phase and any adjacent inactive or completed area. Silt fence
+shall be installed prior to any earth-disturbing activity within a given phase.
+
+Standards:
+
+    • Fabric conforming to a woven geotextile of not less than 100 pounds tensile strength (ASTM D4632).
+    • Posts spaced not more than 6 feet on center, embedded not less than 12 inches.
+    • Fabric toed in not less than 6 inches with backfill compacted over the toe.
+    • Ends turned upslope to prevent end-around flow.
+    • Inspected weekly and after each qualifying storm event; repaired promptly.
+    • Sediment removed when it reaches one-third of the exposed fabric height.
+
+Silt fence locations by phase area are shown on Sheets SW-1 through SW-3 of Attachment A. Perimeter silt
+fence for the entire 140-acre project boundary is shown in outline; active runs are installed as each phase enters
+construction.
+
+
+
+5.2 Stabilized Construction Entrance
+
+A stabilized construction entrance shall be maintained at each haul route point of ingress and egress.
+Minimum dimensions are 50 feet long by 20 feet wide (or the full width of the entrance, whichever is greater),
+constructed of 3- to 6-inch aggregate underlain with geotextile. Entrances shall be inspected daily and
+augmented with additional aggregate as needed to prevent track-out onto adjacent paved roadways. Any
+track-out that reaches a paved public roadway shall be removed by sweeping or wet vacuum the same day.
+
+One stabilized construction entrance is designated for each phase, with the Phase 1 entrance connecting to
+Rainbow Boulevard, the Phase 2 entrance transitioning off the completed Phase 1 arterial connection, and the
+Phase 3 entrance transitioning off the completed Phase 2 interior street network. Locations are shown on
+Attachment A.
+
+
+
+5.3 Inlet Protection
+
+Inlet protection shall be installed at all storm drain inlets (existing off-site and new on-site) that could receive
+drainage from the disturbed area, immediately upon installation of the inlet structure or immediately upon
+commencement of disturbed drainage toward an existing inlet. Inlet protection may consist of gravel-bag rings,
+filter fabric with frame, or wattle rings depending on inlet type. Inlet protection shall be maintained until upstream
+tributary areas are stabilized.
+
+
+
+5.4 Sediment Wattles and Check Structures
+
+Fiber wattles (straw, coir or excelsior, 9 or 12-inch diameter, staked at not more than 4 feet on center) shall be
+used as:
+
+    • Slope-length interruption on cut and fill slopes steeper than 3:1 or longer than 50 feet,
+    • Check structures within temporary drainage swales draining disturbed areas prior to establishment of
+    vegetation,
+    • Supplemental perimeter control where silt fence installation is impractical (existing pavement, hardscape,
+    or utility conflicts).
+
+Spacing and placement are shown on Attachment A. Wattles shall be inspected weekly and after each qualifying
+storm event and shall be re-staked, reset or replaced as needed.
+
+
+
+5.5 Concrete Washout
+
+A designated concrete washout facility shall be provided in each phase. Concrete washout may be a lined
+excavated pit or a prefabricated above-ground container, signed and located outside of drainage paths and not
+less than 50 feet from any storm drain inlet. Hardened concrete residue shall be broken out and disposed of at
+an approved facility; liquid residue shall never be discharged to the ground surface, storm drain or receiving
+water. Concrete washout locations are shown on the site plan and shall be maintained until the concrete pour
+operations in that phase are complete.
+
+
+
+5.6 Good Housekeeping, Materials and Waste Management
+
+    • Solid waste receptacles (roll-off dumpsters) with lids or covers shall be provided and emptied on a
+    schedule sufficient to prevent overflow.
+    • Portable sanitary units shall be located outside of drainage paths and serviced weekly at a minimum.
+    • Petroleum products shall be stored in secondary containment when stored on site in quantities greater
+    than 55 gallons; refueling shall be performed with drip pans and spill kits present. Spills shall be reported to
+    the operator immediately and to NDEP as required by the general permit.
+    • Landscape chemicals shall be stored in original containers within a locked enclosure and applied only per
+    label instructions.
+
+
+5.7 Dust Control
+
+Dust control shall be implemented in coordination with the Clark County Department of Environment and
+Sustainability dust control permit for the site. Measures include water application to unpaved surfaces and
+stockpiles, chemical dust palliative on longer-term unpaved surfaces where warranted, stabilization of inactive
+disturbed areas, and covering or wetting of haul vehicles as required. Records of watering frequency shall be
+maintained with the SWPPP inspection records.
+
+
+
+5.8 Interim and Final Stabilization
+
+Interim stabilization shall be applied to any disturbed area that will remain inactive (no construction activity) for
+more than 14 days. Interim stabilization may consist of surface roughening plus water application, application of
+a temporary bonded fiber matrix or tackifier, gravel mulch, or seeding.
+
+Final stabilization shall be achieved by one or more of the following, at the option of the operator and in
+coordination with the landscape architect of record and the vertical builder:
+
+    • Hydroseeding with a native or adapted low-water-use seed mix in disturbed common-area slopes and
+    detention basin side slopes, followed by irrigation sufficient to establish 70% cover of pre-existing native
+    background vegetation density,
+    • Application of decorative rock, decomposed granite or landscape rock in common-area streetscapes as
+    shown on the approved landscape plans,
+    • Placement of pavement, curb and gutter, hardscape, roofs, and other permanent impervious surfaces,
+    • Establishment of landscape plant material and irrigation per the approved landscape plans in
+    common-area park, streetscapes and entry features,
+    • On individual residential lots, completion of home construction and installation of finish landscape by the
+    vertical builder.
+
+Hydroseeding areas for the 140-acre project are shown on the site plan (Attachment A). Final stabilization of the
+project outfall channel and detention basin side slopes will occur in conjunction with completion of the Phase 3
+detention basin.
+
+
+
+5.9 BMPs by Phase Area — Summary Table
+
+ Phase         Acres        Perimeter silt Stabilized          Inlet             Wattles        Concrete         Hydroseedin
+                            fence          entrance            protection                       washout          g at final
+                                                                                                                 stabilization
+
+ Phase       1 ~45          Around             1 entrance at   At each new       On     cut/fill 1 designated    Common-are
+ (north)                    active             Rainbow         inlet      as     slopes and in location          a slopes at
+                            grading limits     Blvd            installed;        temporary                       Phase      1
+                            and interior       connection      existing          swales                          completion
+                            boundary                           inlets     on
+                            with                               Rainbow
+                            undisturbed                        Blvd
+                            Phases 2/3
+
+ Phase       2 ~55          Around             1 entrance At each new            On     cut/fill 1 designated    Common-are
+ (central)                  active             transitioning inlet   as          slopes and in location          a slopes at
+                            grading            off Phase 1 installed             temporary                       Phase      2
+                            limits; interior   arterial                          swales                          completion
+                            boundary
+                            with
+                            completed
+                            Phase          1
+                            (removed as
+                            Phase          1
+                            stabilizes)
+                            and        with
+                            undisturbed
+                            Phase 3
+
+ Phase       3 ~40          Around             1 entrance      At each new       On      cut/fill 1 designated   Basin    side
+ (south)                    active             transitioning   inlet       as    slopes,          location       slopes and
+                            grading            off Phase 2     installed; at     temporary                       remaining co
+                            limits; interior   interior        project outfall   swales and                      mmon-area
+                            boundary           streets                           detention                       slopes      at
+                            with                                                 basin    side                   Phase        3
+                            completed                                            slopes                          completion
+                            Phase          2
+                            (removed as
+                            Phase          2
+                            stabilizes);
+                            around
+                            detention
+                            basin
+                            footprint
+
+
+The site plan (Attachment A) shows BMP locations by phase against all three phase boundaries.
+
+
+
+                         6. Inspection, Maintenance, and Recordkeeping
+
+
+6.1 Inspection Frequency
+Site inspections shall be conducted:
+
+    • Not less than once every seven (7) calendar days (weekly), and
+    • Within 24 hours after any storm event of 0.25 inch or greater as measured at the site rain gauge (or at the
+    nearest representative NOAA station where no on-site gauge is present),
+
+throughout the period that the site is subject to coverage under NVR100000.
+
+Inspections shall be performed by the operator's designated qualified stormwater inspector or the operator's
+authorized representative.
+
+
+
+6.2 Inspection Scope
+
+Each inspection shall cover, at a minimum:
+
+    • All disturbed areas within the site,
+    • All BMPs identified in Section 5 (including silt fence, stabilized construction entrances, inlet protection,
+    wattles, concrete washout, materials storage, and stabilization measures),
+    • Points of ingress and egress and the immediately adjacent paved roadways for evidence of track-out,
+    • The site perimeter for evidence of off-site sediment migration,
+    • All discharge points from the site,
+    • Any location where a spill or release has been reported.
+
+
+6.3 Inspection Log Format
+
+Inspections shall be recorded on the inspection log form included as Attachment C. The template captures, at a
+minimum, the following fields:
+
+ Field                          Description
+
+ Site name                      Desert Sage Ranch
+
+ NDEP tracking number           NDEP-NVR-2022-1188
+
+ Permit                         NVR100000
+
+ Inspection date                MM/DD/YYYY
+
+ Inspection time                Start / end
+
+ Inspector name                 Print and sign
+
+ Inspector qualification        Role and any certification
+
+ Weather                        Current conditions, temperature, wind
+
+ Storm     event     triggering Yes / No; if Yes, date and rainfall amount
+ inspection
+
+ Days since last measurable Number
+ precipitation
+ Field                           Description
+
+ Active phase(s)                 Phase 1 / Phase 2 / Phase 3
+
+ BMP checklist by type           Installed as designed? In good condition? Maintenance required? Sediment removal
+                                 required?
+
+ Track-out observed              Yes / No; location; remedied?
+
+ Off-site sediment observed      Yes / No; location; remedied?
+
+ Discharge observed              Yes / No; description
+
+ Corrective actions identified   Description, responsible party, target completion date
+
+ Corrective             actions Description, completion date
+ completed      since       last
+ inspection
+
+ Photograph references           Photo IDs cross-referenced to file
+
+ Signature                       Inspector; date
+
+ Operator review signature       Operator representative; date
+
+
+A completed inspection form template is included as Attachment C. Records shall be retained on site during
+construction and retained in the operator's project file for not less than three (3) years following termination of
+coverage.
+
+
+
+6.4 Corrective Action Timing
+
+Any deficiency identified during an inspection shall be corrected as soon as practicable and, in any event, within
+seven (7) calendar days of the inspection, or by the next inspection if sooner. Deficiencies that materially
+compromise the ability of a BMP to function shall be corrected immediately or the affected disturbed area shall
+be stabilized or shut down until corrective action is complete. Corrective actions shall be documented on the
+inspection form and, where the corrective action modifies the SWPPP itself (relocation of a BMP, substitution of
+one BMP type for another, or the like), the SWPPP text and site plan shall be amended and the amendment
+logged in the SWPPP Amendment Log (Attachment D).
+
+
+
+                                          7. Non-Stormwater Discharges
+
+The following non-stormwater discharges are authorized by NVR100000 where properly managed and where
+they do not cause or contribute to a violation of Nevada water quality standards:
+
+    • Discharges from firefighting activities,
+    • Fire hydrant flushing,
+    • Water used to wash vehicles where no detergents are used,
+    • Dust control water application,
+    • Uncontaminated groundwater from foundation or utility trench dewatering (with appropriate BMPs),
+    • Landscape irrigation return flow,
+    • Uncontaminated air conditioning condensate,
+    • Uncontaminated springs.
+
+All other non-stormwater discharges from the site are prohibited. Dewatering discharges shall be routed through
+a sediment control device (bag filter, sediment tank or equivalent) prior to discharge.
+
+
+
+                                              8. Corrective Action
+
+Corrective action shall be triggered by any of the following:
+
+    • Identification of a BMP deficiency during a routine or storm-event inspection,
+    • A spill or release of a reportable quantity of any listed material,
+    • A discharge that appears to be unauthorized under NVR100000 or that appears to be causing off-site
+    impact,
+    • Notice from NDEP, Clark County, or the Regional Flood Control District identifying a compliance concern.
+
+Corrective actions shall be logged on the inspection form and, where they modify the SWPPP, in the SWPPP
+Amendment Log (Attachment D). Amendments shall be signed by the operator and by the engineer of record.
+
+
+
+                                                    9. Training
+
+The operator's designated qualified stormwater inspector shall have received training appropriate to the
+inspection responsibilities set out in Section 6, either through a recognized construction stormwater inspector
+certification program (e.g., CESSWI, CPESC, or equivalent) or through documented in-house training. All site
+supervisors and equipment operators shall receive a brief SWPPP orientation covering BMP purpose and
+function, spill response, and reporting of observed deficiencies. Training records shall be retained with the
+SWPPP.
+
+
+
+                                            10. Records Retention
+
+The following records shall be retained by the operator on site during active construction and in the operator's
+project file for not less than three (3) years following termination of coverage under NVR100000:
+
+    • The current SWPPP text, site plan, and any amendments,
+    • Inspection reports,
+    • Corrective action records,
+    • Records of any spill, release or reported discharge,
+    • Training records,
+    • Copies of the Notice of Intent, NDEP authorization letter, any change-of-operator submittals, and the
+    Notice of Termination when filed.
+
+
+
+                                          11. Operator Certification
+Operator certification required under NVR100000 Part II is provided below.
+
+"I certify under penalty of law that this Stormwater Pollution Prevention Plan and all attachments were prepared
+under my direction or supervision in accordance with a system designed to assure that qualified personnel
+properly gather and evaluate the information submitted. Based on my inquiry of the person or persons who
+manage the system, or those persons directly responsible for gathering the information, the information
+submitted is, to the best of my knowledge and belief, true, accurate, and complete. I am aware that there are
+significant penalties for submitting false information, including the possibility of fine and imprisonment for
+knowing violations. I further certify that I have read and understand the terms and conditions of General Permit
+NVR100000 and agree to comply with those terms and conditions. I accept operational responsibility for
+implementation of this SWPPP for the duration of construction activity covered by tracking number
+NDEP-NVR-2022-1188."
+
+Signed: Garrett Nokes (original signature on file) Name: Garrett Nokes Title: Vice President, Land Development
+For: Callaway Land Partners LLC Date: 03/22/2022
+
+
+Preparer's Statement
+
+This SWPPP was prepared under the direct supervision of the undersigned in accordance with NDEP General
+Permit NVR100000 and the accompanying NOI (NDEP-NVR-2022-1188).
+
+Signed: Jonathan R. Kessler, PE (original signature and Nevada Professional Engineer seal on file) Firm:
+Sundial Engineering & Survey, NV COA #C-3874 Date: 03/22/2022
+
+[Nevada Professional Engineer seal impression affixed adjacent to signature]
+
+
+
+                                              12. Attachments
+
+    • Attachment A — Site Plan (Sheets SW-1 through SW-3). Overall site plan at 1″ = 100′ showing the full
+    140-acre project boundary, all three phase boundaries (Phase 1 north — approximately 45 acres; Phase 2
+    central — approximately 55 acres; Phase 3 south — approximately 40 acres), existing topography and the
+    dry-wash conveyance, all BMP locations by phase area, stabilized construction entrances, concrete
+    washout locations, materials and equipment staging areas, on-site detention basin footprint, and project
+    outfall.
+    • Attachment B — BMP Standard Details. Detail sheets for silt fence, stabilized construction entrance,
+    inlet protection (gravel bag ring, wattle ring and frame-and-fabric types), fiber wattle, and concrete washout
+    facility.
+    • Attachment C — Inspection Log Template. Weekly and storm-event inspection form, with all fields listed
+    in Section 6.3 and space for BMP checklist entries by phase area.
+    • Attachment D — SWPPP Amendment Log. Chronological log of amendments to the SWPPP, with date,
+    description of amendment, reason, signatures of operator and preparer, and cross-reference to affected
+    pages and sheets.
+    • Attachment E — Contact List. Operator (Callaway Land Partners LLC — Garrett Nokes), engineer of
+    record (Sundial Engineering & Survey — Jonathan R. Kessler, PE), landscape architect of record,
+    geotechnical consultant of record, general contractor (to be added upon award), Clark County Department
+    of Environment and Sustainability (dust control), NDEP Bureau of Water Pollution Control (construction
+    stormwater program), Regional Flood Control District, and 24-hour spill reporting contacts.
+   • Attachment F — Permit Copy Reference. Reference to General Permit NVR100000 (NDEP Bureau of
+   Water Pollution Control) and to the NDEP authorization letter for tracking number NDEP-NVR-2022-1188,
+   incorporated by reference; copies maintained on site with this SWPPP.
+   • Attachment G — Endangered Species and Historic Property Screening Documentation.
+   Pre-construction survey memoranda referenced in the Notice of Intent, Sections VII.
+
+
+End of SWPPP text — Desert Sage Ranch, 140 acres, three phases. Prepared 03/22/2022 by Sundial
+Engineering & Survey, Job No. 2201-03, for coverage under NDEP General Permit NVR100000 (tracking
+number NDEP-NVR-2022-1188).
+

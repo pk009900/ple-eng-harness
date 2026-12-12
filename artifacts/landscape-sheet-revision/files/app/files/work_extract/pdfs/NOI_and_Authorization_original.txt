@@ -1,0 +1,318 @@
+             State of Nevada — Division of Environmental Protection
+
+                                       Bureau of Water Pollution Control
+
+
+Notice of Intent (NOI) for Coverage Under General Permit NVR100000 — Stormwater
+Discharges Associated with Construction Activity
+
+NDEP File / Tracking Number: NDEP-NVR-2022-1188 Date Submitted: 03/22/2022 General Permit:
+NVR100000
+
+
+
+
+Section I — Type of Submittal
+
+    • [X] New Notice of Intent (initial coverage request)
+    • [ ] Modification of existing coverage
+    • [ ] Change of operator
+    • [ ] Renewal
+
+
+
+Section II — Operator / Permittee Information
+
+ Field                         Entry
+
+ Legal name of operator        Callaway Land Partners LLC
+
+ Operator type                 Private developer (limited liability company)
+
+ Mailing address               8880 W. Sunset Road, Suite 400, Las Vegas, NV 89148
+
+ Primary contact               Garrett Nokes, Vice President, Land Development
+
+ Telephone                     (702) 555-0173
+
+ E-mail                        g.nokes@callawaylandpartners.com
+
+ Operator status at site       Owner and developer of the property; will hold operational control of construction activities
+                               and of implementation of the Stormwater Pollution Prevention Plan
+
+
+
+
+Section III — Site / Project Information
+
+ Field                         Entry
+
+ Project name                  Desert Sage Ranch
+
+ Project description           Master-planned residential subdivision, single-family detached, to be constructed in three
+                               phases with phased grading, wet and dry utility installation, street construction, and lot
+                               finish grading
+
+ Site address / vicinity       Northeast quadrant of Rainbow Boulevard and Windmill Lane, Enterprise, Clark County,
+                               Nevada 89178
+Field                           Entry
+
+Jurisdiction                    Unincorporated Clark County (community of Enterprise)
+
+Legal description               Portion of Section 27, Township 22 South, Range 60 East, Mount Diablo Meridian (MDM),
+                                Clark County, Nevada
+
+Assessor's              Parcel 177-27-201-001 and adjacent parcels within the described portion of Section 27
+Number(s)
+
+Latitude / Longitude (site 36°01′ N, 115°14′ W (approximate)
+centroid)
+
+County              entitlement Tentative Map TM-22-500041 (Clark County Comprehensive Planning)
+reference
+
+
+
+
+Section IV — Disturbed Area and Phasing
+
+Field                           Entry
+
+Total project acreage           140.0 acres
+
+Total disturbed acreage 140 acres over three phases
+(project)
+
+Phasing                         Construction sequenced in three phases; grading and utility installation to be performed by
+                                phase. Disturbance within any single construction season shall not exceed the acreage of
+                                the active phase, but cumulative project disturbance under this coverage extends to the full
+                                140-acre project boundary.
+
+Phase 1 (approximate)           45 acres — northern portion; initial mass grading, arterial connection, primary storm drain
+                                trunk
+
+Phase 2 (approximate)           55 acres — central portion; interior streets, utilities, lot grading
+
+Phase 3 (approximate)           40 acres — southern portion; interior streets, utilities, lot grading, detention basin final
+                                grading
+
+Estimated construction start    Summer 2022 (following authorization)
+
+Estimated         construction Phased through project buildout
+completion
+
+Existing site conditions        Undeveloped desert; sparse creosote/bursage cover; native soils (predominantly silty sand
+                                with caliche layers per geotechnical investigation of record)
+
+Percent impervious, existing    Less than 1%
+
+Percent           impervious, Approximately 45% (roofs, streets, driveways) at buildout
+developed
+
+
+
+
+Section V — Receiving Water and Discharge Point
+
+Field                           Entry
+
+Receiving water                 Unnamed dry wash traversing the southeastern portion of the site, tributary to a regional
+                                flood control facility owned and operated by the Regional Flood Control District
+Field                         Entry
+
+Ultimate downstream water Las Vegas Wash (via regional facility)
+body
+
+Discharge mechanism           Sheet flow to on-site detention, controlled release through project outfall into the dry wash
+
+MS4 discharge                 Yes — discharge routes through the Clark County Regional Flood Control District system
+
+Impaired water (303(d) list) No listing at immediate receiving reach
+at outfall
+
+
+
+
+Section VI — Stormwater Pollution Prevention Plan (SWPPP)
+
+Field                         Entry
+
+Is a SWPPP prepared and Yes
+available at the site?
+
+SWPPP title                   Stormwater Pollution Prevention Plan — Desert Sage Ranch
+
+SWPPP preparer                Sundial Engineering & Survey
+
+BMP categories addressed      Perimeter sediment control (silt fence, wattles); stabilized construction entrances; concrete
+                              washout containment; inlet protection; interim and final stabilization; dust control (in
+                              coordination with Clark County Department of Environment and Sustainability dust control
+                              permit); good housekeeping and materials management
+
+Inspection frequency          Weekly and within 24 hours of a qualifying storm event, per NVR100000 Part IV
+
+
+
+
+Section VII — Endangered Species and Historic Property Determinations
+
+Field                         Entry
+
+ESA screening                 Site is outside designated critical habitat; no listed species identified during pre-construction
+                              survey of record. Documentation retained with SWPPP.
+
+Historic properties (NHPA § No known historic properties within the area of potential effect. Documentation retained with
+106) screening              SWPPP.
+
+
+
+
+Section VIII — Engineer / Preparer of Record (Agent)
+
+Field                         Entry
+
+Firm                          Sundial Engineering & Survey
+
+Nevada      Certificate   of NV COA #C-3874
+Authority
+
+Address                       4720 South Rainbow Boulevard, Suite 210, Las Vegas, NV 89103
+
+Telephone                     (702) 555-0142
+
+Preparer                      Jonathan R. Kessler, PE — Principal-in-Charge, Registered Professional Engineer in the
+                              State of Nevada
+ Field                        Entry
+
+ Role                         Engineer of record for the SWPPP and preparer of the Notice of Intent on behalf of the
+                              operator
+
+
+
+
+Section IX — Operator Certification
+
+"I certify under penalty of law that this document and all attachments were prepared under my direction or
+supervision in accordance with a system designed to assure that qualified personnel properly gather and
+evaluate the information submitted. Based on my inquiry of the person or persons who manage the system, or
+those persons directly responsible for gathering the information, the information submitted is, to the best of my
+knowledge and belief, true, accurate, and complete. I am aware that there are significant penalties for submitting
+false information, including the possibility of fine and imprisonment for knowing violations. I further certify that I
+have read and understand the terms and conditions of General Permit NVR100000 and agree to comply with
+those terms and conditions."
+
+Signed: Garrett Nokes (original signature on file) Name: Garrett Nokes Title: Vice President, Land
+Development For: Callaway Land Partners LLC Date: 03/22/2022
+
+
+
+
+Section X — Preparer Certification
+
+"I certify that this Notice of Intent has been prepared under my direct supervision in accordance with General
+Permit NVR100000 and the accompanying SWPPP."
+
+Signed: Jonathan R. Kessler, PE (original signature and Nevada Professional Engineer seal on file) Name:
+Jonathan R. Kessler, PE Firm: Sundial Engineering & Survey Date: 03/22/2022
+
+[Nevada Professional Engineer seal impression affixed adjacent to signature]
+
+
+
+            NEVADA DIVISION OF ENVIRONMENTAL PROTECTION
+
+                                      Bureau of Water Pollution Control
+
+901 South Stewart Street, Suite 4001 Carson City, Nevada 89701-5249
+
+
+Date: 04/12/2022
+
+Callaway Land Partners LLC Attention: Mr. Garrett Nokes, Vice President — Land Development 8880 W.
+Sunset Road, Suite 400 Las Vegas, Nevada 89148
+
+cc: Jonathan R. Kessler, PE — Sundial Engineering & Survey
+
+Re: Authorization to Discharge Under General Permit NVR100000 Project: Desert Sage Ranch —
+Enterprise, Clark County, Nevada Tracking Number: NDEP-NVR-2022-1188
+Dear Mr. Nokes:
+
+The Nevada Division of Environmental Protection (NDEP), Bureau of Water Pollution Control, has received and
+reviewed the Notice of Intent dated 03/22/2022 submitted by Callaway Land Partners LLC for the
+above-referenced project. The project, as described in the Notice of Intent, comprises the Desert Sage Ranch
+master-planned residential subdivision of approximately 140 acres, to be constructed in three phases within a
+portion of Section 27, Township 22 South, Range 60 East, MDM, in the Enterprise community of unincorporated
+Clark County, Nevada.
+
+Based on the information provided, Callaway Land Partners LLC is hereby authorized to discharge
+stormwater associated with construction activity from the project site described above under the terms and
+conditions of the Nevada General Permit for Discharges of Stormwater from Construction Activity, Permit No.
+NVR100000.
+
+Effective date of coverage: 04/12/2022 Authorization tracking number: NDEP-NVR-2022-1188
+
+This authorization is issued subject to the following conditions, without limitation of the full terms of the general
+permit:
+
+    Compliance with General Permit NVR100000. The permittee shall comply with all applicable terms,
+    conditions, limitations, monitoring requirements, recordkeeping requirements, reporting requirements, and
+    standard permit conditions of General Permit NVR100000, a copy of which is available from the Bureau of
+    Water Pollution Control and which is incorporated by reference into this authorization.
+
+    Stormwater Pollution Prevention Plan (SWPPP). The permittee shall implement the Stormwater Pollution
+    Prevention Plan prepared for the site prior to the commencement of any earth-disturbing activity, shall
+    maintain the SWPPP on site at all times during construction, and shall update the SWPPP whenever site
+    conditions, construction sequencing, or best management practices change in a manner that materially
+    affects the potential for a discharge of pollutants. The SWPPP shall be modified as necessary to reflect the
+    actual scope, phasing, and operator of ongoing construction.
+
+    Inspection and Recordkeeping. The permittee shall perform site inspections at the minimum frequency
+    required by NVR100000 and shall retain inspection records, corrective action records, and all other records
+    required by the general permit for a period of not less than three (3) years following termination of coverage.
+
+    Reporting. The permittee shall report noncompliance, spills, and unauthorized discharges to NDEP in
+    accordance with the general permit and applicable Nevada Administrative Code provisions.
+
+    Transfer of Operator. If operational control of the site, or of any portion of the site, transfers to a different
+    entity, the outgoing and incoming operators shall submit the applicable change-of-operator submittal to
+    NDEP so that this authorization can be modified to reflect the actual operator of the ongoing construction
+    activity.
+
+    Completion of Construction and Final Stabilization. Upon completion of construction and achievement
+    of final stabilization for all disturbed areas covered by this authorization, the permittee shall submit the
+    applicable end-of-coverage submittal to NDEP in accordance with the general permit. The permittee
+    remains responsible for compliance with the general permit until NDEP has acknowledged the
+    end-of-coverage submittal.
+
+    Other Authorizations. This authorization does not relieve the permittee of the obligation to obtain any other
+    federal, state, or local permit, approval, or authorization required for construction of the project, including but
+    not limited to grading permits, dust control permits, floodplain permits, and any authorization required by the
+    Clark County Department of Environment and Sustainability or the Regional Flood Control District.
+    Right of Entry and Inspection. The permittee shall allow authorized representatives of NDEP to enter the
+    site during reasonable hours for the purposes of inspection, sampling, and records review consistent with
+    Nevada Revised Statutes and Nevada Administrative Code.
+
+This authorization becomes effective on the effective date shown above and remains in force until the permittee
+properly closes out coverage in accordance with the general permit, or until NDEP takes action to modify,
+suspend, or revoke coverage in accordance with the general permit and applicable law. Administrative
+continuation or reissuance of General Permit NVR100000 does not, of itself, alter the status of this site-specific
+authorization.
+
+Correspondence regarding this authorization should reference tracking number NDEP-NVR-2022-1188 and be
+directed to the Bureau of Water Pollution Control at the address shown above. Technical questions concerning
+the general permit may be directed to the Construction Stormwater Program at (775) 687-9439.
+
+Sincerely,
+
+/s/ (signature on file)
+
+Miriam L. Deaver Permit Writer, Construction Stormwater Program Bureau of Water Pollution Control Nevada
+Division of Environmental Protection
+
+cc: NDEP Southern Nevada Field Office, Las Vegas Sundial Engineering & Survey — Jonathan R. Kessler, PE
+Clark County Department of Environment and Sustainability File: NDEP-NVR-2022-1188
+
+
+End of authorization package — NDEP-NVR-2022-1188 (Notice of Intent dated 03/22/2022; Authorization Letter
+dated 04/12/2022).
+

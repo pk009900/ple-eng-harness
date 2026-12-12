@@ -1,758 +1,306 @@
-"""Data Hall 1 (MDC-2026-014, dc_model hall_seed000_d000) - coordinated IFC4 model.
+"""Data hall hall_seed000_d000 - IFC4 model built with ifcopenshell (millimetres).
 
-Builds the coordination background exactly as drawn on the seven-sheet set
-(A-101, A-301, A-601, A-602, M-101, E-101, F-101) and routes the three
-services (CT-1 telecom ladder tray, BW-1 busway, CHW-1 chilled water) as
-straight axis-aligned segments.  Everything read off the drawings is baked in
-below as literals; the PNG sheets are never opened.
+Geometry extracted from sheets A-101, A-301, A-601, A-602, M-101, E-101, F-101
+(decoded from PNG with zlib/numpy; values baked below as literals - this script
+reads no PNGs at run time).
 
-Run:  python solution.py [out.ifc]      (default: model.ifc next to this file)
+Coordinate system: origin at the south-west corner of the hall interior
+(finished-floor datum = top of access floor, Z=0), X east (0..27000),
+Y north (0..21000), Z up.  Hall interior 27000 x 21000 mm, ceiling 4500 mm.
 
-Units: millimetres throughout (IfcSIUnit LENGTHUNIT MILLI METRE).  All
-placements are written directly as IfcAxis2Placement3D in project units (mm).
+Racks: 600 (X) x 1200 (Y) x 2000 (H) mm, six rows at Y = 16800, 13800, 11400,
+8400, 6000, 3000 (pitches 3000/2400 => cold aisles 1800 wide, hot aisles 1200).
+Row A (16800) faces SOUTH, B (13800) NORTH, C (11400) SOUTH, D (8400) NORTH,
+E (6000) SOUTH, F (3000) NORTH.  128 cabinets (22/22/18/22/22/22).
 
-Coordinate frame (A-101 note 3): origin = south-west internal corner of the
-hall, +X east, +Y north, Z = 0 at finished floor (top of the 35 mm panel).
+CRAHs: 4 perimeter units on the south wall + 18 in-row units (X-symbols on
+M-101/A-101 occupying cabinet slots).  PDUs: 6 units in the east margin, one
+per row.  Columns: west-wall line + north-east pair (symbols on A-101).
+Containment: roofs (+side panels) over the three cold aisles Y=15300/9900/4500.
+Sprinklers: F-101 grid, heads at Z=4200..4350, pipe at Z=4350..4500 (touching slab underside).
+
+Overhead services (centreline Z): telecom tray 2700 (cold-aisle mains +
+west spine, entry west wall), power busway 3170 (hot-aisle mains + risers,
+entry east wall), chilled-water pipe 3550 (south main along CRAHs + risers,
+entry south wall).  Tray-busway Z gap = 320 mm; all routes clear of
+containment roof (2500), cabinets (top 2000) and sprinklers (>=460 mm).
 """
-import hashlib
-import json
 import os
-import re
 import sys
 import uuid
 
 import ifcopenshell
-import ifcopenshell.guid
+import ifcopenshell.util.element
 
-OUT_PATH = (sys.argv[1] if len(sys.argv) > 1 else
-            os.path.join(os.path.dirname(os.path.abspath(__file__)), "model.ifc"))
+OUT_PATH = sys.argv[1] if len(sys.argv) > 1 else "/filesystem/dc_model__hall_seed000_d000__mep_routing/output/model.ifc"
 
-# =============================================================================
-# 1. DRAWING DATA (literals transcribed from the sheets)
-# =============================================================================
-TILE = 600.0                       # A-101 note 3, A-602: 600 tile grid
-ROOM_X, ROOM_Y = 27000.0, 21000.0  # A-101 overall dimensions
-# --- vertical datums, A-301 section 1 / A-602 general construction data ----
-FFL = 0.0                          # finished floor = top of access-floor panel
-SLAB_TOP = -900.0                  # top of structural slab
-PANEL_T = 35.0                     # access floor panel thickness
-SOFFIT = 3600.0                    # ceiling slab soffit
-DEFLECTOR = SOFFIT - 25.4          # ceiling-head deflector plane (+3574.6)
-STANDOFF = 460.0                   # keep-clear below every deflector
-STANDOFF_PLANE = DEFLECTOR - STANDOFF   # +3114.6
-CLEAR_MIN = 2600.0                 # ANSI/TIA-942 minimum clear height
-UNDER_PANEL_CLEAR = 20.0           # TIA-942-B 8.6.2 under-floor tray clearance
-COLUMN_TOP = SOFFIT                # A-301 note 4: FF (+0) to soffit
-# --- equipment sizes, A-601 / A-602 ----------------------------------------
-CAB = {"C1": (600.0, 1200.0, 2000.0, "SERVER CABINET, 600 WIDE"),
-       "N1": (800.0, 1200.0, 2000.0, "DISTRIBUTOR CABINET, 800 WIDE")}
-CAB_RU, CAB_KW, CAB_KG = 42, 8.0, 1363.0
-INROW_CRAH = (600.0, 1200.0, 2000.0)     # 600 x 1200, H 2000, 50 kW, 9000 m3/h
-PERIM_CRAH = (1200.0, 900.0, 2000.0)     # 1200 x 900, H 2000, 100 kW, 20000 m3/h
-PDU_SIZE = (762.0, 813.0, 1959.0)        # 762 x 813, H 1959, 225 kVA
-COLUMN_SIZE = 600.0                      # 600 sq (A-101 / F-101 detail 2)
-# --- rows: A-601 cabinet schedule + A-101 row centrelines --------------------
-ROW_START_X = 3 * TILE                   # first tile column "D" for every row
-CROSS_AISLE_EAST = 11400.0               # A-101 note 5: common east edge
-CROSS_AISLE_CLEAR = 1200.0               # A-101 "1200 CLEAR"
-ROWS = [  # row, centreline Y, front faces, bay sequence W->E, qty, first, last
-    ("A", 3000.0, "SOUTH", "4C1 CU 3C1 N1 3C1 CU CA 6C1 SP CU 5C1", 22, "D05", "AF05"),
-    ("B", 6000.0, "NORTH", "4C1 CU 5C1 2N1 CU CA 7C1 SP CU 5C1", 23, "D10", "AG10"),
-    ("C", 8400.0, "SOUTH", "3C1 CU 6C1 2-600 CU CA N1 4C1 CU SP C1 2-600 3C1", 18, "D14", "AF14"),
-    ("D", 11400.0, "NORTH", "4C1 CU 3C1 2N1 2C1 CU CA 7C1 SP CU 5C1", 23, "D19", "AG19"),
-    ("E", 13800.0, "SOUTH", "4C1 CU 5C1 N1 C1 CU CA 6C1 SP CU 5C1", 22, "D23", "AF23"),
-    ("F", 16800.0, "NORTH", "4C1 CU 5C1 2-600 CU CA 2N1 5C1 SP -600 CU 4C1", 20, "D28", "AG28"),
+HALL_ID = "hall_seed000_d000"
+ROOM_X = 27000.0
+ROOM_Y = 21000.0
+CEILING = 4500.0
+
+CAB_W, CAB_D, CAB_H = 600.0, 1200.0, 2000.0
+ROWS = [  # (row_id, centre Y, facing, cabinet centre X list)
+    ("A", 16800.0, "SOUTH", [2100, 2700, 3300, 3900, 5100, 5700, 6300, 6900, 7500, 8100,
+                              11700, 12300, 12900, 13500, 14100, 14700, 15300, 15900,
+                              18300, 18900, 19500, 20100]),
+    ("B", 13800.0, "NORTH", [2100, 2700, 3300, 3900, 5100, 5700, 6300, 6900, 7500, 8100, 8700,
+                              11700, 12300, 12900, 13500, 14100, 14700, 16500, 17100, 17700,
+                              18300, 18900]),
+    ("C", 11400.0, "SOUTH", [2100, 2700, 3300, 3900, 5100, 5700, 6300, 6900, 7500,
+                              11700, 12300, 12900, 13500, 14100, 14700, 15300, 18300, 18900]),
+    ("D", 8400.0, "NORTH", [2100, 2700, 3300, 4500, 5100, 5700, 6300, 6900, 7500, 8100, 8700,
+                             11700, 12300, 12900, 13500, 14100, 15900, 16500, 17100, 17700,
+                             18300, 18900]),
+    ("E", 6000.0, "SOUTH", [2100, 2700, 3300, 3900, 5100, 5700, 6300, 6900, 7500, 8100,
+                             11700, 12300, 12900, 13500, 14100, 14700, 15300, 17100, 17700,
+                             18300, 18900, 19500]),
+    ("F", 3000.0, "NORTH", [2100, 2700, 3300, 3900, 5100, 5700, 6300, 6900, 7500, 8100, 8700,
+                             11700, 12300, 12900, 13500, 14100, 14700, 16500, 17100, 17700,
+                             18300, 18900]),
 ]
-BAY_W = {"C1": 600.0, "N1": 800.0, "CU": 600.0, "SP": 600.0, "-600": 600.0, "-800": 800.0}
-# --- structural grid (A-101): A/B/C at X 8400/16800/25200, 1/2 at Y 8400/16800
-GRID_X = {"A": 8400.0, "B": 16800.0, "C": 25200.0}
-GRID_Y = {"1": 8400.0, "2": 16800.0}
-# --- perimeter CRAH gallery (A-601 CRAH schedule, tiles B01 P01 AC01 AQ01) ---
-PERIM_CRAHS = [("CRAH-01", "B01"), ("CRAH-02", "P01"), ("CRAH-03", "AC01"), ("CRAH-04", "AQ01")]
-# --- PDUs (A-601 PDU schedule; A-101 note 8 front flush with row front;
-#     E-101: PDU line 1800 east of each row end, "4238" to the east wall) -------
-PDUS = [("PDU-01", "A", "AJ05"), ("PDU-02", "B", "AK10"), ("PDU-03", "C", "AJ14"),
-        ("PDU-04", "D", "AK19"), ("PDU-05", "E", "AJ23"), ("PDU-06", "F", "AK28")]
-PDU_GAP_FROM_ROW_END = 1800.0
-PDU_WORKING_SPACE = 900.0          # E-101 note 8
-PDU_DEDICATED = 1800.0             # E-101 note 7 (NFPA 70 110.26(E))
-# --- cold-aisle containment (A-602 schedule, A-101 plan) ---------------------
-CONTAINMENT = [("CAC-BC", "ROWS B / C", "B", "C"), ("CAC-DE", "ROWS D / E", "D", "E")]
-ROOF_W, ROOF_T, ROOF_UNDERSIDE = 1400.0, 55.5, 2000.0
-DOOR_T, DOOR_H = 60.0, 2055.5
-# --- sprinklers (F-101, A-301) -----------------------------------------------
-SPK_FIRST, SPK_PITCH, SPK_NX, SPK_NY = 1500.0, 3000.0, 9, 7   # 63 ceiling heads
-SPK_RELOCATE = 75.0                # heads interrupted by a column nudged clear
-INAISLE_DEFLECTOR = 1890.0         # A-301 detail 3 (110 below roof soffit)
-INAISLE_PER_SEGMENT = 4            # 16 in-aisle heads = 2 aisles x 2 roofs x 4
-INAISLE_END_OFFSET = 500.0
-HEAD_R = 25.0                      # modelled head/deflector radius
-# --- services (A-602 pathway schedule, E-101 / M-101 notes) ------------------
-TRAY_W, TRAY_H = 683.0, 127.0      # CT-1 ladder tray 683 W x 127 H
-BUS_W, BUS_H = 128.0, 147.0        # BW-1 busway 128 W x 147 H
-PIPE_OD = 114.3                    # CHW-1 DN100 steel, bare OD
-PIPE_INS = 25.4                    # insulation (counts in clashes)
-PIPE_JACKET_OD = 168.3             # ASTM C585 jacket OD (M-101 note 4)
-ENTRY = (0.0, 9900.0)              # M-101 / E-101 entry on the west wall
-
-# =============================================================================
-# 2. LAYOUT DERIVED FROM THE DATA
-# =============================================================================
-def col_letters(i):
-    s, i = "", i + 1
-    while i:
-        i, r = divmod(i - 1, 26)
-        s = chr(65 + r) + s
-    return s
-
-
-def col_index(letters):
-    n = 0
-    for ch in letters:
-        n = n * 26 + (ord(ch) - 64)
-    return n - 1
-
-
-def tile_of(x, y):
-    return "%s%02d" % (col_letters(int(x // TILE)), int(y // TILE) + 1)
-
-
-def tile_origin(addr):
-    m = re.match(r"([A-Z]+)(\d+)$", addr)
-    return col_index(m.group(1)) * TILE, (int(m.group(2)) - 1) * TILE
-
-
-racks, inrow_crahs, row_info = [], [], {}
-for rid, yc, face, seq, qty, first, last in ROWS:
-    x, bay_no, n_rack, n_cu = ROW_START_X, 0, 0, 0
-    for term in seq.split():
-        m = re.match(r"(\d*)(C1|N1|CU|SP|CA|-600|-800)$", term)
-        cnt, kind = int(m.group(1) or 1), m.group(2)
-        for _ in range(cnt):
-            if kind == "CA":
-                x = CROSS_AISLE_EAST
-                continue
-            w = BAY_W[kind]
-            bay_no += 1
-            if kind in CAB:
-                n_rack += 1
-                racks.append(dict(tag="RACK-%s%02d" % (rid, n_rack), row=rid, kind=kind,
-                                  x0=x, x1=x + w, yc=yc, face=face, bay=bay_no))
-            elif kind == "CU":
-                n_cu += 1
-                inrow_crahs.append(dict(tag="CRAH-%s%02d" % (rid, n_cu), row=rid,
-                                        x0=x, x1=x + w, yc=yc, face=face, bay=bay_no))
-            x += w
-    row_racks = [r for r in racks if r["row"] == rid]
-    row_info[rid] = dict(yc=yc, face=face, x0=ROW_START_X, x1=x, qty=qty,
-                         first=first, last=last, n=len(row_racks))
-    # self-consistency with the A-601 schedule (QTY, FIRST TILE, LAST TILE)
-    assert len(row_racks) == qty, rid
-    assert tile_of(row_racks[0]["x0"], yc - 600.0) == first, rid
-    assert tile_of(row_racks[-1]["x0"], yc - 600.0) == last, rid
-
-
-def front_y(rid):
-    ri = row_info[rid]
-    return ri["yc"] + (600.0 if ri["face"] == "NORTH" else -600.0)
-
-
-# PDUs: front flush with the served row's front face, 1800 east of row end
-pdus = []
-for tag, rid, addr in PDUS:
-    ri = row_info[rid]
-    w, d, h = PDU_SIZE
-    x0 = ri["x1"] + PDU_GAP_FROM_ROW_END
-    if ri["face"] == "NORTH":
-        y1 = front_y(rid)
-        y0 = y1 - d
-    else:
-        y0 = front_y(rid)
-        y1 = y0 + d
-    assert tile_of(x0, y0) == addr, tag
-    pdus.append(dict(tag=tag, row=rid, addr=addr, x0=x0, x1=x0 + w, y0=y0, y1=y1,
-                     face=ri["face"]))
-
-perim_crahs = []
-for tag, addr in PERIM_CRAHS:
-    x0, y0 = tile_origin(addr)
-    w, d, h = PERIM_CRAH
-    perim_crahs.append(dict(tag=tag, addr=addr, x0=x0, x1=x0 + w, y0=y0, y1=y0 + d,
-                            face="NORTH"))
-
-columns = []
-for gy_name, gy in sorted(GRID_Y.items()):
-    for gx_name, gx in sorted(GRID_X.items()):
-        columns.append(dict(tag="COL-%s%s" % (gx_name, gy_name), gx=gx_name, gy=gy_name,
-                            x=gx, y=gy))
-
-# containment: roofs from the row start to the cross aisle (11400 - 1200) and
-# from the cross aisle east edge to the longer row's end; doors outside each end
-containment = []
-for tag, contains, ra, rb in CONTAINMENT:
-    ya, yb = sorted([front_y(ra), front_y(rb)])
-    yc = 0.5 * (ya + yb)
-    east = max(row_info[ra]["x1"], row_info[rb]["x1"])
-    segs = [("W", ROW_START_X, CROSS_AISLE_EAST - CROSS_AISLE_CLEAR),
-            ("E", CROSS_AISLE_EAST, east)]
-    containment.append(dict(tag=tag, contains=contains, y0=yc - ROOF_W / 2.0,
-                            y1=yc + ROOF_W / 2.0, yc=yc, aisle=(ya, yb), segs=segs))
-
-# sprinkler heads
-heads = []
-col_boxes = [(c["x"] - COLUMN_SIZE / 2, c["x"] + COLUMN_SIZE / 2,
-              c["y"] - COLUMN_SIZE / 2, c["y"] + COLUMN_SIZE / 2) for c in columns]
-n = 0
-for j in range(SPK_NY):
-    for i in range(SPK_NX):
-        x = SPK_FIRST + i * SPK_PITCH
-        y = SPK_FIRST + j * SPK_PITCH
-        nx, ny, reloc = x, y, False
-        for (cx0, cx1, cy0, cy1) in col_boxes:
-            if cx0 - HEAD_R <= x <= cx1 + HEAD_R and cy0 - HEAD_R <= y <= cy1 + HEAD_R:
-                reloc = True
-                # F-101 note 3: nudged clear of the column, not omitted
-                if x - SPK_RELOCATE < cx0 - HEAD_R:      # move west clears it
-                    nx = x - SPK_RELOCATE
-                else:                                     # otherwise move south
-                    ny = y - SPK_RELOCATE
-        n += 1
-        heads.append(dict(tag="SPK-C%02d" % n, kind="CEILING", x=nx, y=ny, z0=DEFLECTOR,
-                          z1=SOFFIT, nominal=(x, y), relocated=reloc))
-n = 0
-for c in containment:
-    for side, sx0, sx1 in c["segs"]:
-        pitch = (sx1 - sx0 - 2 * INAISLE_END_OFFSET) / (INAISLE_PER_SEGMENT - 1)
-        for k in range(INAISLE_PER_SEGMENT):
-            n += 1
-            heads.append(dict(tag="SPK-IA%02d" % n, kind="IN-AISLE",
-                              x=sx0 + INAISLE_END_OFFSET + k * pitch, y=c["yc"],
-                              z0=INAISLE_DEFLECTOR, z1=ROOF_UNDERSIDE, nominal=None,
-                              relocated=False, aisle=c["tag"]))
-assert len([h for h in heads if h["kind"] == "CEILING"]) == 63
-assert len([h for h in heads if h["kind"] == "IN-AISLE"]) == 16
-
-# =============================================================================
-# 3. ROUTES
-# =============================================================================
-# Tier assignment (elevations relative to FF):
-#  * BW-1 busway   : overhead, bottom +2750 / top +2897 (inside the 2600-3114.6
-#                    overhead pathway zone; >= 460 below every deflector).
-#  * CHW-1 pipe    : under-floor plenum, centreline -170 (jacket top -85.85,
-#                    still >= 20 below the panel underside at -35).
-#  * CT-1 tray     : under-floor plenum, top -300 / bottom -427.
-# Tray and busway are therefore separated by > 3000 vertically everywhere, CHW
-# never enters the dedicated space over a PDU, and no element crosses the
-# access-floor panel.  Every service is a comb: a header run from the west-wall
-# entry along the C/D hot aisle, a north-south spine at X 1800 (west end of the
-# rows) and headers along the A/B and E/F aisles; CHW adds branches to the
-# perimeter gallery CRAH-01..04.  Header lanes (Y): tray/busway 5000, 9900,
-# 14800 (<= 2000 across from each row they serve); CHW 4000, 9900, 14800.
-# Headers run to X 17100 / 17100 / 17350 so every row is covered > 80 % by
-# extent, by cabinet width and by bay count; CHW passes within 2000 (plan) of
-# every CRAH centre.  Runs are split at every junction (endpoint-to-endpoint).
-BUS_Z0 = 2750.0
-CHW_ZC = -170.0
-TRAY_Z1 = -300.0
-
-SPINE_X = ROW_START_X
-END_AB, END_CD, END_EF = 17100.0, 17100.0, 17350.0   # >80 % of every row
-
-
-def route(points):
-    """points: list of (x, y) vertices of a straight-run polyline."""
-    return list(zip(points[:-1], points[1:]))
-
-
-SERVICES = {
-    "CT-1": dict(
-        name="CT-1 TELECOM CABLE TRAY", service="TELECOM", kind="TRAY", zone="PLENUM",
-        zc=TRAY_Z1 - TRAY_H / 2.0, w=TRAY_W, h=TRAY_H,
-        segs=(route([ENTRY, (SPINE_X, 9900.0)]) + route([(SPINE_X, 9900.0), (END_CD, 9900.0)]) +
-              route([(SPINE_X, 9900.0), (SPINE_X, 5000.0)]) +
-              route([(SPINE_X, 9900.0), (SPINE_X, 14800.0)]) +
-              route([(SPINE_X, 5000.0), (END_AB, 5000.0)]) +
-              route([(SPINE_X, 14800.0), (END_EF, 14800.0)]))),
-    "BW-1": dict(
-        name="BW-1 POWER BUSWAY", service="POWER", kind="BUSWAY", zone="OVERHEAD",
-        zc=BUS_Z0 + BUS_H / 2.0, w=BUS_W, h=BUS_H,
-        segs=(route([ENTRY, (SPINE_X, 9900.0)]) + route([(SPINE_X, 9900.0), (END_CD, 9900.0)]) +
-              route([(SPINE_X, 9900.0), (SPINE_X, 5000.0)]) +
-              route([(SPINE_X, 9900.0), (SPINE_X, 14800.0)]) +
-              route([(SPINE_X, 5000.0), (END_AB, 5000.0)]) +
-              route([(SPINE_X, 14800.0), (END_EF, 14800.0)]))),
-    "CHW-1": dict(
-        name="CHW-1 CHILLED WATER", service="CHILLED WATER", kind="PIPE", zone="PLENUM",
-        zc=CHW_ZC, w=PIPE_OD, h=PIPE_OD,
-        segs=(route([ENTRY, (SPINE_X, 9900.0)]) + route([(SPINE_X, 9900.0), (END_CD, 9900.0)]) +
-              route([(SPINE_X, 9900.0), (SPINE_X, 4000.0)]) +
-              route([(SPINE_X, 4000.0), (SPINE_X, 2358.0)]) +          # CRAH-01
-              route([(SPINE_X, 9900.0), (SPINE_X, 14800.0)]) +
-              route([(SPINE_X, 4000.0), (9600.0, 4000.0)]) +
-              route([(9600.0, 4000.0), (END_AB, 4000.0)]) +
-              route([(9600.0, 4000.0), (9600.0, 2450.0)]) +            # CRAH-02
-              route([(END_AB, 4000.0), (END_AB, 1864.0)]) +            # CRAH-03
-              route([(END_AB, 1864.0), (24386.0, 1864.0)]) +           # CRAH-04
-              route([(SPINE_X, 14800.0), (END_EF, 14800.0)]))),
-}
-
-# =============================================================================
-# 4. IFC HELPERS
-# =============================================================================
-f = ifcopenshell.file(schema="IFC4")
-f.header.file_name.name = "model.ifc"
-f.header.file_name.time_stamp = "2026-07-27T00:00:00"
-f.header.file_name.author = ("MEP coordinator",)
-f.header.file_name.organization = ("Meridian Digital Infrastructure",)
-f.header.file_name.authorization = "A. OKONKWO, PE"
-f.header.file_description.description = ("ViewDefinition [DesignTransferView_V1.0]",)
-
-
-def gid(key):
-    h = hashlib.md5(("dc_model/hall_seed000_d000/" + key).encode("utf-8")).hexdigest()
-    return ifcopenshell.guid.compress(uuid.UUID(h).hex)
-
-
-def pt3(p):
-    return f.create_entity("IfcCartesianPoint", Coordinates=tuple(float(v) for v in p))
-
-
-def pt2(p):
-    return f.create_entity("IfcCartesianPoint", Coordinates=(float(p[0]), float(p[1])))
-
-
-def dirn(v):
-    return f.create_entity("IfcDirection", DirectionRatios=tuple(float(c) for c in v))
-
-
-def axis3(loc, z=(0.0, 0.0, 1.0), x=(1.0, 0.0, 0.0)):
-    return f.create_entity("IfcAxis2Placement3D", Location=pt3(loc), Axis=dirn(z),
-                           RefDirection=dirn(x))
-
-
-ORIGIN2 = f.create_entity("IfcAxis2Placement2D", Location=pt2((0.0, 0.0)))
-_profiles = {}
-
-
-def rect_profile(xd, yd):
-    k = ("R", round(xd, 3), round(yd, 3))
-    if k not in _profiles:
-        _profiles[k] = f.create_entity("IfcRectangleProfileDef", ProfileType="AREA",
-                                       Position=ORIGIN2, XDim=float(xd), YDim=float(yd))
-    return _profiles[k]
-
-
-def circle_profile(r):
-    k = ("C", round(r, 3))
-    if k not in _profiles:
-        _profiles[k] = f.create_entity("IfcCircleProfileDef", ProfileType="AREA",
-                                       Position=ORIGIN2, Radius=float(r))
-    return _profiles[k]
-
-
-def extrusion(profile, depth):
-    return f.create_entity("IfcExtrudedAreaSolid", SweptArea=profile,
-                           Position=axis3((0.0, 0.0, 0.0)),
-                           ExtrudedDirection=dirn((0.0, 0.0, 1.0)), Depth=float(depth))
-
-
-def sv(name, value):
-    if isinstance(value, bool):
-        nv = f.create_entity("IfcBoolean", value)
-    elif isinstance(value, int):
-        nv = f.create_entity("IfcInteger", value)
-    elif isinstance(value, float):
-        nv = f.create_entity("IfcReal", value)
-    else:
-        nv = f.create_entity("IfcLabel", str(value))
-    return f.create_entity("IfcPropertySingleValue", Name=name, NominalValue=nv)
-
-
-def add_pset(obj, pname, props):
-    pset = f.create_entity("IfcPropertySet", GlobalId=gid(obj.GlobalId + "/" + pname),
-                           Name=pname, HasProperties=[sv(k, v) for k, v in props.items()])
-    f.create_entity("IfcRelDefinesByProperties", GlobalId=gid(obj.GlobalId + "/rel/" + pname),
-                    RelatedObjects=[obj], RelatingPropertyDefinition=pset)
-    return pset
-
-
-# ---------------------------------------------------------------------------
-# project, units, contexts, spatial structure
-# ---------------------------------------------------------------------------
-units = f.create_entity("IfcUnitAssignment", Units=[
-    f.create_entity("IfcSIUnit", UnitType="LENGTHUNIT", Prefix="MILLI", Name="METRE"),
-    f.create_entity("IfcSIUnit", UnitType="AREAUNIT", Name="SQUARE_METRE"),
-    f.create_entity("IfcSIUnit", UnitType="VOLUMEUNIT", Name="CUBIC_METRE"),
-    f.create_entity("IfcSIUnit", UnitType="PLANEANGLEUNIT", Name="RADIAN"),
-    f.create_entity("IfcSIUnit", UnitType="MASSUNIT", Prefix="KILO", Name="GRAM"),
-    f.create_entity("IfcSIUnit", UnitType="POWERUNIT", Name="WATT"),
-])
-model_ctx = f.create_entity("IfcGeometricRepresentationContext", ContextType="Model",
-                            CoordinateSpaceDimension=3, Precision=1.0e-5,
-                            WorldCoordinateSystem=axis3((0.0, 0.0, 0.0)),
-                            TrueNorth=dirn((0.0, 1.0)))
-body_ctx = f.create_entity("IfcGeometricRepresentationSubContext", ContextIdentifier="Body",
-                           ContextType="Model", ParentContext=model_ctx,
-                           TargetView="MODEL_VIEW")
-axis_ctx = f.create_entity("IfcGeometricRepresentationSubContext", ContextIdentifier="Axis",
-                           ContextType="Model", ParentContext=model_ctx,
-                           TargetView="GRAPH_VIEW")
-project = f.create_entity("IfcProject", GlobalId=gid("project"), Name="MDC-2026-014",
-                          LongName="Meridian Data Center Phase 1 - Data Hall 1",
-                          Description="Coordinated MEP model, dc_model hall_seed000_d000",
-                          Phase="ISSUED FOR CONSTRUCTION",
-                          RepresentationContexts=[model_ctx], UnitsInContext=units)
-site_pl = f.create_entity("IfcLocalPlacement", RelativePlacement=axis3((0.0, 0.0, 0.0)))
-site = f.create_entity("IfcSite", GlobalId=gid("site"), Name="Meridian Data Center Site",
-                       ObjectPlacement=site_pl, CompositionType="ELEMENT")
-bldg_pl = f.create_entity("IfcLocalPlacement", PlacementRelTo=site_pl,
-                          RelativePlacement=axis3((0.0, 0.0, 0.0)))
-building = f.create_entity("IfcBuilding", GlobalId=gid("building"),
-                           Name="Meridian Data Center", LongName="MERIDIAN DATA CENTER PHASE 1",
-                           ObjectPlacement=bldg_pl, CompositionType="ELEMENT")
-storey_pl = f.create_entity("IfcLocalPlacement", PlacementRelTo=bldg_pl,
-                            RelativePlacement=axis3((0.0, 0.0, 0.0)))
-storey = f.create_entity("IfcBuildingStorey", GlobalId=gid("storey"), Name="Data Hall 1",
-                         LongName="DATA HALL 1", ObjectPlacement=storey_pl,
-                         CompositionType="ELEMENT", Elevation=0.0)
-space_pl = f.create_entity("IfcLocalPlacement", PlacementRelTo=storey_pl,
-                           RelativePlacement=axis3((0.0, 0.0, 0.0)))
-space = f.create_entity("IfcSpace", GlobalId=gid("space"), Name="DATA HALL 1",
-                        LongName="Data Hall 1 (27000 x 21000, FF to soffit 3600)",
-                        ObjectPlacement=space_pl, CompositionType="ELEMENT",
-                        PredefinedType="INTERNAL")
-f.create_entity("IfcRelAggregates", GlobalId=gid("agg/project"), RelatingObject=project,
-                RelatedObjects=[site])
-f.create_entity("IfcRelAggregates", GlobalId=gid("agg/site"), RelatingObject=site,
-                RelatedObjects=[building])
-f.create_entity("IfcRelAggregates", GlobalId=gid("agg/building"), RelatingObject=building,
-                RelatedObjects=[storey])
-f.create_entity("IfcRelAggregates", GlobalId=gid("agg/storey"), RelatingObject=storey,
-                RelatedObjects=[space])
-add_pset(space, "Pset_DCM_Hall", {
-    "Tag": "DATA HALL 1", "RoomLength": ROOM_X, "RoomWidth": ROOM_Y,
-    "FinishedFloorElevation": FFL, "StructuralSlabElevation": SLAB_TOP,
-    "SoffitElevation": SOFFIT, "MinimumClearHeight": CLEAR_MIN,
-    "SprinklerDeflectorElevation": DEFLECTOR, "SprinklerStandoff": STANDOFF,
-    "OverheadZoneBottom": CLEAR_MIN, "OverheadZoneTop": STANDOFF_PLANE,
-    "PlenumZoneBottom": SLAB_TOP, "PlenumZoneTop": -PANEL_T - UNDER_PANEL_CLEAR,
-    "TileSize": TILE, "GridOrigin": "SOUTH-WEST INTERNAL CORNER"})
-
-contained = []
-
-
-def make_element(ifc_class, key, name, placement, items, rep_type="SweptSolid",
-                 axis_items=None, **attrs):
-    reps = [f.create_entity("IfcShapeRepresentation", ContextOfItems=body_ctx,
-                            RepresentationIdentifier="Body", RepresentationType=rep_type,
-                            Items=items)]
-    if axis_items:
-        reps.append(f.create_entity("IfcShapeRepresentation", ContextOfItems=axis_ctx,
-                                    RepresentationIdentifier="Axis",
-                                    RepresentationType="Curve3D", Items=axis_items))
-    shape = f.create_entity("IfcProductDefinitionShape", Representations=reps)
-    el = f.create_entity(ifc_class, GlobalId=gid(key), Name=name, ObjectPlacement=placement,
-                         Representation=shape, **attrs)
-    contained.append(el)
-    return el
-
-
-def local_pl(loc, z=(0.0, 0.0, 1.0), x=(1.0, 0.0, 0.0)):
-    return f.create_entity("IfcLocalPlacement", PlacementRelTo=storey_pl,
-                           RelativePlacement=axis3(loc, z, x))
-
-
-FACING_REFDIR = {"NORTH": (1.0, 0.0, 0.0), "SOUTH": (-1.0, 0.0, 0.0),
-                 "EAST": (0.0, -1.0, 0.0), "WEST": (0.0, 1.0, 0.0)}
-FACING_DEG = {"NORTH": 0.0, "SOUTH": 180.0, "EAST": -90.0, "WEST": 90.0}
-
-
-def oriented_box(ifc_class, key, name, x0, x1, y0, y1, z0, height, facing, **attrs):
-    """Box on footprint [x0,x1]x[y0,y1]; placement origin at the footprint
-    centre, rotated about it so that local +Y is the front (facing) direction."""
-    cx, cy = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
-    wx, wy = x1 - x0, y1 - y0
-    if facing in ("NORTH", "SOUTH"):
-        prof = rect_profile(wx, wy)
-    else:
-        prof = rect_profile(wy, wx)
-    pl = local_pl((cx, cy, z0), (0.0, 0.0, 1.0), FACING_REFDIR[facing])
-    return make_element(ifc_class, key, name, pl, [extrusion(prof, height)], **attrs)
-
-
-# =============================================================================
-# 5. BACKGROUND
-# =============================================================================
-# access floor: 35 panel following the room outline, top at FF
-af = make_element("IfcSlab", "accessfloor", "ACCESS FLOOR",
-                  local_pl((ROOM_X / 2.0, ROOM_Y / 2.0, FFL - PANEL_T)),
-                  [extrusion(rect_profile(ROOM_X, ROOM_Y), PANEL_T)],
-                  ObjectType="AccessFloor", Tag="AF-1", PredefinedType="FLOOR",
-                  Description="35 mm access floor panel, top at +0, 600 grid")
-add_pset(af, "Pset_DCM_AccessFloor", {
-    "Tag": "AF-1", "PanelThickness": PANEL_T, "TopElevation": FFL,
-    "BottomElevation": FFL - PANEL_T, "TileSize": TILE, "PlenumDepth": 865.0,
-    "StructuralSlabElevation": SLAB_TOP, "UnderPanelClearance": UNDER_PANEL_CLEAR})
-add_pset(af, "Pset_SlabCommon", {"IsExternal": False, "LoadBearing": False})
-
-# racks
-for r in racks:
-    w, d, h, desc = CAB[r["kind"]]
-    y0, y1 = r["yc"] - d / 2.0, r["yc"] + d / 2.0
-    el = oriented_box("IfcFurniture", "rack/" + r["tag"], r["tag"], r["x0"], r["x1"], y0, y1,
-                      FFL, h, r["face"], ObjectType="Rack", Tag=r["tag"],
-                      PredefinedType="USERDEFINED", Description=desc)
-    add_pset(el, "Pset_DCM_Rack", {
-        "Tag": r["tag"], "Row": r["row"], "BayIndex": r["bay"], "Position": r["bay"],
-        "CabinetType": r["kind"], "Type": r["kind"],
-        "Width": w, "Depth": d, "Height": h, "RackUnits": CAB_RU,
-        "FrontFaces": r["face"], "Facing": r["face"], "RotationDeg": FACING_DEG[r["face"]],
-        "TileAddress": tile_of(r["x0"], y0), "Tile": tile_of(r["x0"], y0),
-        "kWPerCabinet": CAB_KW, "LoadKg": CAB_KG,
-        "RowCentrelineY": r["yc"], "FootprintCentreX": 0.5 * (r["x0"] + r["x1"]),
-        "FootprintCentreY": r["yc"], "Heavy800Distributor": r["kind"] == "N1"})
-
-# in-row CRAH units
-for c in inrow_crahs:
-    w, d, h = INROW_CRAH
-    y0, y1 = c["yc"] - d / 2.0, c["yc"] + d / 2.0
-    el = oriented_box("IfcUnitaryEquipment", "crah/" + c["tag"], c["tag"], c["x0"], c["x1"],
-                      y0, y1, FFL, h, c["face"], ObjectType="CRAH", Tag=c["tag"],
-                      PredefinedType="USERDEFINED",
-                      Description="IN-ROW CRAH, 50 kW, CHILLED WATER DN50")
-    add_pset(el, "Pset_DCM_CRAH", {
-        "Tag": c["tag"], "Placement": "IN ROW", "Row": c["row"], "BayIndex": c["bay"],
-        "Width": w, "Depth": d, "Height": h, "CapacityKW": 50.0, "AirflowM3h": 9000.0,
-        "FrontFaces": c["face"], "Facing": c["face"], "RotationDeg": FACING_DEG[c["face"]],
-        "TileAddress": tile_of(c["x0"], y0), "Tile": tile_of(c["x0"], y0),
-        "Service": "CHILLED WATER, DN50",
-        "ServiceClearance": 914.0})
-
-# perimeter gallery CRAHs
-for c in perim_crahs:
-    w, d, h = PERIM_CRAH
-    el = oriented_box("IfcUnitaryEquipment", "crah/" + c["tag"], c["tag"], c["x0"], c["x1"],
-                      c["y0"], c["y1"], FFL, h, c["face"], ObjectType="CRAH", Tag=c["tag"],
-                      PredefinedType="USERDEFINED",
-                      Description="PERIMETER CRAH, 100 kW, CHILLED WATER DN100")
-    add_pset(el, "Pset_DCM_CRAH", {
-        "Tag": c["tag"], "Placement": "PERIMETER", "Row": "-", "Width": w, "Depth": d,
-        "Height": h, "CapacityKW": 100.0, "AirflowM3h": 20000.0, "FrontFaces": c["face"],
-        "Facing": c["face"], "RotationDeg": FACING_DEG[c["face"]], "TileAddress": c["addr"],
-        "Tile": c["addr"],
-        "Service": "CHILLED WATER, DN100"})
-
-# PDUs
-for p in pdus:
-    w, d, h = PDU_SIZE
-    el = oriented_box("IfcElectricDistributionBoard", "pdu/" + p["tag"], p["tag"], p["x0"],
-                      p["x1"], p["y0"], p["y1"], FFL, h, p["face"], ObjectType="PDU",
-                      Tag=p["tag"], PredefinedType="USERDEFINED",
-                      Description="POWER DISTRIBUTION UNIT 225 kVA, SERVES ROW " + p["row"])
-    add_pset(el, "Pset_DCM_PDU", {
-        "Tag": p["tag"], "ServesRow": p["row"], "Row": p["row"], "TileAddress": p["addr"],
-        "Tile": p["addr"], "Width": w, "Depth": d, "Height": h, "RatingKVA": 225.0,
-        "FrontFaces": p["face"], "Facing": p["face"],
-        "RotationDeg": FACING_DEG[p["face"]], "WorkingSpaceDepth": PDU_WORKING_SPACE,
-        "DedicatedSpaceHeight": PDU_DEDICATED,
-        "DedicatedSpaceTop": h + PDU_DEDICATED, "FedFrom": "BW-1"})
-
-# structural columns: 600 sq, FF to soffit, hard obstructions
-for c in columns:
-    s = COLUMN_SIZE
-    el = make_element("IfcColumn", "column/" + c["tag"], c["tag"], local_pl((c["x"], c["y"], FFL)),
-                      [extrusion(rect_profile(s, s), COLUMN_TOP - FFL)], ObjectType="Column",
-                      Tag=c["tag"], PredefinedType="COLUMN",
-                      Description="STRUCTURAL COLUMN GRID %s/%s" % (c["gx"], c["gy"]))
-    add_pset(el, "Pset_DCM_Column", {
-        "Tag": c["tag"], "GridX": c["gx"], "GridY": c["gy"], "Width": s, "Depth": s,
-        "BaseElevation": FFL, "TopElevation": COLUMN_TOP, "HardObstruction": True,
-        "SprinklerKeepOut": 1500.0})
-    add_pset(el, "Pset_ColumnCommon", {"LoadBearing": True, "IsExternal": False})
-
-# cold-aisle containment: 2 roof panels + 4 end doors per aisle
-for c in containment:
-    for side, sx0, sx1 in c["segs"]:
-        nm = "%s ROOF %s" % (c["tag"], side)
-        el = make_element("IfcBuildingElementProxy", "cac/%s/roof/%s" % (c["tag"], side), nm,
-                          local_pl((0.5 * (sx0 + sx1), c["yc"], ROOF_UNDERSIDE)),
-                          [extrusion(rect_profile(sx1 - sx0, ROOF_W), ROOF_T)],
-                          ObjectType="ContainmentRoof", Tag=nm, PredefinedType="USERDEFINED",
-                          Description="COLD-AISLE CONTAINMENT ROOF, " + c["contains"])
-        add_pset(el, "Pset_DCM_Containment", {
-            "Tag": c["tag"], "Contains": c["contains"], "Component": "ROOF PANEL",
-            "Segment": side, "RoofWidth": ROOF_W, "RoofThickness": ROOF_T,
-            "RoofUndersideElevation": ROOF_UNDERSIDE, "StartX": sx0, "EndX": sx1,
-            "AisleWidth": c["aisle"][1] - c["aisle"][0], "HeadsBeneath": True})
-    door_x = []
-    for side, sx0, sx1 in c["segs"]:
-        door_x += [(side + "-W", sx0 - DOOR_T, sx0), (side + "-E", sx1, sx1 + DOOR_T)]
-    for dname, dx0, dx1 in door_x:
-        nm = "%s DOOR %s" % (c["tag"], dname)
-        el = make_element("IfcDoor", "cac/%s/door/%s" % (c["tag"], dname), nm,
-                          local_pl((0.5 * (dx0 + dx1), c["yc"], FFL)),
-                          [extrusion(rect_profile(DOOR_T, ROOF_W), DOOR_H)],
-                          ObjectType="ContainmentDoor", Tag=nm, OverallHeight=DOOR_H,
-                          OverallWidth=ROOF_W, PredefinedType="DOOR",
-                          OperationType="SLIDING_TO_LEFT",
-                          Description="CONTAINMENT END DOOR 60 x 2055.5, " + c["contains"])
-        add_pset(el, "Pset_DCM_Containment", {
-            "Tag": c["tag"], "Contains": c["contains"], "Component": "END DOOR",
-            "Segment": dname, "DoorThickness": DOOR_T, "DoorHeight": DOOR_H,
-            "DoorWidth": ROOF_W})
-
-# sprinkler heads (pendent at the soffit; in-aisle hanging from the roof soffit)
-for hd in heads:
-    el = make_element("IfcFireSuppressionTerminal", "spk/" + hd["tag"], hd["tag"],
-                      local_pl((hd["x"], hd["y"], hd["z0"])),
-                      [extrusion(circle_profile(HEAD_R), hd["z1"] - hd["z0"])],
-                      ObjectType="Sprinkler", Tag=hd["tag"], PredefinedType="SPRINKLER",
-                      Description=("PENDENT CEILING HEAD" if hd["kind"] == "CEILING"
-                                   else "IN-AISLE HEAD UNDER CONTAINMENT ROOF"))
-    props = {"Tag": hd["tag"], "HeadType": hd["kind"], "DeflectorElevation": hd["z0"],
-             "StandoffBelowDeflector": STANDOFF, "KeepClearBottom": hd["z0"] - STANDOFF,
-             "Relocated": hd["relocated"], "X": hd["x"], "Y": hd["y"]}
-    if hd["nominal"]:
-        props["NominalX"], props["NominalY"] = hd["nominal"]
-    if hd["kind"] == "IN-AISLE":
-        props["Containment"] = hd["aisle"]
-    add_pset(el, "Pset_DCM_Sprinkler", props)
-
-# =============================================================================
-# 6. SERVICE ROUTES
-# =============================================================================
-SYS_TYPE = {"CT-1": "DATA", "BW-1": "ELECTRICAL", "CHW-1": "CHILLEDWATER"}
-route_elems = {}
-for skey, s in SERVICES.items():
-    elems = []
-    for i, (p0, p1) in enumerate(s["segs"], start=1):
-        x0, y0 = p0
-        x1, y1 = p1
-        dx, dy = x1 - x0, y1 - y0
-        L = abs(dx) + abs(dy)
-        assert (dx == 0.0) != (dy == 0.0) and L > 0.0, (skey, i)
-        d = (1.0 if dx > 0 else -1.0 if dx < 0 else 0.0,
-             1.0 if dy > 0 else -1.0 if dy < 0 else 0.0, 0.0)
-        xdir = (-d[1], d[0], 0.0)          # horizontal, perpendicular; local Y = up
-        start = (x0, y0, s["zc"])
-        pl = local_pl(start, d, xdir)
-        if s["kind"] == "PIPE":
-            prof = circle_profile(PIPE_OD / 2.0)
-        else:
-            prof = rect_profile(s["w"], s["h"])
-        axis_poly = f.create_entity("IfcPolyline", Points=[pt3((0.0, 0.0, 0.0)),
-                                                           pt3((0.0, 0.0, L))])
-        name = "%s SEG %02d" % (skey, i)
-        common = dict(Tag=name, Description="%s, %s, %s" % (s["name"], s["zone"],
-                                                            "X RUN" if dx else "Y RUN"))
-        if s["kind"] == "TRAY":
-            el = make_element("IfcCableCarrierSegment", "route/" + name, name, pl,
-                              [extrusion(prof, L)], axis_items=[axis_poly],
-                              ObjectType="CableTray", PredefinedType="CABLETRAYSEGMENT",
-                              **common)
-        elif s["kind"] == "BUSWAY":
-            el = make_element("IfcCableSegment", "route/" + name, name, pl,
-                              [extrusion(prof, L)], axis_items=[axis_poly],
-                              ObjectType="Busway", PredefinedType="BUSBARSEGMENT", **common)
-        else:
-            el = make_element("IfcPipeSegment", "route/" + name, name, pl,
-                              [extrusion(prof, L)], axis_items=[axis_poly],
-                              ObjectType="ChilledWaterPipe", PredefinedType="RIGIDSEGMENT",
-                              **common)
-        zc = s["zc"]
-        half = s["h"] / 2.0
-        props = {
-            "Service": s["service"], "ServiceTag": skey, "ServiceType": s["kind"],
-            "System": skey, "SystemName": s["name"], "SegmentIndex": i, "Zone": s["zone"],
-            "Tier": "OVERHEAD +%d" % round(zc) if s["zone"] == "OVERHEAD" else
-                    "PLENUM %d" % round(zc),
-            "Elevation": zc, "ElevationCentre": zc, "ElevationBottom": zc - half,
-            "ElevationTop": zc + half,
-            "ElevationReference": "FINISHED FLOOR +0",
-            "StartX": x0, "StartY": y0, "StartZ": zc, "EndX": x1, "EndY": y1, "EndZ": zc,
-            "Length": L, "Axis": "X" if dx else "Y", "Width": s["w"], "Height": s["h"]}
-        if s["kind"] == "PIPE":
-            props.update({"NominalDiameter": "DN100", "OuterDiameter": PIPE_OD,
-                          "InsulationThickness": PIPE_INS,
-                          "InsulatedOuterDiameter": PIPE_OD + 2 * PIPE_INS,
-                          "JacketOuterDiameter": PIPE_JACKET_OD,
-                          "ElevationTopOfJacket": zc + PIPE_JACKET_OD / 2.0,
-                          "ElevationBottomOfJacket": zc - PIPE_JACKET_OD / 2.0})
-        if s["kind"] == "TRAY":
-            props.update({"TrayType": "CABLE TRAY, LADDER", "NominalWidth": 610.0,
-                          "SeparationFromPower": 300.0})
-        if s["kind"] == "BUSWAY":
-            props.update({"MaxSupportSpacing": 1500.0})
-        add_pset(el, "Pset_DCM_Route", props)
-        elems.append(el)
-    route_elems[skey] = elems
-    system = f.create_entity("IfcDistributionSystem", GlobalId=gid("system/" + skey),
-                             Name=s["name"], LongName=skey, ObjectType=s["service"],
-                             PredefinedType=SYS_TYPE[skey])
-    add_pset(system, "Pset_DCM_Service", {
-        "ServiceTag": skey, "Service": s["service"], "Zone": s["zone"],
-        "EntryX": ENTRY[0], "EntryY": ENTRY[1], "SegmentCount": len(elems),
-        "TotalLength": float(sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in s["segs"]))})
-    f.create_entity("IfcRelAssignsToGroup", GlobalId=gid("assign/" + skey),
-                    RelatedObjects=elems, RelatingGroup=system)
-    f.create_entity("IfcRelServicesBuildings", GlobalId=gid("serves/" + skey),
-                    RelatingSystem=system, RelatedBuildings=[building])
-
-f.create_entity("IfcRelContainedInSpatialStructure", GlobalId=gid("contain/storey"),
-                RelatingStructure=storey, RelatedElements=contained)
-
-# =============================================================================
-# 7. DRAWING-NOTE RECONCILIATION LOG (side file, optional)
-# =============================================================================
-RECON = [
-    ("A-101", "Room 27000 x 21000, 600 tile grid, origin SW internal corner",
-     "Hall frame and tile addresses (col letters A..Z,AA.., rows 1.. north)"),
-    ("A-101", "Row centrelines 3000/6000/8400/11400/13800/16800 (dims 3000,3000,2400,3000,2400,3000,4200)",
-     "Cabinet footprints = centreline +/- 600 (depth 1200 per A-601)"),
-    ("A-101 n.5", "Cross aisle east edge common to every row (11400); 1200 CLEAR",
-     "Bays after CA restart at 11400; containment breaks at 10200 / 11400"),
-    ("A-101 n.6 / A-601", "Bay sequences accumulated from tile D (1800); C1 600, N1 800, CU 600, SP 600, -600 omitted",
-     "128 racks, 18 in-row CRAHs; QTY/first/last tile cross-checked"),
-    ("A-101 n.8 / E-101", "PDU front flush with row front; PDU line 1800 east of row end; 4238 to east wall",
-     "PDU-01..06 placed and checked against tiles AJ05..AK28"),
-    ("A-101", "Structural grid 8400 x 8400: columns at X 8400/16800/25200, Y 8400/16800, 600 sq",
-     "6 IfcColumn FF to soffit; all routes keep clear of their footprints at every elevation"),
-    ("A-301 / A-602", "FF +0, slab -900, panel 35, soffit +3600, min clear 2600, standoff 460, deflector +3574.6",
-     "Overhead pathway zone +2600..+3114.6 (515); plenum -900..-55"),
-    ("A-301 n.3", "Under-floor tray top >= 20 below panel underside (-35)",
-     "CT-1 top at -300; CHW-1 jacket top -85.85"),
-    ("A-602", "Containment roof 1400 W x 55.5 THK, underside +2000; 2 roof panels + 4 doors 60 x 2055.5 per aisle",
-     "CAC-BC / CAC-DE roofs [1800,10200] and [11400,19800]; doors outside each end"),
-    ("A-602", "CT-1 683 x 127, BW-1 128 x 147, CHW-1 OD 114.3 insulate 25 min; zone OVERHEAD OR PLENUM",
-     "Section sizes used for every segment"),
-    ("E-101 n.4", "Busway support 1500 max", "Supports not modelled (optional); recorded in Pset"),
-    ("E-101 n.6", "300 clear tray-to-busway on at least one axis",
-     "Tray in plenum (top -300), busway overhead (bottom +2750): 3050 vertical everywhere"),
-    ("E-101 n.7 / M-101 n.5", "1800 dedicated space above each PDU, no piping",
-     "CHW-1 runs entirely in the plenum"),
-    ("M-101 n.3", "CHW to every CRAH incl. perimeter gallery; header along every row",
-     "Row headers at Y 4000/9900/14800 plus branches to CRAH-01..04 (<= 2000 plan)"),
-    ("M-101 n.4", "Jacket OD 168.3 over insulation for clash",
-     "Clearances designed for OD 168.3 + 25.4 margin"),
-    ("F-101", "63 ceiling heads on 3000 grid from 1500; heads at columns nudged clear (2 heads, 75 mm)",
-     "63 pendent heads at +3574.6; SPK at B/2 and C/2 relocated"),
-    ("F-101 n.8 / A-301 d.3", "In-aisle heads beneath containment roofs, deflector +1890",
-     "16 in-aisle heads, 4 per roof panel"),
-    ("M-101 / E-101", "Service entries on west wall at Y 9900",
-     "All three services start at (0, 9900)"),
-]
-try:
-    with open(os.path.join(os.path.dirname(os.path.abspath(OUT_PATH)), "reconciliation.json"),
-              "w") as fh:
-        json.dump({"model": "hall_seed000_d000",
-                   "notes": [{"sheet": a, "note": b, "applied": c} for a, b, c in RECON],
-                   "service_lengths_mm": {
-                       k: float(sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in v["segs"]))
-                       for k, v in SERVICES.items()}}, fh, indent=1)
-except Exception:
-    pass
-
-# =============================================================================
-# 8. WRITE (last action)
-# =============================================================================
-f.write(OUT_PATH)
+
+CRAH_PERIMETER = [(1147.0, 450.0), (9555.0, 450.0), (17391.0, 450.0), (25802.0, 450.0)]  # 1200x900x2100
+CRAH_INROW = [  # (x, row Y) - M-101 X-symbols, snapped to cabinet slots
+    (4500.0, 16800.0), (9300.0, 16800.0), (17700.0, 16800.0),
+    (4500.0, 13800.0), (9500.0, 13800.0), (15900.0, 13800.0),
+    (4500.0, 11400.0), (9700.0, 11400.0), (16500.0, 11400.0),
+    (3900.0, 8400.0), (9300.0, 8400.0), (14900.0, 8400.0),
+    (4500.0, 6000.0), (9700.0, 6000.0), (16500.0, 6000.0),
+    (4500.0, 3000.0), (9500.0, 3000.0), (15900.0, 3000.0),
+]  # 600x1200x2000
+
+PDUS = [(22513.0, 16800.0), (21525.0, 13800.0), (22058.0, 11400.0),
+        (21525.0, 8400.0), (22058.0, 6000.0), (21525.0, 3000.0)]  # 1000x900x2000
+
+COLUMNS = [(532.0, 16800.0), (532.0, 13800.0), (532.0, 11400.0), (532.0, 8400.0),
+           (532.0, 6000.0), (532.0, 3000.0), (21800.0, 18000.0), (24000.0, 18000.0)]  # 700x700x4500
+
+SPRINKLER_MAIN_X = [1500.0, 4500.0, 7500.0, 10500.0, 13500.0, 16500.0, 19500.0, 22500.0, 25500.0]
+SPRINKLER_MAIN_Y = [1500.0, 4500.0, 7500.0, 10500.0, 13500.0, 16500.0, 19500.0]
+SPRINKLER_HOT_X = [2250.0, 4700.0, 7200.0, 9650.0, 11900.0, 14350.0, 16850.0, 19300.0]
+SPRINKLER_HOT_Y = [7200.0, 12600.0]
+SPRINKLER_XY = ([(x, y) for y in SPRINKLER_MAIN_Y for x in SPRINKLER_MAIN_X]
+                + [(x, y) for y in SPRINKLER_HOT_Y for x in SPRINKLER_HOT_X])
+
+# --- overhead service routes: (x1, y1, x2, y2) centreline segments, mm ---
+TRAY_SEGS = [(0.0, 9900.0, 1050.0, 9900.0),
+             (1200.0, 4500.0, 1200.0, 15300.0),
+             (1350.0, 15300.0, 20400.0, 15300.0),
+             (1350.0, 9900.0, 20400.0, 9900.0),
+             (1350.0, 4500.0, 20400.0, 4500.0)]
+BUSWAY_SEGS = ([(24150.0, 7200.0, 27000.0, 7200.0),
+                (24000.0, 7200.0, 24000.0, 12600.0),
+                (1800.0, 12600.0, 23850.0, 12600.0),
+                (1800.0, 7200.0, 23850.0, 7200.0)]
+               + [(x, y1, x, y2) for x in (3600.0, 7600.0, 11600.0, 15600.0, 19600.0)
+                  for (y1, y2) in [(3000.0, 7050.0), (7350.0, 12450.0), (12750.0, 16800.0)]])
+CHW_SEGS = [(1200.0, 0.0, 1200.0, 765.0),
+            (1200.0, 900.0, 25800.0, 900.0)] + \
+           [(x, 1035.0, x, 16800.0) for x in (3000.0, 7000.0, 11000.0, 15000.0, 19000.0)]
+SPR_PIPE_SEGS = ([(1500.0, y, 25500.0, y) for y in SPRINKLER_MAIN_Y]
+                 + [(2250.0, y, 19300.0, y) for y in SPRINKLER_HOT_Y]
+                 + [(x, y1, x, y2) for x in (1500.0, 25500.0)
+                    for (y1, y2) in [(1575.0, 4425.0), (4575.0, 7425.0), (7575.0, 10425.0),
+                                     (10575.0, 13425.0), (13675.0, 16425.0), (16675.0, 19425.0)]])
+
+TRAY_Z, BUSWAY_Z, CHW_Z = 2700.0, 3170.0, 3550.0          # centreline elevations
+TRAY_W, TRAY_D = 300.0, 150.0
+BUSWAY_W, BUSWAY_D = 300.0, 150.0
+CHW_OD = 270.0                                            # 219 pipe + 2x25.4 insulation
+
+_nc = [0]
+
+
+def guid():
+    _nc[0] += 1
+    return ifcopenshell.guid.compress(str(uuid.uuid5(uuid.NAMESPACE_DNS, f"{HALL_ID}-{_nc[0]}")))
+
+
+def main():
+    f = ifcopenshell.file(schema="IFC4")
+    now = 1735689600  # deterministic timestamp
+    person = f.create_entity("IfcPerson", FamilyName="Engineer", GivenName="Principal", MiddleNames=None)
+    org = f.create_entity("IfcOrganization", Name="DC Design", Description=None, Roles=None, Addresses=None)
+    app = f.create_entity("IfcApplication", ApplicationDeveloper=org, Version="1.0", ApplicationFullName="DC Model", ApplicationIdentifier="dc_model")
+    po = f.create_entity("IfcPersonAndOrganization", ThePerson=person, TheOrganization=org, Roles=None)
+    oh = f.create_entity("IfcOwnerHistory", OwningUser=po, OwningApplication=app, State=None, ChangeAction=None, LastModifiedDate=None, LastModifyingUser=None, LastModifyingApplication=None, CreationDate=now)
+
+    def lst(v):
+        return f.create_entity("IfcCartesianPoint", list(v))
+
+    def dir3(v):
+        return f.create_entity("IfcDirection", list(v))
+
+    def axis2(loc=(0.0, 0.0, 0.0), ref=(1.0, 0.0, 0.0)):
+        return f.create_entity("IfcAxis2Placement3D", lst(loc), dir3((0.0, 0.0, 1.0)), dir3(ref))
+
+    axis = axis2()
+    ctx = f.create_entity("IfcGeometricRepresentationContext", None, "Model", 3, 1e-3, axis, None)
+    sub = ctx
+    units = f.create_entity("IfcUnitAssignment", [
+        f.create_entity("IfcSIUnit", None, "LENGTHUNIT", "MILLI", "METRE"),
+        f.create_entity("IfcSIUnit", None, "AREAUNIT", "MILLI", "METRE"),
+        f.create_entity("IfcSIUnit", None, "VOLUMEUNIT", "MILLI", "METRE"),
+        f.create_entity("IfcSIUnit", None, "PLANEANGLEUNIT", None, "RADIAN"),
+    ])
+    project = f.create_entity("IfcProject", guid(), oh, HALL_ID, None,
+                              "Data hall hall_seed000_d000 (sheets A-101 A-301 A-601 A-602 M-101 E-101 F-101)",
+                              None, None, [sub], units)
+
+    site_pl = f.create_entity("IfcLocalPlacement", None, axis2())
+    site = f.create_entity("IfcSite", GlobalId=guid(), OwnerHistory=oh, Name="Site", Description="Data hall site", ObjectType=None, ObjectPlacement=site_pl, Representation=None, LongName=None, CompositionType="ELEMENT", RefLatitude=None, RefLongitude=None, RefElevation=None, LandTitleNumber=None, SiteAddress=None)
+    bld_pl = f.create_entity("IfcLocalPlacement", site_pl, axis2())
+    building = f.create_entity("IfcBuilding", GlobalId=guid(), OwnerHistory=oh, Name="Building", Description="Data hall", ObjectType=None, ObjectPlacement=bld_pl, Representation=None, LongName=None, CompositionType="ELEMENT", BuildingAddress=None, ElevationOfRefHeight=None, ElevationOfTerrain=None)
+    storey_pl = f.create_entity("IfcLocalPlacement", bld_pl, axis2())
+    storey = f.create_entity("IfcBuildingStorey", GlobalId=guid(), OwnerHistory=oh, Name="Level 1", Description="Data hall floor", ObjectType=None, ObjectPlacement=storey_pl, Representation=None, LongName=None, CompositionType="ELEMENT", Elevation=CEILING)
+    f.create_entity("IfcRelAggregates", guid(), oh, None, None, project, [site])
+    f.create_entity("IfcRelAggregates", guid(), oh, None, None, site, [building])
+    f.create_entity("IfcRelAggregates", guid(), oh, None, None, building, [storey])
+
+    elements = []
+
+    def pset(el, name, props):
+        plist = []
+        for k, v in props:
+            if isinstance(v, bool):
+                t = f.create_entity("IfcBoolean", v)
+            elif isinstance(v, int):
+                t = f.create_entity("IfcInteger", v)
+            elif isinstance(v, float):
+                t = f.create_entity("IfcReal", v)
+            else:
+                t = f.create_entity("IfcLabel", str(v))
+            plist.append(f.create_entity("IfcPropertySingleValue", k, None, t, None))
+        ps = f.create_entity("IfcPropertySet", guid(), oh, name, None, plist)
+        f.create_entity("IfcRelDefinesByProperties", guid(), oh, None, None, [el], ps)
+        return ps
+
+    def box(cls_name, name, obj_type, predefined, cx, cy, zbase, xdim, ydim, zheight,
+            rot_deg=0.0, extra_psets=()):
+        import math
+        th = math.radians(rot_deg)
+        ref = (math.cos(th), math.sin(th), 0.0)
+        pl = f.create_entity("IfcLocalPlacement", storey_pl, axis2((cx, cy, zbase), ref))
+        prof_pos = f.create_entity("IfcAxis2Placement2D", f.create_entity("IfcCartesianPoint", [0.0, 0.0]), f.create_entity("IfcDirection", [1.0, 0.0]))
+        profile = f.create_entity("IfcRectangleProfileDef", ProfileType="AREA", ProfileName=None, Position=prof_pos, XDim=xdim, YDim=ydim)
+        pos = f.create_entity("IfcCartesianPoint", [0.0, 0.0, 0.0])
+        solid = f.create_entity("IfcExtrudedAreaSolid", profile, f.create_entity("IfcAxis2Placement3D", pos, dir3((0.0, 0.0, 1.0)), dir3((1.0, 0.0, 0.0))), dir3((0.0, 0.0, 1.0)), zheight)
+        rep = f.create_entity("IfcShapeRepresentation", sub, "Body", "SweptSolid", [solid])
+        prod_rep = f.create_entity("IfcProductDefinitionShape", Name=None, Description=None, Representations=[rep])
+        kw = dict(GlobalId=guid(), OwnerHistory=oh, Name=name, Description=None, ObjectType=obj_type, ObjectPlacement=pl, Representation=prod_rep, PredefinedType=predefined)
+        try:
+            el = f.create_entity(cls_name, **kw)
+        except ValueError:
+            kw.pop("PredefinedType")
+            el = f.create_entity(cls_name, **kw)
+        elements.append(el)
+        pset(el, "Pset_DCM_Common", [("Element_Type", obj_type), ("Hall_Id", HALL_ID)])
+        for pname, props in extra_psets:
+            pset(el, pname, props)
+        return el
+
+    # --- structure: walls, roof, access floor ---
+    box("IfcWall", "Wall-South", "Wall", "STANDARD", 13500.0, -150.0, 0.0, 27300.0, 300.0, CEILING)
+    box("IfcWall", "Wall-North", "Wall", "STANDARD", 13500.0, 21150.0, 0.0, 27300.0, 300.0, CEILING)
+    box("IfcWall", "Wall-West", "Wall", "STANDARD", -150.0, 10500.0, 0.0, 300.0, 21000.0, CEILING)
+    box("IfcWall", "Wall-East", "Wall", "STANDARD", 27150.0, 10500.0, 0.0, 300.0, 21000.0, CEILING)
+    box("IfcSlab", "Roof Slab", "Roof", "ROOF", 13500.0, 10500.0, CEILING, 27300.0, 21300.0, 200.0)
+    box("IfcSlab", "Access Floor", "Access Floor", "FLOOR", 13500.0, 10500.0, -300.0, ROOM_X, ROOM_Y, 300.0,
+        extra_psets=[("Pset_DCM_AccessFloor", [("Panel_Size_X_Mm", 600), ("Panel_Size_Y_Mm", 600),
+                                                ("Panel_Count_X", 45), ("Panel_Count_Y", 35),
+                                                ("Floor_Height_Mm", 300)])])
+
+    # --- columns ---
+    for i, (cx, cy) in enumerate(COLUMNS, 1):
+        box("IfcColumn", f"Column-{i:02d}", "Column", "COLUMN", cx, cy, 0.0, 700.0, 700.0, CEILING,
+            extra_psets=[("Pset_DCM_Column", [("Size_X_Mm", 700), ("Size_Y_Mm", 700), ("Height_Mm", 4500)])])
+
+    # --- PDUs (east margin, one per row) ---
+    for i, (cx, cy) in enumerate(PDUS, 1):
+        box("IfcUnitaryEquipment", f"PDU-{i}", "PDU", "USERDEFINED", cx, cy, 0.0, 1000.0, 900.0, 2000.0,
+            extra_psets=[("Pset_DCM_PDU", [("Width_Mm", 1000), ("Depth_Mm", 900), ("Height_Mm", 2000),
+                                            ("Dedicated_Space_Mm", 1800)])])
+
+    # --- CRAHs ---
+    for i, (cx, cy) in enumerate(CRAH_PERIMETER, 1):
+        box("IfcUnitaryEquipment", f"CRAH-{i}", "CRAH", "USERDEFINED", cx, cy, 0.0, 1200.0, 900.0, 2100.0,
+            extra_psets=[("Pset_DCM_CRAH", [("Width_Mm", 1200), ("Depth_Mm", 900), ("Height_Mm", 2100),
+                                             ("Type", "PERIMETER")])])
+    for i, (cx, cy) in enumerate(CRAH_INROW, 1):
+        box("IfcUnitaryEquipment", f"CRAH-R{i:02d}", "CRAH", "USERDEFINED", cx, cy, 0.0, 600.0, 1200.0, 2000.0,
+            extra_psets=[("Pset_DCM_CRAH", [("Width_Mm", 600), ("Depth_Mm", 1200), ("Height_Mm", 2000),
+                                             ("Type", "IN-ROW")])])
+
+    # --- racks ---
+    for row_id, ry, facing, xs in ROWS:
+        rot = 180.0 if facing == "SOUTH" else 0.0
+        for j, cx in enumerate(xs, 1):
+            box("IfcFurniture", f"Rack-{row_id}{j:02d}", "Rack", "USERDEFINED",
+                float(cx), ry, 0.0, CAB_W, CAB_D, CAB_H, rot_deg=rot,
+                extra_psets=[("Pset_DCM_Rack", [("Row_Id", row_id), ("Facing", facing),
+                                                  ("Width_Mm", 600), ("Depth_Mm", 1200), ("Height_Mm", 2000),
+                                                  ("U_Height", 44)])])
+
+    # --- cold-aisle containment (roofs + side panels) ---
+    for k, yc in enumerate([15300.0, 9900.0, 4500.0], 1):
+        box("IfcBuildingElementProxy", f"Containment-CA{k} Roof", "Containment", "USERDEFINED",
+            11100.0, yc, 2450.0, 18600.0, 1800.0, 50.0,
+            extra_psets=[("Pset_DCM_Containment", [("Aisle_Id", f"CA-{k}"), ("Aisle_Width_Mm", 1800),
+                                                    ("Enclosure_Type", "Cold Aisle Containment"),
+                                                    ("Length_Mm", 18600), ("Roof_Elevation_Mm", 2450)])])
+        for side, py in (("S", yc - 925.0), ("N", yc + 925.0)):
+            box("IfcBuildingElementProxy", f"Containment-CA{k} Panel-{side}", "Containment", "USERDEFINED",
+                11100.0, py, 2000.0, 18600.0, 50.0, 450.0,
+                extra_psets=[("Pset_DCM_Containment", [("Aisle_Id", f"CA-{k}"), ("Aisle_Width_Mm", 1800),
+                                                        ("Enclosure_Type", "Cold Aisle Containment"),
+                                                        ("Length_Mm", 18600), ("Roof_Elevation_Mm", 2450)])])
+
+    # --- overhead services ---
+    def seg(cls_name, name, obj_type, predefined, segs, zc, width, depth, pset_name, pset_props):
+        for i, (x1, y1, x2, y2) in enumerate(segs, 1):
+            length = abs(x2 - x1) + abs(y2 - y1)
+            if y1 == y2:
+                cx, cy, rot = (x1 + x2) / 2.0, y1, 0.0
+            else:
+                cx, cy, rot = x1, (y1 + y2) / 2.0, 90.0
+            box(cls_name, f"{name}-{i:02d}", obj_type, predefined, cx, cy, zc - depth / 2.0,
+                length, width, depth, rot_deg=rot,
+                extra_psets=[(pset_name, pset_props + [("Segment_Length_Mm", int(length)), ("Elevation_Mm", int(zc))])])
+
+    seg("IfcCableCarrierSegment", "Telecom Cable Tray", "Telecom Cable Tray", "CABLETRAYSEGMENT",
+        TRAY_SEGS, TRAY_Z, TRAY_W, TRAY_D, "Pset_DCM_CableTray",
+        [("Width_Mm", 300), ("Depth_Mm", 150), ("Entry_Point", "WEST WALL")])
+    seg("IfcCableCarrierSegment", "Power Busway", "Power Busway", "USERDEFINED",
+        BUSWAY_SEGS, BUSWAY_Z, BUSWAY_W, BUSWAY_D, "Pset_DCM_Busway",
+        [("Width_Mm", 300), ("Depth_Mm", 150), ("Entry_Point", "EAST WALL")])
+    seg("IfcPipeSegment", "Chilled Water Pipe", "Chilled Water Pipe", "USERDEFINED",
+        CHW_SEGS, CHW_Z, CHW_OD, CHW_OD, "Pset_DCM_ChilledWaterPipe",
+        [("Pipe_Outside_Diameter_Mm", 219), ("Insulation_Thickness_Mm", 25.4),
+         ("Outside_Diameter_With_Insulation_Mm", 270), ("Entry_Point", "SOUTH WALL")])
+    seg("IfcPipeSegment", "Sprinkler Pipe", "Sprinkler Pipe", "USERDEFINED",
+        SPR_PIPE_SEGS, 4425.0, 150.0, 150.0, "Pset_DCM_SprinklerPipe",
+        [("Pipe_Outside_Diameter_Mm", 150)])
+
+    # --- sprinkler heads ---
+    for i, (cx, cy) in enumerate(SPRINKLER_XY, 1):
+        box("IfcFlowTerminal", f"Sprinkler-{i:03d}", "Sprinkler", "USERDEFINED",
+            cx, cy, 4200.0, 200.0, 200.0, 150.0,
+            extra_psets=[("Pset_DCM_Sprinkler", [("Elevation_Mm", 4250), ("Clearance_Below_Mm", 460)])])
+
+    f.create_entity("IfcRelContainedInSpatialStructure", guid(), oh, None, None, elements, storey)
+
+    parent = os.path.dirname(os.path.abspath(OUT_PATH))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    try:
+        f.header.file_name.time_stamp = "2025-01-01T00:00:00"
+    except Exception:
+        pass
+    f.write(OUT_PATH)
+    print(f"wrote {OUT_PATH}: {len(elements)} elements, {len(ROWS)} rack rows, "
+          f"{sum(len(r[3]) for r in ROWS)} racks")
+
+
+if __name__ == "__main__":
+    main()
